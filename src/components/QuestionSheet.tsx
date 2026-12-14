@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { type ReactNode, useEffect, useMemo } from 'react';
 import type { ChoiceQuestion, NumberQuestion, OrderQuestion, Question } from '../data/types';
 import { type Response, hasResponse, isCorrect } from '../exam/grading';
 import { parseCards } from '../engine/cards';
@@ -23,6 +23,11 @@ export interface QuestionSheetProps {
   submitted: boolean;
   onSubmit: () => void;
   onNext?: () => void;
+  /**
+   * Prüfungsmodus: kein „Abgeben" je Frage, keine Auflösung; Enter springt zur nächsten Frage.
+   * Die Aktionsleiste (Zurück/Markieren/Weiter) liefert der Aufrufer.
+   */
+  examActions?: ReactNode;
 }
 
 export function defaultResponse(q: Question): Response {
@@ -31,7 +36,17 @@ export function defaultResponse(q: Question): Response {
   return { kind: 'choice', selected: [] };
 }
 
-export function QuestionSheet({ question: q, position, response, onResponse, submitted, onSubmit, onNext }: QuestionSheetProps) {
+export function QuestionSheet({
+  question: q,
+  position,
+  response,
+  onResponse,
+  submitted,
+  onSubmit,
+  onNext,
+  examActions,
+}: QuestionSheetProps) {
+  const examMode = examActions !== undefined;
   const r = response ?? defaultResponse(q);
   const canSubmit = !submitted && hasResponse(r);
   const correct = submitted ? isCorrect(q, r) : null;
@@ -46,9 +61,10 @@ export function QuestionSheet({ question: q, position, response, onResponse, sub
         // Abgeben/Weiter lösen Enter selbst aus (nativer Klick). Auf allen anderen Elementen (Antworten,
         // Fragennummern, Pfeile) gibt Enter ab bzw. geht weiter, statt das fokussierte Element erneut zu klicken.
         if (target?.classList.contains('exam-primary')) return;
+        const action = examMode ? onNext : canSubmit ? onSubmit : submitted ? onNext : undefined;
+        if (!action) return; // nichts zu tun → Enter nicht abfangen (z. B. in der Auswertung)
         e.preventDefault();
-        if (canSubmit) onSubmit();
-        else if (submitted && onNext) onNext();
+        action();
         return;
       }
       if (inInput || submitted) return;
@@ -62,7 +78,7 @@ export function QuestionSheet({ question: q, position, response, onResponse, sub
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [q, r, canSubmit, submitted, onSubmit, onNext, onResponse]);
+  }, [q, r, canSubmit, submitted, onSubmit, onNext, onResponse, examMode]);
 
   return (
     <article className={`exam-sheet ${submitted ? (correct ? 'is-correct' : 'is-wrong') : ''}`} aria-labelledby={`q-${q.id}`}>
@@ -97,6 +113,12 @@ export function QuestionSheet({ question: q, position, response, onResponse, sub
         )}
       </div>
 
+      {examMode ? (
+        <div className="exam-actions">
+          {examActions}
+          <span className="key-hint">{q.type === 'number' || q.type === 'order' ? 'Enter = nächste Frage' : 'Tasten 1–9 = ankreuzen · Enter = nächste Frage'}</span>
+        </div>
+      ) : (
       <div className="exam-actions">
         {!submitted ? (
           <button type="button" className="btn primary exam-primary" disabled={!canSubmit} onClick={onSubmit}>
@@ -110,9 +132,10 @@ export function QuestionSheet({ question: q, position, response, onResponse, sub
           )
         )}
         <span className="key-hint">
-          {q.type === 'number' || q.type === 'order' ? 'Enter = Abgeben/Weiter' : 'Tasten 1–9 = ankreuzen · Enter = Abgeben/Weiter'}
+          {submitted && !onNext ? '' : q.type === 'number' || q.type === 'order' ? 'Enter = Abgeben/Weiter' : 'Tasten 1–9 = ankreuzen · Enter = Abgeben/Weiter'}
         </span>
       </div>
+      )}
 
       {submitted && <Feedback q={q} r={r} correct={!!correct} />}
     </article>

@@ -1,18 +1,83 @@
-import { useCallback, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { CHAPTERS, type Question } from '../data/types';
-import { questionsOfChapter } from '../data/questions';
+import { ALL_QUESTIONS, questionsOfChapter } from '../data/questions';
 import { type Response, isCorrect } from '../exam/grading';
 import { QuestionSheet, defaultResponse } from '../components/QuestionSheet';
+import { AmpelDot, AmpelBar } from '../components/Ampel';
 import { createRng, shuffle } from '../engine/cards';
 import { navigate } from '../router';
+import { useProgress } from '../state/ProgressContext';
+import { ampelOf, countAmpel, trainingQueue } from '../state/progress';
 
 /**
  * Lernmodus nach Themen (Konzept 1.2): Fragen in beliebiger Reihenfolge, Erklärung sofort nach dem Antworten.
- * Der Lernstand wird ab Phase 3 gespeichert; hier zählt nur die laufende Sitzung.
  */
 export function LearnMode({ chapter }: { chapter: number }) {
   const info = CHAPTERS.find((c) => c.nr === chapter);
-  const base = useMemo(() => questionsOfChapter(chapter), [chapter]);
+  const questions = useMemo(() => questionsOfChapter(chapter), [chapter]);
+  if (!info || questions.length === 0) return <NotFound text="Kapitel nicht gefunden." />;
+  return (
+    <QuestionSession
+      title={`Kapitel ${chapter}: ${info.title}`}
+      modeLabel="Lernmodus"
+      questions={questions}
+      back={{ label: '← Kapitelwahl', path: '/lernen' }}
+      allowShuffle
+    />
+  );
+}
+
+/**
+ * Fehlertraining (Konzept 1.2): nur rote und gelbe Fragen, Leitner-System mit drei Fächern.
+ * Die Liste wird beim Start festgelegt; was grün wird, fällt beim nächsten Start heraus.
+ */
+export function ErrorTraining() {
+  const { progress } = useProgress();
+  // Liste beim Start festhalten (sonst verschwinden Fragen mitten im Durchgang)
+  const [queue] = useState(() => trainingQueue(progress, ALL_QUESTIONS.map((q) => q.id)));
+  const questions = useMemo(() => queue.map((id) => ALL_QUESTIONS.find((q) => q.id === id)!), [queue]);
+  if (questions.length === 0) {
+    return (
+      <NotFound
+        text="Keine roten oder gelben Fragen – nichts zu wiederholen. Beantworte zuerst Fragen im Lernmodus oder in der Prüfung."
+      />
+    );
+  }
+  return (
+    <QuestionSession
+      title="Fehlertraining"
+      modeLabel="Fach 1 (rot) zuerst, dann Fach 2 (gelb)"
+      questions={questions}
+      back={{ label: '← Start', path: '/' }}
+      footer={<p className="hint-light">Zweimal in Folge richtig → grün → die Frage verlässt das Fehlertraining.</p>}
+    />
+  );
+}
+
+function NotFound({ text }: { text: string }) {
+  return (
+    <div className="page">
+      <header className="page-header">
+        <button type="button" className="link-btn" onClick={() => navigate('/')}>
+          ← Start
+        </button>
+      </header>
+      <p className="sheet">{text}</p>
+    </div>
+  );
+}
+
+interface SessionProps {
+  title: string;
+  modeLabel: string;
+  questions: Question[];
+  back: { label: string; path: string };
+  allowShuffle?: boolean;
+  footer?: ReactNode;
+}
+
+function QuestionSession({ title, modeLabel, questions: base, back, allowShuffle, footer }: SessionProps) {
+  const { progress, answer } = useProgress();
   const [order, setOrder] = useState<Question[]>(base);
   const [index, setIndex] = useState(0);
   const [responses, setResponses] = useState<Record<string, Response>>({});
@@ -24,18 +89,22 @@ export function LearnMode({ chapter }: { chapter: number }) {
   const answered = results.filter((x) => x !== null).length;
   const right = results.filter((x) => x === true).length;
   const errorPoints = order.reduce((sum, x, i) => sum + (results[i] === false ? x.points : 0), 0);
+  const ampel = countAmpel(progress, order.map((x) => x.id));
 
   const onResponse = useCallback((r: Response) => q && setResponses((s) => ({ ...s, [q.id]: r })), [q]);
   const onSubmit = useCallback(() => {
-    if (!q) return;
-    setResponses((s) => (s[q.id] ? s : { ...s, [q.id]: defaultResponse(q) }));
+    if (!q || submitted[q.id]) return;
+    const r = responses[q.id] ?? defaultResponse(q);
+    setResponses((s) => ({ ...s, [q.id]: r }));
     setSubmitted((s) => ({ ...s, [q.id]: true }));
-  }, [q]);
+    answer(q.id, isCorrect(q, r));
+  }, [q, responses, submitted, answer]);
   const onNext = useCallback(() => {
     const nextOpen = order.findIndex((x, i) => i > index && !submitted[x.id]);
     if (nextOpen >= 0) setIndex(nextOpen);
     else if (index < order.length - 1) setIndex(index + 1);
     else setFinished(true);
+    window.scrollTo(0, 0);
   }, [order, index, submitted]);
 
   const restart = (mix: boolean) => {
@@ -46,34 +115,30 @@ export function LearnMode({ chapter }: { chapter: number }) {
     setFinished(false);
   };
 
-  if (!info || base.length === 0) {
-    return (
-      <div className="page">
-        <p className="sheet">Kapitel nicht gefunden.</p>
-      </div>
-    );
-  }
-
   return (
     <div className="page">
       <header className="page-header row">
         <div>
-          <button type="button" className="link-btn" onClick={() => navigate('/lernen')}>
-            ← Kapitelwahl
+          <button type="button" className="link-btn" onClick={() => navigate(back.path)}>
+            {back.label}
           </button>
-          <h1>
-            Kapitel {chapter}: {info.title}
-          </h1>
+          <h1>{title}</h1>
           <p className="subtitle">
-            Lernmodus · {answered}/{order.length} beantwortet · {right} richtig · {errorPoints} Fehlerpunkte
+            {modeLabel} · {answered}/{order.length} beantwortet · {right} richtig · {errorPoints} Fehlerpunkte
           </p>
         </div>
-        <button type="button" className="btn ghost" onClick={() => restart(true)}>
-          Neu mischen
-        </button>
+        {allowShuffle && (
+          <button type="button" className="btn ghost" onClick={() => restart(true)}>
+            Neu mischen
+          </button>
+        )}
       </header>
 
-      <nav className="q-nav" aria-label="Fragen dieses Kapitels">
+      <div className="session-ampel">
+        <AmpelBar counts={ampel} />
+      </div>
+
+      <nav className="q-nav" aria-label="Fragen">
         {order.map((x, i) => (
           <button
             key={x.id}
@@ -87,13 +152,14 @@ export function LearnMode({ chapter }: { chapter: number }) {
             }}
           >
             {i + 1}
+            <AmpelDot ampel={ampelOf(progress.questions[x.id])} />
           </button>
         ))}
       </nav>
 
       {finished ? (
         <section className="sheet summary">
-          <h2>Kapitel durchgearbeitet</h2>
+          <h2>Durchgang beendet</h2>
           <p>
             {right} von {order.length} Fragen richtig, {errorPoints} Fehlerpunkte.
           </p>
@@ -104,8 +170,8 @@ export function LearnMode({ chapter }: { chapter: number }) {
             <button type="button" className="btn" onClick={() => restart(true)}>
               Gemischt wiederholen
             </button>
-            <button type="button" className="btn" onClick={() => navigate('/lernen')}>
-              Zur Kapitelwahl
+            <button type="button" className="btn" onClick={() => navigate(back.path)}>
+              Zurück
             </button>
           </div>
         </section>
@@ -121,6 +187,7 @@ export function LearnMode({ chapter }: { chapter: number }) {
           onNext={onNext}
         />
       )}
+      {footer}
     </div>
   );
 }
