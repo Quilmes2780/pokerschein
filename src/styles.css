@@ -1,0 +1,205 @@
+:root {
+  --felt: #1d4d33;
+  --felt-dark: #123523;
+  --sheet: #ececec;
+  --ink: #1b1b1b;
+  --accent: #c9a54a;
+  --win: #2f8f4e;
+  font-family: 'Inter', 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, var(--felt) 0%, var(--felt-dark) 100%);
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.page-header {
+  color: #f3efe3;
+  margin-bottom: 16px;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+.subtitle {
+  margin: 4px 0 0;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  opacity: 0.8;
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid #b9b9b9;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+.seed {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.btn {
+  font: inherit;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--ink);
+  color: #fff;
+}
+.btn:focus-visible,
+.card-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.table-area h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.board {
+  background: var(--felt);
+  border-radius: 10px;
+  padding: 14px;
+  color: #f3efe3;
+  margin-bottom: 16px;
+}
+
+.players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.player {
+  background: #fff;
+  border: 2px solid #c9c9c9;
+  border-radius: 8px;
+  padding: 14px;
+  transition: border-color 0.2s;
+}
+.player.is-winner {
+  border-color: var(--win);
+  box-shadow: 0 0 0 3px rgb(47 143 78 / 0.25);
+}
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+.card-row.small {
+  gap: 5px;
+}
+
+.result .hand-name {
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+.result .hand-class {
+  font-weight: 400;
+  color: #555;
+}
+.result .label {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.verdict {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 6px solid var(--win);
+  background: #fff;
+  font-weight: 600;
+}
+.verdict.split {
+  border-left-color: var(--accent);
+}
+.verdict .notation {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.deck-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Karten */
+.playing-card {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+  transition: opacity 0.2s, transform 0.2s;
+}
+.playing-card.is-dimmed {
+  opacity: 0.35;
+}
+.playing-card.is-highlighted,
+.playing-card.is-selected {
+  transform: translateY(-6px);
+}
+.card-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.deal-in {
+  /* backwards: nach der Animation gelten wieder die normalen Klassen (z. B. is-dimmed) */
+  animation: deal-in 0.35s ease-out backwards;
+}
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translate(-40px, -30px) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deal-in {
+    animation: none;
+  }
+}
