@@ -6,7 +6,7 @@ Browser-Lernspiel im Stil der Führerschein-Theorieprüfung für No-Limit Texas 
 
 ## Arbeitsweise
 - Phasen aus Konzept-Abschnitt 8 **der Reihe nach** abarbeiten und **nach jeder Phase anhalten**, damit der Nutzer testen kann.
-- Stand: Phasen 1–4 umgesetzt (Fundament; Fragebogen/Lernmodus/Validierung; Prüfung/Ampel/Fehlertraining; Trainingsplatz).
+- Stand: Phasen 1–5 umgesetzt (Fundament; Fragebogen/Lernmodus/Validierung; Prüfung/Ampel/Fehlertraining; Trainingsplatz; Grafik/Urkunde/Abzeichen).
 - Nach jeder Phase: committen und auf `main` pushen – GitHub Actions testet, validiert und veröffentlicht auf https://quilmes2780.github.io/pokerschein/.
 
 ## Harte Regeln
@@ -43,9 +43,15 @@ Browser-Lernspiel im Stil der Führerschein-Theorieprüfung für No-Limit Texas 
 - Neue Fragetypen: `pick-cards` (alle gleichwertigen Lösungen in `solutions`, Validator vergleicht mit `allBestFives`), `order` mit `itemCards` (Validator prüft streng absteigende Stärke).
 - Trainingsplatz zählt nichts: kein Einfluss auf Ampel und Prüfungsstatistik.
 
+## Grafik (Konzept 6)
+- Higgsfield-Bilder als WebP in `public/assets/`, Pfade nur über `asset()` aus `src/assets.ts` (BASE_URL, wegen GitHub-Pages-Unterordner). Vor dem Einbau prüfen: keine Kartenvorderseiten, keine Ziffern, kein Text.
+- Maskottchen „Fahrlehrer-Croupier": `src/components/Mascot.tsx` (neutral/happy/sad), kurze Kommentare ohne erfundene Zahlen.
+- Abzeichen werden nur aus dem Lernstand abgeleitet (`src/state/badges.ts`, Tests in `tests/badges.test.ts`); Namen kommen aus dem Code.
+- Urkunde (`#/urkunde`, `src/screens/Certificate.tsx`): Canvas mit Higgsfield-Hintergrund, alle Texte im Code; beste bestandene Prüfung; PNG-Download und Drucken.
+
 ## Technik
 - Vite + React + TypeScript, Vitest. Kein Backend; Fortschritt in `localStorage` (mit try/catch), Export/Import als JSON.
-- `npm run dev` – App (Hash-Routen `#/`, `#/lernen`, `#/lernen/3`, `#/pruefung`, `#/fehlertraining`, `#/trainingsplatz`, `#/trainingsplatz/<generator>/<stufe>`, `#/kartentest`) · `npm test` – alle Tests · `npm run validate` – Fragen prüfen · `npm run build` – Validierung + Typprüfung + Build.
+- `npm run dev` – App (Hash-Routen `#/`, `#/lernen`, `#/lernen/3`, `#/pruefung`, `#/fehlertraining`, `#/trainingsplatz`, `#/trainingsplatz/<generator>/<stufe>`, `#/urkunde`, `#/kartentest`) · `npm test` – alle Tests · `npm run validate` – Fragen prüfen · `npm run build` – Validierung + Typprüfung + Build.
 - Engine: `src/engine/cards.ts` (Kartenmodell, Parser, Deck, seedbares Mischen), `src/engine/evaluator.ts`
   (`evaluateBest`, `compareHands`, `determineWinners`, `allBestFives`, `describeHand`), `src/engine/equity.ts`
   (`scoreBest` schnell und gegen `evaluateBest` getestet, `exactEquity`, `monteCarloEquity`, `countOuts`).

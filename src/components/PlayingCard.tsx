@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { type Card, type Rank, type Suit, RANK_LABELS_DE, cardNameDe, parseCard } from '../engine/cards';
 import { Pip } from './SuitIcon';
 import { pipLayout } from './pipLayout';
+import { asset } from '../assets';
 
 /**
  * Spielkarte als SVG – Karten werden immer im Code gerendert, nie als Bild (Konzept, Abschnitt 0).
@@ -164,14 +165,23 @@ function CardBack() {
   return (
     <g>
       <defs>
-        <pattern id="card-back-pattern" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <rect width="20" height="20" fill="#6d1a2a" />
-          <rect width="10" height="10" fill="#7e2335" />
-          <rect x="10" y="10" width="10" height="10" fill="#7e2335" />
-        </pattern>
+        <clipPath id="card-back-clip">
+          <rect x={14} y={14} width={W - 28} height={H - 28} rx={8} />
+        </clipPath>
       </defs>
       <rect x={1.5} y={1.5} width={W - 3} height={H - 3} rx={14} fill="#fff" stroke="#9a9a9a" strokeWidth={3} />
-      <rect x={14} y={14} width={W - 28} height={H - 28} rx={8} fill="url(#card-back-pattern)" stroke="#c9a54a" strokeWidth={3} />
+      {/* Fallback-Farbe, falls das Bild (Higgsfield, ohne Text) nicht lädt */}
+      <rect x={14} y={14} width={W - 28} height={H - 28} rx={8} fill="#6d1a2a" />
+      <image
+        href={asset('cardback.webp')}
+        x={14}
+        y={14}
+        width={W - 28}
+        height={H - 28}
+        preserveAspectRatio="xMidYMid slice"
+        clipPath="url(#card-back-clip)"
+      />
+      <rect x={14} y={14} width={W - 28} height={H - 28} rx={8} fill="none" stroke="#c9a54a" strokeWidth={3} />
     </g>
   );
 }

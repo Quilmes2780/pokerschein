@@ -4,7 +4,11 @@ import { CHAPTERS } from '../data/types';
 import { navigate } from '../router';
 import { useSettings } from '../state/settings';
 import { useProgress } from '../state/ProgressContext';
-import { countAmpel, trainingQueue } from '../state/progress';
+import { countAmpel, hasPassedExam, trainingQueue } from '../state/progress';
+import { computeBadges } from '../state/badges';
+import { BadgeShelf } from '../components/BadgeShelf';
+import { Mascot } from '../components/Mascot';
+import { asset } from '../assets';
 import { AmpelBar } from '../components/Ampel';
 
 export function StartScreen() {
@@ -13,12 +17,25 @@ export function StartScreen() {
   const total = countAmpel(progress, ids);
   const training = trainingQueue(progress, ids).length;
   const last = progress.exams[progress.exams.length - 1];
+  const passed = hasPassedExam(progress);
+  const badges = computeBadges(progress, ALL_QUESTIONS);
+  const answeredAny = total.grau < ids.length;
+  const greeting = passed
+    ? `Glückwunsch, du hast den Pokerschein! ${training > 0 ? `${training} Fragen im Fehlertraining warten noch auf dich.` : 'Halte dein Wissen mit dem Trainingsplatz frisch.'}`
+    : !answeredAny
+      ? 'Willkommen zur Theorieprüfung! Fang mit dem Lernmodus an – nach jeder Antwort erkläre ich dir, warum.'
+      : training > 0
+        ? `${training} Fragen sind noch rot oder gelb. Ab ins Fehlertraining – oder wag dich an die Prüfung.`
+        : 'Alles, was du beantwortet hast, sitzt. Zeit für eine Prüfungssimulation!';
   return (
     <div className="page">
-      <header className="page-header hero">
-        <h1>Der Pokerschein</h1>
-        <p className="subtitle">Theorieprüfung No-Limit Texas Hold'em</p>
+      <header className="page-header hero hero-banner" style={{ backgroundImage: `url(${asset('title.webp')})` }}>
+        <div className="hero-text">
+          <h1>Der Pokerschein</h1>
+          <p className="subtitle">Theorieprüfung No-Limit Texas Hold'em</p>
+        </div>
       </header>
+      <Mascot mood={passed ? 'happy' : 'neutral'}>{greeting}</Mascot>
       <section className="sheet">
         <h2 className="sheet-title">Dein Lernstand</h2>
         <AmpelBar counts={total} />
@@ -43,10 +60,18 @@ export function StartScreen() {
           <strong>Trainingsplatz</strong>
           <span>Unendlich viele Zufallsaufgaben: Wer gewinnt?, beste fünf Karten, Outs, Pot Odds …</span>
         </button>
+        <button type="button" className="menu-item" onClick={() => navigate('/urkunde')}>
+          <strong>Urkunde</strong>
+          <span>{passed ? 'Deinen Pokerschein ansehen, drucken oder als PNG speichern' : 'Gibt es nach der ersten bestandenen Prüfung'}</span>
+        </button>
         <button type="button" className="menu-item" onClick={() => navigate('/kartentest')}>
           <strong>Kartentest</strong>
           <span>Zufällige Boards: Wer gewinnt? (Phase 1)</span>
         </button>
+      </section>
+      <section className="sheet">
+        <h2 className="sheet-title">Abzeichen ({badges.filter((b) => b.earned).length} von {badges.length})</h2>
+        <BadgeShelf badges={badges} />
       </section>
       <SettingsPanel />
     </div>

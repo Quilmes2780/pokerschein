@@ -16,7 +16,12 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(ellipse at center, var(--felt) 0%, var(--felt-dark) 100%);
+  /* Filztextur (Higgsfield) unter einer Vignette für warmes Licht in der Mitte */
+  background:
+    radial-gradient(ellipse at center, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.55) 100%) fixed,
+    var(--felt-img, none) repeat,
+    radial-gradient(ellipse at center, var(--felt) 0%, var(--felt-dark) 100%) fixed;
+  background-size: auto, 256px 256px, auto;
 }
 
 .page {
@@ -1044,5 +1049,183 @@ body {
   .q-cards {
     padding-left: 8px;
     padding-right: 8px;
+  }
+}
+
+/* ---------- Phase 5: Grafik (Higgsfield), Maskottchen, Abzeichen, Urkunde ---------- */
+.hero-banner {
+  position: relative;
+  min-height: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center 40%;
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.45);
+}
+.hero-banner .hero-text {
+  width: 100%;
+  padding: 60px 20px 16px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0));
+}
+.hero-banner h1 {
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.8);
+}
+
+.mascot {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 14px 0;
+}
+.mascot-img {
+  width: 96px;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #c9a54a;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.35);
+}
+.mascot-bubble {
+  position: relative;
+  background: #fffdf5;
+  color: #222;
+  border: 2px solid #c9a54a;
+  border-radius: 12px;
+  padding: 10px 14px;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+.mascot-bubble::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  bottom: 14px;
+  border-width: 9px 11px 9px 0;
+  border-style: solid;
+  border-color: transparent #c9a54a transparent transparent;
+}
+.sheet .mascot-bubble,
+.result-box .mascot-bubble {
+  background: #fff;
+}
+
+.badge-shelf {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.badge-item {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+.badge-item img {
+  width: 72px;
+  height: 72px;
+}
+.badge-item.locked img {
+  filter: grayscale(1) opacity(0.4);
+}
+.badge-item.is-new {
+  border: 2px solid #c9a54a;
+  background: #fff8dc;
+}
+.badge-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.badge-cond {
+  font-size: 0.78rem;
+  color: #555;
+}
+.new-badges {
+  margin: 10px 0;
+}
+
+.certificate-controls .name-field {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  max-width: 360px;
+}
+.certificate-controls input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+.btn.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+a.btn {
+  text-decoration: none;
+  display: inline-block;
+}
+.certificate-preview {
+  margin: 16px auto;
+  max-width: 560px;
+}
+.certificate-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.5);
+}
+.error {
+  color: #b3261e;
+}
+
+@media (max-width: 600px) {
+  .hero-banner {
+    min-height: 160px;
+  }
+  .mascot-img {
+    width: 64px;
+  }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .page {
+    padding: 0;
+    max-width: none;
+  }
+  .certificate-preview {
+    margin: 0;
+    max-width: none;
+  }
+  .certificate-preview img {
+    box-shadow: none;
+    width: 100%;
+    max-height: 100vh;
+    object-fit: contain;
+  }
+}
+.sheet .hint-light {
+  color: #555;
+}
+@media (max-width: 600px) {
+  .page-header.hero h1 {
+    font-size: 1.9rem;
+  }
+  .badge-shelf {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

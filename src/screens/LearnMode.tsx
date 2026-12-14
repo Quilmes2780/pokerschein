@@ -4,6 +4,7 @@ import { ALL_QUESTIONS, questionsOfChapter } from '../data/questions';
 import { type Response, isCorrect } from '../exam/grading';
 import { QuestionSheet, defaultResponse } from '../components/QuestionSheet';
 import { AmpelDot, AmpelBar } from '../components/Ampel';
+import { Mascot } from '../components/Mascot';
 import { createRng, shuffle } from '../engine/cards';
 import { navigate } from '../router';
 import { useProgress } from '../state/ProgressContext';
@@ -160,9 +161,14 @@ function QuestionSession({ title, modeLabel, questions: base, back, allowShuffle
       {finished ? (
         <section className="sheet summary">
           <h2>Durchgang beendet</h2>
-          <p>
-            {right} von {order.length} Fragen richtig, {errorPoints} Fehlerpunkte.
-          </p>
+          <Mascot mood={right === order.length ? 'happy' : right * 10 >= order.length * 7 ? 'neutral' : 'sad'}>
+            {right} von {order.length} Fragen richtig, {errorPoints} Fehlerpunkte.{' '}
+            {right === order.length
+              ? 'Alles richtig – sauber gespielt!'
+              : right * 10 >= order.length * 7
+                ? 'Gut! Die roten Fragen holst du dir im Fehlertraining.'
+                : 'Kein Problem – lies die Erklärungen noch einmal und probier es gemischt.'}
+          </Mascot>
           <div className="exam-actions">
             <button type="button" className="btn primary" onClick={() => restart(false)}>
               Nochmal von vorn

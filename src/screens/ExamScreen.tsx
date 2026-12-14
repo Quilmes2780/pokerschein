@@ -7,6 +7,10 @@ import { QuestionSheet } from '../components/QuestionSheet';
 import { createRng } from '../engine/cards';
 import { navigate } from '../router';
 import { useProgress } from '../state/ProgressContext';
+import { recordAnswer, recordExam } from '../state/progress';
+import { computeBadges, newBadges } from '../state/badges';
+import { BadgeShelf } from '../components/BadgeShelf';
+import { Mascot } from '../components/Mascot';
 
 /**
  * Prüfungssimulation (Konzept 1.2): 30 Fragen (20 Grundstoff, 10 Klasse T), keine Zwischenauflösung,
@@ -15,7 +19,10 @@ import { useProgress } from '../state/ProgressContext';
  */
 const STRICT_MINUTES = 30;
 
-type Phase = { kind: 'intro' } | { kind: 'running'; questions: Question[]; deadline: number | null } | { kind: 'result'; result: ExamResult };
+type Phase =
+  | { kind: 'intro' }
+  | { kind: 'running'; questions: Question[]; deadline: number | null }
+  | { kind: 'result'; result: ExamResult; newBadgeIds: string[] };
 
 export function ExamScreen() {
   const [phase, setPhase] = useState<Phase>({ kind: 'intro' });
@@ -30,6 +37,17 @@ export function ExamScreen() {
   const finish = useCallback(
     (questions: Question[], responses: Record<string, Response>) => {
       const result = evaluateExam(questions, responses);
+      // Neu verdiente Abzeichen: Stand vorher gegen Stand nachher (gleiche reinen Funktionen wie der Kontext)
+      let after = progress;
+      for (const o of result.outcomes) after = recordAnswer(after, o.question.id, o.correct);
+      after = recordExam(after, {
+        date: Date.now(),
+        errorPoints: result.errorPoints,
+        showdownErrors: result.showdownErrors,
+        passed: result.passed,
+        questionCount: questions.length,
+      });
+      const newBadgeIds = newBadges(progress, after, ALL_QUESTIONS).map((b) => b.id);
       answerMany(result.outcomes.map((o) => ({ id: o.question.id, correct: o.correct })));
       addExam({
         date: Date.now(),
@@ -38,15 +56,15 @@ export function ExamScreen() {
         passed: result.passed,
         questionCount: questions.length,
       });
-      setPhase({ kind: 'result', result });
+      setPhase({ kind: 'result', result, newBadgeIds });
       window.scrollTo(0, 0);
     },
-    [answerMany, addExam],
+    [answerMany, addExam, progress],
   );
 
   if (phase.kind === 'intro') return <ExamIntro onStart={start} />;
   if (phase.kind === 'running') return <ExamRunning questions={phase.questions} deadline={phase.deadline} onFinish={finish} />;
-  return <ExamResultView result={phase.result} onRestart={() => setPhase({ kind: 'intro' })} />;
+  return <ExamResultView result={phase.result} newBadgeIds={phase.newBadgeIds} onRestart={() => setPhase({ kind: 'intro' })} />;
 }
 
 function ExamIntro({ onStart }: { onStart: (strict: boolean) => void }) {
@@ -249,7 +267,9 @@ function ExamRunning({
   );
 }
 
-function ExamResultView({ result, onRestart }: { result: ExamResult; onRestart: () => void }) {
+function ExamResultView({ result, newBadgeIds, onRestart }: { result: ExamResult; newBadgeIds: string[]; onRestart: () => void }) {
+  const { progress } = useProgress();
+  const earnedNow = computeBadges(progress, ALL_QUESTIONS).filter((b) => newBadgeIds.includes(b.id));
   const wrong = result.outcomes.filter((o) => !o.correct);
   const comment = result.passed
     ? result.errorPoints === 0
@@ -286,7 +306,13 @@ function ExamResultView({ result, onRestart }: { result: ExamResult; onRestart: 
             </dd>
           </div>
         </dl>
-        <p className="result-comment">{comment}</p>
+        <Mascot mood={result.passed ? 'happy' : 'sad'}>{comment}</Mascot>
+        {earnedNow.length > 0 && (
+          <div className="new-badges">
+            <h2 className="sheet-title">Neue Abzeichen</h2>
+            <BadgeShelf badges={earnedNow} highlight={newBadgeIds} />
+          </div>
+        )}
         <div className="result-pills" aria-label="Übersicht aller Fragen">
           {result.outcomes.map((o, i) => (
             <a
@@ -305,7 +331,12 @@ function ExamResultView({ result, onRestart }: { result: ExamResult; onRestart: 
           ))}
         </div>
         <div className="exam-actions">
-          <button type="button" className="btn primary" onClick={onRestart}>
+          {result.passed && (
+            <button type="button" className="btn primary" onClick={() => navigate('/urkunde')}>
+              Zur Urkunde
+            </button>
+          )}
+          <button type="button" className={`btn ${result.passed ? '' : 'primary'}`} onClick={onRestart}>
             Neue Prüfung
           </button>
           <button type="button" className="btn" onClick={() => navigate('/fehlertraining')}>

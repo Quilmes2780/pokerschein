@@ -6,6 +6,7 @@ import { ErrorTraining, LearnMode } from './screens/LearnMode';
 import { ExamScreen } from './screens/ExamScreen';
 import { CardTestPage } from './screens/CardTestPage';
 import { TrainingGround } from './screens/TrainingGround';
+import { CertificateScreen } from './screens/Certificate';
 
 export function App() {
   const route = useRoute();
@@ -17,6 +18,7 @@ export function App() {
   else if (route[0] === 'fehlertraining') screen = <ErrorTraining key={key} />;
   else if (route[0] === 'trainingsplatz')
     screen = <TrainingGround key={key} generatorId={route[1]} level={route[2] ? Number(route[2]) : undefined} />;
+  else if (route[0] === 'urkunde') screen = <CertificateScreen />;
   else if (route[0] === 'kartentest') screen = <CardTestPage />;
   else screen = <StartScreen />;
   return (
