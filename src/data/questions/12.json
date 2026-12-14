@@ -1,35 +1,748 @@
 [
   {
-    "id": "12-001", "chapter": 12, "stoff": "grund", "points": 2, "type": "single",
+    "id": "12-001",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
     "question": "Was sind die „Nuts“?",
     "answers": [
-      { "text": "Die bestmögliche Hand bei einem bestimmten Board", "correct": true },
-      { "text": "Die schlechteste Starthand (7-2 offsuit)", "correct": false },
-      { "text": "Chips mit dem niedrigsten Wert", "correct": false }
+      {
+        "text": "Die bestmögliche Hand bei einem bestimmten Board",
+        "correct": true
+      },
+      {
+        "text": "Die schlechteste Starthand (7-2 offsuit)",
+        "correct": false
+      },
+      {
+        "text": "Chips mit dem niedrigsten Wert",
+        "correct": false
+      }
     ],
     "explanation": "Wer die Nuts hält, kann bei diesem Board nicht geschlagen werden (höchstens splitten). Welche Hand die Nuts ist, ändert sich mit jeder neuen Boardkarte.",
-    "tags": ["begriffe"]
+    "tags": [
+      "begriffe"
+    ]
   },
   {
-    "id": "12-002", "chapter": 12, "stoff": "grund", "points": 2, "type": "single",
+    "id": "12-002",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
     "question": "Unterschied zwischen „Set“ und „Trips“?",
     "answers": [
-      { "text": "Set = Pocket Pair + eine passende Karte auf dem Board; Trips = eine Karte auf der Hand + ein Paar auf dem Board", "correct": true },
-      { "text": "Beide Begriffe bedeuten exakt dasselbe, auch strategisch", "correct": false },
-      { "text": "Set = drei gleiche auf dem Board", "correct": false }
+      {
+        "text": "Set = Pocket Pair + eine passende Karte auf dem Board; Trips = eine Karte auf der Hand + ein Paar auf dem Board",
+        "correct": true
+      },
+      {
+        "text": "Beide Begriffe bedeuten exakt dasselbe, auch strategisch",
+        "correct": false
+      },
+      {
+        "text": "Set = drei gleiche auf dem Board",
+        "correct": false
+      }
     ],
     "explanation": "Beides ist ein Drilling, aber ein Set ist viel besser versteckt und daher meist wertvoller.",
-    "tags": ["begriffe", "set"]
+    "tags": [
+      "begriffe",
+      "set"
+    ]
   },
   {
-    "id": "12-003", "chapter": 12, "stoff": "grund", "points": 2, "type": "single",
+    "id": "12-003",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
     "question": "Was bedeutet „muck“?",
     "answers": [
-      { "text": "Karten verdeckt wegwerfen bzw. den Stapel abgeworfener Karten", "correct": true },
-      { "text": "Den Pot einsammeln", "correct": false },
-      { "text": "Den Small Blind zahlen", "correct": false }
+      {
+        "text": "Karten verdeckt wegwerfen bzw. den Stapel abgeworfener Karten",
+        "correct": true
+      },
+      {
+        "text": "Den Pot einsammeln",
+        "correct": false
+      },
+      {
+        "text": "Den Small Blind zahlen",
+        "correct": false
+      }
     ],
     "explanation": "„Muck“ ist sowohl der Stapel der abgeworfenen Karten als auch das Abwerfen selbst. Karten, die den Muck berühren, sind in der Regel tot.",
-    "tags": ["begriffe"]
+    "tags": [
+      "begriffe"
+    ]
+  },
+  {
+    "id": "12-004",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was bedeutet „Check“?",
+    "answers": [
+      {
+        "text": "Weiterschieben ohne zu setzen – nur möglich, solange in dieser Setzrunde noch niemand gesetzt hat",
+        "correct": true
+      },
+      {
+        "text": "Den Einsatz des Vorgängers mitgehen",
+        "correct": false
+      },
+      {
+        "text": "Die eigenen Karten anschauen",
+        "correct": false
+      },
+      {
+        "text": "Aussteigen und die Karten abwerfen",
+        "correct": false
+      }
+    ],
+    "explanation": "Beim Check bleibt man im Spiel, ohne Chips zu setzen. Liegt schon ein Einsatz vor, geht das nicht mehr – dann bleiben nur Mitgehen (Call), Erhöhen oder Aussteigen.",
+    "tip": "Am Tisch zeigt man einen Check meist durch Klopfen auf den Tisch an.",
+    "tags": [
+      "begriffe"
+    ]
+  },
+  {
+    "id": "12-005",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was ist ein „Limp“?",
+    "answers": [
+      {
+        "text": "Vor dem Flop nur den Big Blind bezahlen, ohne zu erhöhen",
+        "correct": true
+      },
+      {
+        "text": "Ein sehr kleiner Einsatz nach dem Flop",
+        "correct": false
+      },
+      {
+        "text": "Mit einer schwachen Hand all-in gehen",
+        "correct": false
+      },
+      {
+        "text": "Den Small Blind verdoppeln",
+        "correct": false
+      }
+    ],
+    "explanation": "Wer limpt, steigt preflop nur mit dem Betrag des Big Blinds ein. Im Gegensatz zu einer Erhöhung kann ein Limp den Pot nicht sofort gewinnen, deshalb gilt Limpen als erster Spieler meist als schwache Eröffnung.",
+    "tags": [
+      "begriffe",
+      "preflop"
+    ]
+  },
+  {
+    "id": "12-006",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was ist ein „Straddle“?",
+    "answers": [
+      {
+        "text": "Ein freiwilliger zusätzlicher Blind (meist doppelter Big Blind) vor dem Austeilen",
+        "correct": true
+      },
+      {
+        "text": "Eine Straße, der in der Mitte eine Karte fehlt",
+        "correct": false
+      },
+      {
+        "text": "Zwei Spieler, die gemeinsam gegen einen dritten spielen",
+        "correct": false
+      },
+      {
+        "text": "Ein All-in direkt nach dem Austeilen",
+        "correct": false
+      }
+    ],
+    "explanation": "Beim Straddle setzt ein Spieler (meist Under the Gun) freiwillig blind den doppelten Big Blind und darf dafür preflop als Letzter handeln. Das ist eine Cash-Game-Gewohnheit; in Turnieren ist der Straddle in der Regel nicht erlaubt.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen.",
+    "tags": [
+      "begriffe"
+    ]
+  },
+  {
+    "id": "12-007",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Du hast K-K, dein Gegner A-A, und vor dem Flop geht das ganze Geld in die Mitte. Wie nennt man diese Situation?",
+    "cards": {
+      "hero": [
+        "Kh",
+        "Kd"
+      ]
+    },
+    "answers": [
+      {
+        "text": "Cooler",
+        "correct": true
+      },
+      {
+        "text": "Bad Beat",
+        "correct": false
+      },
+      {
+        "text": "Slow Roll",
+        "correct": false
+      },
+      {
+        "text": "Freeroll",
+        "correct": false
+      }
+    ],
+    "explanation": "Ein Cooler ist eine Situation, in der zwei sehr starke Hände aufeinandertreffen und der Verlierer kaum vermeiden kann, viel zu verlieren. Ein Bad Beat wäre es nur, wenn die klar schwächere Hand am Ende gewinnt – hier liegt einfach die bessere Hand vorn.",
+    "tags": [
+      "begriffe",
+      "cooler"
+    ]
+  },
+  {
+    "id": "12-008",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was ist ein „Bad Beat“?",
+    "answers": [
+      {
+        "text": "Eine deutlich führende Hand verliert, weil der Gegner mit wenigen Outs noch trifft",
+        "correct": true
+      },
+      {
+        "text": "Jede verlorene Hand im Showdown",
+        "correct": false
+      },
+      {
+        "text": "Ein schlecht getimter Bluff",
+        "correct": false
+      },
+      {
+        "text": "Eine Hand, bei der man vor dem Flop aussteigt",
+        "correct": false
+      }
+    ],
+    "explanation": "Vom Bad Beat spricht man, wenn man als klarer Favorit verliert, weil der Gegner eine unwahrscheinliche Karte bekommt. Wer einfach die schlechtere Hand hatte, hat keinen Bad Beat erlitten.",
+    "tip": "Bad-Beat-Geschichten erzählt man besser kurz – am Tisch will sie selten jemand hören.",
+    "tags": [
+      "begriffe"
+    ]
+  },
+  {
+    "id": "12-009",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Wie nennt man deine Hand auf diesem Flop?",
+    "cards": {
+      "hero": [
+        "Qh",
+        "Qc"
+      ],
+      "board": [
+        "Jd",
+        "8s",
+        "3c"
+      ]
+    },
+    "answers": [
+      {
+        "text": "Overpair",
+        "correct": true
+      },
+      {
+        "text": "Top Pair",
+        "correct": false
+      },
+      {
+        "text": "Set",
+        "correct": false
+      },
+      {
+        "text": "Underpair",
+        "correct": false
+      }
+    ],
+    "explanation": "Ein Overpair ist ein Pocket Pair, das höher ist als jede Karte auf dem Board – hier Damen über J-8-3. Top Pair wäre es, wenn eine deiner Karten mit der höchsten Board-Karte ein Paar bildet.",
+    "tags": [
+      "begriffe",
+      "overpair"
+    ]
+  },
+  {
+    "id": "12-010",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Wie nennt man deine Hand auf diesem Flop?",
+    "cards": {
+      "hero": [
+        "7h",
+        "7d"
+      ],
+      "board": [
+        "7c",
+        "Kd",
+        "2s"
+      ]
+    },
+    "answers": [
+      {
+        "text": "Set",
+        "correct": true
+      },
+      {
+        "text": "Trips",
+        "correct": false
+      },
+      {
+        "text": "Overpair",
+        "correct": false
+      },
+      {
+        "text": "Full House",
+        "correct": false
+      }
+    ],
+    "explanation": "Mit einem Pocket Pair und der passenden dritten Karte auf dem Board hat man ein Set. Trips hieße es, wenn das Paar auf dem Board liegt und man nur eine passende Karte auf der Hand hat.",
+    "tip": "Ein Set ist gut versteckt, weil das Board kein Paar zeigt.",
+    "tags": [
+      "begriffe",
+      "set"
+    ]
+  },
+  {
+    "id": "12-011",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Welchen Draw hast du hier?",
+    "cards": {
+      "hero": [
+        "8c",
+        "9d"
+      ],
+      "board": [
+        "Tc",
+        "Jh",
+        "3s"
+      ]
+    },
+    "answers": [
+      {
+        "text": "Open-Ender (beidseitig offener Straßendraw)",
+        "correct": true
+      },
+      {
+        "text": "Gutshot (Straßendraw mit Lücke)",
+        "correct": false
+      },
+      {
+        "text": "Flush-Draw",
+        "correct": false
+      },
+      {
+        "text": "Gar keinen Draw",
+        "correct": false
+      }
+    ],
+    "explanation": "Mit 8-9-T-J fehlt dir eine Karte an einem der beiden Enden: Jede Sieben und jede Dame macht die Straße, das sind 8 Outs. Bei einem Gutshot fehlt eine Karte in der Mitte, dann gibt es nur 4 Outs.",
+    "tags": [
+      "begriffe",
+      "draw",
+      "open-ender"
+    ]
+  },
+  {
+    "id": "12-012",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "difficulty": 3,
+    "question": "Welche Starthand hält auf diesem Board die Nuts?",
+    "cards": {
+      "board": [
+        "Ah",
+        "Kh",
+        "7h",
+        "4c",
+        "2d"
+      ]
+    },
+    "answers": [
+      {
+        "text": "Herz-Dame und Herz-Bube",
+        "correct": true,
+        "cards": [
+          "Qh",
+          "Jh"
+        ]
+      },
+      {
+        "text": "Zwei Asse",
+        "correct": false,
+        "cards": [
+          "As",
+          "Ac"
+        ]
+      },
+      {
+        "text": "Fünf und Drei",
+        "correct": false,
+        "cards": [
+          "5s",
+          "3c"
+        ]
+      },
+      {
+        "text": "Ass und König",
+        "correct": false,
+        "cards": [
+          "Ad",
+          "Kc"
+        ]
+      }
+    ],
+    "explanation": "Auf dem Board liegen drei Herz, also ist ein Flush möglich – und ein Full House oder Vierling nicht, weil das Board kein Paar hat. Den höchsten Flush bildet Herz-Dame mit Herz-Bube: A-K-Q-J-7. Straße (Wheel) und Drilling Asse sind stark, aber schwächer als jeder Flush.",
+    "tags": [
+      "begriffe",
+      "nuts"
+    ]
+  },
+  {
+    "id": "12-013",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was ist der „Rake“?",
+    "answers": [
+      {
+        "text": "Die Gebühr, die der Veranstalter (z. B. das Casino) einbehält",
+        "correct": true
+      },
+      {
+        "text": "Der Mindesteinsatz in einer Setzrunde",
+        "correct": false
+      },
+      {
+        "text": "Der Stapel der abgeworfenen Karten",
+        "correct": false
+      },
+      {
+        "text": "Ein Bonus für die beste Hand des Abends",
+        "correct": false
+      }
+    ],
+    "explanation": "Im Cash Game nimmt das Haus meist einen kleinen Anteil aus jedem Pot, im Turnier steckt die Gebühr im Buy-in. In einer privaten Runde ohne Veranstalter gibt es normalerweise keinen Rake.",
+    "tags": [
+      "begriffe"
+    ]
+  },
+  {
+    "id": "12-014",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was ist ein „Hero Call“?",
+    "answers": [
+      {
+        "text": "Ein Call mit einer eher schwachen Hand, weil man einen Bluff des Gegners vermutet",
+        "correct": true
+      },
+      {
+        "text": "Ein Call mit den Nuts",
+        "correct": false
+      },
+      {
+        "text": "Der erste Call des Abends",
+        "correct": false
+      },
+      {
+        "text": "Ein Call, den der Spieler ankündigt, bevor er an der Reihe ist",
+        "correct": false
+      }
+    ],
+    "explanation": "Beim Hero Call zahlt man mit einer Hand, die nur einen Bluff schlägt – man „liest“ den Gegner auf einen Bluff. Mit den Nuts zu callen erfordert dagegen keinen Mut.",
+    "tip": "Gegen Spieler, die selten bluffen, ist ein Hero Call meist teuer.",
+    "tags": [
+      "begriffe",
+      "hero-call"
+    ]
+  },
+  {
+    "id": "12-015",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was ist ein „Backdoor“-Draw?",
+    "answers": [
+      {
+        "text": "Ein Draw, für den sowohl Turn als auch River passen müssen",
+        "correct": true
+      },
+      {
+        "text": "Ein Draw auf die Nuts",
+        "correct": false
+      },
+      {
+        "text": "Ein Draw, den nur der Spieler am Button haben kann",
+        "correct": false
+      },
+      {
+        "text": "Ein Draw mit nur einem einzigen Out",
+        "correct": false
+      }
+    ],
+    "explanation": "Beim Backdoor-Draw fehlen nach dem Flop noch zwei Karten, z. B. mit drei Herz zum Flush. Er geht nur auf, wenn Turn und River beide passen, und ist deshalb deutlich schwächer als ein normaler Draw.",
+    "tags": [
+      "begriffe",
+      "draw"
+    ]
+  },
+  {
+    "id": "12-016",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Wie nennt man einen Flop wie diesen?",
+    "cards": {
+      "board": [
+        "Kc",
+        "8d",
+        "3h"
+      ]
+    },
+    "answers": [
+      {
+        "text": "Rainbow",
+        "correct": true
+      },
+      {
+        "text": "Monotone",
+        "correct": false
+      },
+      {
+        "text": "Two-Tone",
+        "correct": false
+      },
+      {
+        "text": "Paired Board",
+        "correct": false
+      }
+    ],
+    "explanation": "„Rainbow“ heißt ein Flop mit drei verschiedenen Farben – darauf ist noch kein Flush-Draw möglich. Monotone sind drei Karten einer Farbe, Two-Tone zwei einer Farbe.",
+    "tags": [
+      "begriffe",
+      "board"
+    ]
+  },
+  {
+    "id": "12-017",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "single",
+    "question": "Was ist ein „Freeroll“-Turnier?",
+    "answers": [
+      {
+        "text": "Ein Turnier ohne Startgebühr, in dem trotzdem Preise ausgespielt werden",
+        "correct": true
+      },
+      {
+        "text": "Ein Turnier, in dem man beliebig oft nachkaufen darf",
+        "correct": false
+      },
+      {
+        "text": "Ein Turnier ohne Blinds",
+        "correct": false
+      },
+      {
+        "text": "Eine Hand, in der alle Spieler checken",
+        "correct": false
+      }
+    ],
+    "explanation": "Beim Freeroll zahlt niemand ein Buy-in, die Preise stellt der Veranstalter. Innerhalb einer Hand bedeutet „Freeroll“ außerdem: Man kann nur noch splitten oder gewinnen, aber nicht mehr verlieren.",
+    "tags": [
+      "begriffe",
+      "turnier"
+    ]
+  },
+  {
+    "id": "12-018",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "multi",
+    "question": "Welche Aussagen zum „Showdown“ stimmen?",
+    "answers": [
+      {
+        "text": "Der Showdown ist das Aufdecken nach der letzten Setzrunde, wenn noch mindestens zwei Spieler dabei sind",
+        "correct": true
+      },
+      {
+        "text": "Steigen alle bis auf einen aus, gibt es keinen Showdown",
+        "correct": true
+      },
+      {
+        "text": "Wer im Showdown verliert, muss seine Karten immer zeigen",
+        "correct": false
+      },
+      {
+        "text": "Im Showdown zählt die beste Fünferhand jedes Spielers",
+        "correct": true
+      }
+    ],
+    "explanation": "Zum Showdown kommt es nur, wenn nach dem River noch mindestens zwei Spieler im Pot sind. Wer sieht, dass er verloren hat, darf seine Karten in der Regel verdeckt in den Muck werfen. Wer den Pot beanspruchen will, muss dagegen beide Karten offen zeigen.",
+    "tags": [
+      "begriffe",
+      "showdown"
+    ]
+  },
+  {
+    "id": "12-019",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "multi",
+    "question": "Welche Begriffe bezeichnen einen Draw (eine noch unfertige Hand)?",
+    "answers": [
+      {
+        "text": "Gutshot",
+        "correct": true
+      },
+      {
+        "text": "Open-Ender",
+        "correct": true
+      },
+      {
+        "text": "Flush-Draw",
+        "correct": true
+      },
+      {
+        "text": "Overpair",
+        "correct": false
+      },
+      {
+        "text": "Set",
+        "correct": false
+      }
+    ],
+    "explanation": "Gutshot, Open-Ender und Flush-Draw brauchen noch eine passende Karte, um zur Straße bzw. zum Flush zu werden. Overpair und Set sind dagegen schon fertige Hände.",
+    "tags": [
+      "begriffe",
+      "draw"
+    ]
+  },
+  {
+    "id": "12-020",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "multi",
+    "question": "Welche Aussagen zu „Fish“ und „Reg“ stimmen?",
+    "answers": [
+      {
+        "text": "„Reg“ (Regular) ist ein Stammspieler, der regelmäßig und meist solide spielt",
+        "correct": true
+      },
+      {
+        "text": "„Fish“ nennt man einen Spieler, der viele Fehler macht – oft ein Freizeitspieler",
+        "correct": true
+      },
+      {
+        "text": "Es ist üblich und höflich, Mitspieler am Tisch so zu nennen",
+        "correct": false
+      },
+      {
+        "text": "„Fish“ ist eine offizielle Spielerklasse in Turnieren",
+        "correct": false
+      }
+    ],
+    "explanation": "Beide Begriffe beschreiben eine Spielweise, keine Person, und stammen aus dem Poker-Jargon. Wer Mitspieler offen als „Fish“ bezeichnet, verdirbt die Stimmung – am Heimtisch sollte man das lassen.",
+    "tags": [
+      "begriffe",
+      "etikette"
+    ]
+  },
+  {
+    "id": "12-021",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "multi",
+    "question": "Welche Aussagen zu „Check“ und „Limp“ stimmen?",
+    "answers": [
+      {
+        "text": "Checken geht nur, solange in der laufenden Setzrunde noch niemand gesetzt hat",
+        "correct": true
+      },
+      {
+        "text": "Der Big Blind darf preflop checken, wenn alle anderen nur gelimpt haben",
+        "correct": true
+      },
+      {
+        "text": "Limpen heißt, preflop nur den Big Blind zu bezahlen",
+        "correct": true
+      },
+      {
+        "text": "Ein Limp ist dasselbe wie ein Check",
+        "correct": false
+      }
+    ],
+    "explanation": "Der Big Blind hat seinen Einsatz schon gebracht; wurde nicht erhöht, kann er preflop checken. Ein Limp kostet dagegen Chips (den Big Blind) und ist daher ein Call, kein Check.",
+    "tags": [
+      "begriffe",
+      "preflop"
+    ]
+  },
+  {
+    "id": "12-022",
+    "chapter": 12,
+    "stoff": "grund",
+    "points": 2,
+    "type": "multi",
+    "question": "Welche Situationen sind ein typischer Bad Beat?",
+    "answers": [
+      {
+        "text": "Du hast A-A, der Gegner bezahlt dein All-in vor dem Flop mit 7-2 und trifft am River zwei Paare",
+        "correct": true
+      },
+      {
+        "text": "Du hast ein Set Könige, der Gegner ein Set Asse",
+        "correct": false
+      },
+      {
+        "text": "Dein Flush auf dem Turn verliert, weil am River die einzige noch helfende Karte für den Gegner kommt",
+        "correct": true
+      },
+      {
+        "text": "Du gehst mit 2-3 gegen A-A all-in und verlierst",
+        "correct": false
+      }
+    ],
+    "explanation": "Ein Bad Beat ist eine Niederlage als klarer Favorit, weil der Gegner spät noch trifft. Set gegen höheres Set ist ein Cooler – die bessere Hand gewinnt. Wer als klarer Außenseiter verliert, hat schlicht die schlechtere Hand gehabt.",
+    "tags": [
+      "begriffe",
+      "cooler"
+    ]
   }
 ]

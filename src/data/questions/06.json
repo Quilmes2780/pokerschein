@@ -34,5 +34,202 @@
     ],
     "explanation": "Pot Odds betrachten nur den aktuellen Pot. Implizite Odds rechnen die Chips dazu, die du auf späteren Straßen noch gewinnen kannst, wenn du deine Hand triffst – sie hängen davon ab, wie viel der Gegner noch hat und ob er zahlt.",
     "tags": ["pot-odds", "begriffe"]
+  },
+  {
+    "id": "06-005", "chapter": 6, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Pot 100, Gegner setzt 75. Wie viel Equity brauchst du mindestens für einen Call?",
+    "check": { "kind": "pot-odds", "pot": 100, "bet": 75 },
+    "answer": 30, "tolerance": 1, "unit": "%",
+    "explanation": "Du zahlst 75 in einen Pot, der danach 100 + 75 + 75 = 250 groß ist. 75 ÷ 250 = 30 %. Wer 75 ÷ 175 rechnet, vergisst den eigenen Call im Pot.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-006", "chapter": 6, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Pot 300, Gegner setzt 200. Wie viel Equity brauchst du mindestens für einen Call (auf ganze Prozent gerundet)?",
+    "check": { "kind": "pot-odds", "pot": 300, "bet": 200 },
+    "answer": 29, "tolerance": 1, "unit": "%",
+    "explanation": "Pot nach deinem Call: 300 + 200 + 200 = 700. 200 ÷ 700 ≈ 28,6 %, gerundet 29 %.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-007", "chapter": 6, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Pot 60, Gegner setzt 20 (ein Drittel des Pots). Benötigte Equity?",
+    "check": { "kind": "pot-odds", "pot": 60, "bet": 20 },
+    "answer": 20, "tolerance": 1, "unit": "%",
+    "explanation": "20 ÷ (60 + 20 + 20) = 20 ÷ 100 = 20 %. Kleine Einsätze geben dir gute Pot Odds – deshalb darfst du gegen kleine Bets mit mehr Händen callen.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-008", "chapter": 6, "stoff": "grund", "points": 4, "type": "number", "difficulty": 2,
+    "question": "Pot 100, Gegner geht mit 50 all-in. Angenommen, du gewinnst in genau 30 % der Fälle. Wie hoch ist der Erwartungswert (EV) deines Calls in Chips?",
+    "answer": 10, "tolerance": 0, "unit": "Chips",
+    "explanation": "Gewinnst du, bekommst du 150 (Pot plus Einsatz des Gegners), verlierst du, sind deine 50 weg: 0,3 × 150 − 0,7 × 50 = 45 − 35 = +10. Gleichbedeutend: 0,3 × 200 (ganzer Pot) − 50 = +10. Positiver EV heißt: auf lange Sicht lohnt der Call.",
+    "tags": ["ev"]
+  },
+  {
+    "id": "06-009", "chapter": 6, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Pot 300, Gegner setzt 100. Welche Pot Odds bekommst du als Verhältnis „x : 1“? Gib x an.",
+    "answer": 4, "tolerance": 0, "unit": ": 1",
+    "explanation": "Im Pot liegen nach der Bet 300 + 100 = 400, du zahlst 100: Pot Odds 4 : 1. Das entspricht 100 ÷ 500 = 20 % benötigter Equity – Verhältnis und Prozent sind zwei Schreibweisen derselben Sache.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-010", "chapter": 6, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Pot 100, Gegner setzt 200 (Overbet, doppelter Pot). Benötigte Equity?",
+    "check": { "kind": "pot-odds", "pot": 100, "bet": 200 },
+    "answer": 40, "tolerance": 1, "unit": "%",
+    "explanation": "200 ÷ (100 + 200 + 200) = 200 ÷ 500 = 40 %. Je größer der Einsatz im Verhältnis zum Pot, desto mehr Equity brauchst du – auch bei riesigen Bets bleibt sie aber unter 50 %.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-011", "chapter": 6, "stoff": "grund", "points": 4, "type": "number", "difficulty": 3,
+    "question": "Turn. Dein Gegner (Spieler 1) zeigt seine Hand. Wie viele Outs hast du am River, um allein zu gewinnen?",
+    "cards": { "hero": ["Jh", "Th"], "villain": [["Qh", "Kd"]], "board": ["Qs", "9d", "3c", "2h"] },
+    "check": { "kind": "outs", "hero": ["Jh", "Th"], "villain": ["Qh", "Kd"], "board": ["Qs", "9d", "3c", "2h"] },
+    "answer": 7, "tolerance": 0, "unit": "Outs",
+    "explanation": "Du hast einen Open-Ended Straight Draw: Jeder König und jede Acht macht deine Straße. Einen König hält aber der Gegner, also bleiben 3 Könige + 4 Achten = 7 Outs. Ein Bube oder eine Zehn hilft nicht – ein Paar schlägt sein Damenpaar nicht.",
+    "tags": ["outs", "blocker"]
+  },
+  {
+    "id": "06-012", "chapter": 6, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Turn, Pot 100, Gegner setzt 25. Du hast einen Flush-Draw und gehst davon aus, dass nur der Flush gewinnt. Call oder Fold – allein nach Pot Odds?",
+    "cards": { "hero": ["Kh", "Jh"], "board": ["Ah", "8h", "4c", "2s"] },
+    "answers": [
+      { "text": "Call: Du brauchst rund 17 % und triffst mit rund 19,6 %", "correct": true },
+      { "text": "Fold: Du brauchst 25 % und triffst nur mit rund 19,6 %", "correct": false },
+      { "text": "Fold: Ein Draw am Turn ist nie einen Call wert", "correct": false }
+    ],
+    "explanation": "Benötigt: 25 ÷ (100 + 25 + 25) ≈ 16,7 %. Mit 9 Outs von 46 unbekannten Karten triffst du in rund 19,6 % – das reicht. Der häufige Fehler ist, die Bet (25) mit der benötigten Equity (25 %) zu verwechseln.",
+    "tags": ["pot-odds", "outs"]
+  },
+  {
+    "id": "06-013", "chapter": 6, "stoff": "grund", "points": 4, "type": "single", "difficulty": 2,
+    "question": "Flop, Pot 100. Dein Gegner geht mit 100 all-in, du siehst also Turn und River. Du gehst davon aus, dass nur deine Straße gewinnt. Call oder Fold – allein nach Pot Odds?",
+    "cards": { "hero": ["8c", "7d"], "board": ["9s", "6h", "Kd"] },
+    "answers": [
+      { "text": "Call: Mit 8 Outs liegst du bei rund 50 %", "correct": false },
+      { "text": "Knapper Fold: Du brauchst rund 33 %, triffst aber nur mit rund 31,5 %", "correct": true },
+      { "text": "Call: Du brauchst nur rund 25 %", "correct": false }
+    ],
+    "explanation": "Benötigt: 100 ÷ (100 + 100 + 100) ≈ 33,3 %. Mit 8 Outs triffst du bis zum River exakt in rund 31,5 % – knapp zu wenig. Beim All-in gibt es keine impliziten Odds, denn es kann nichts mehr dazukommen.",
+    "tags": ["pot-odds", "outs"]
+  },
+  {
+    "id": "06-014", "chapter": 6, "stoff": "grund", "points": 4, "type": "single", "difficulty": 3,
+    "question": "Turn, Pot 200. Spieler 1 geht mit 100 all-in und zeigt seine Hand. Call oder Fold?",
+    "cards": { "hero": ["6d", "5d"], "villain": [["Kc", "Ks"]], "board": ["Kd", "7c", "4d", "2h"] },
+    "answers": [
+      { "text": "Call: 13 Outs von 44 Karten ergeben rund 30 %, du brauchst 25 %", "correct": true },
+      { "text": "Call: 15 Outs (9 Karo + 6 Straßenkarten) ergeben rund 34 %", "correct": false },
+      { "text": "Fold: Gegen ein Set hat ein Draw keine Chance", "correct": false }
+    ],
+    "explanation": "Benötigt: 100 ÷ 400 = 25 %. Von 9 Karo helfen Karo-Zwei und Karo-Sieben dem Gegner zum Full House, dazu kommen die sechs übrigen Dreien und Achten: 13 Outs. Unbekannt sind 44 Karten, weil du die Gegnerhand siehst – 13 ÷ 44 ≈ 29,5 %, also Call.",
+    "tags": ["pot-odds", "outs"]
+  },
+  {
+    "id": "06-015", "chapter": 6, "stoff": "grund", "points": 4, "type": "table",
+    "question": "Flop, nur noch du (markiert) und Sitz 5 sind in der Hand. Im Pot liegen 240, Sitz 5 setzt 80. Wie viel Equity brauchst du für einen Call?",
+    "table": {
+      "seats": 6, "button": 6, "hero": 3, "pot": 240,
+      "stacks": { "3": 2000, "5": 1800 },
+      "actions": [{ "seat": 5, "text": "Bet 80" }]
+    },
+    "answers": [
+      { "text": "20 %", "correct": true },
+      { "text": "25 %", "correct": false },
+      { "text": "33 %", "correct": false },
+      { "text": "Etwa 17 %", "correct": false }
+    ],
+    "explanation": "Pot nach deinem Call: 240 + 80 + 80 = 400. 80 ÷ 400 = 20 %. Wer 80 ÷ 320 rechnet (25 %), lässt den eigenen Call weg.",
+    "tags": ["pot-odds", "tisch"]
+  },
+  {
+    "id": "06-016", "chapter": 6, "stoff": "grund", "points": 4, "type": "table", "difficulty": 2,
+    "question": "Turn, Pot 500. Sitz 2 geht mit seinen letzten 250 all-in. Du (markiert) hast einen Flush-Draw (9 Outs, rund 19,6 % für den River). Was ist richtig?",
+    "table": {
+      "seats": 6, "button": 4, "hero": 5, "pot": 500,
+      "stacks": { "2": 0, "5": 3000 },
+      "actions": [{ "seat": 2, "text": "All-in 250" }]
+    },
+    "answers": [
+      { "text": "Call: Du hast hohe implizite Odds, weil du viele Chips hast", "correct": false },
+      { "text": "Fold: Du brauchst 25 %, und implizite Odds gibt es nicht, weil der Gegner all-in ist", "correct": true },
+      { "text": "Call: Du brauchst nur rund 17 %", "correct": false }
+    ],
+    "explanation": "Benötigt: 250 ÷ (500 + 250 + 250) = 25 %, du hast nur rund 19,6 %. Implizite Odds hängen am kleineren Stack: Der Gegner hat nichts mehr, also kannst du bei Treffer nichts zusätzlich gewinnen. Deine eigenen 3.000 Chips spielen keine Rolle.",
+    "tags": ["pot-odds", "implizite-odds", "tisch"]
+  },
+  {
+    "id": "06-017", "chapter": 6, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Wann sind deine impliziten Odds in der Regel gut?",
+    "answers": [
+      { "text": "Du und dein Gegner habt noch viele Chips hinter", "correct": true },
+      { "text": "Dein Draw ist gut versteckt (z. B. ein Gutshot auf unauffälligem Board)", "correct": true },
+      { "text": "Der Gegner zahlt erfahrungsgemäß gern aus", "correct": true },
+      { "text": "Der Gegner ist bereits all-in", "correct": false },
+      { "text": "Der Gegner hat nur noch einen Big Blind übrig", "correct": false }
+    ],
+    "explanation": "Implizite Odds sind Chips, die du nach einem Treffer noch gewinnst – dafür muss der Gegner Chips haben und bereit sein zu zahlen. Ein offensichtlicher Draw (drei Karten einer Farbe kommen an) wird seltener ausbezahlt als ein versteckter. Ist der Gegner all-in oder fast pleite, gibt es nichts mehr zu holen.",
+    "tags": ["implizite-odds"]
+  },
+  {
+    "id": "06-018", "chapter": 6, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Hände haben typischerweise „Reverse Implied Odds“ (wenn sie treffen, verlieren sie oft viel)?",
+    "answers": [
+      { "text": "A-4 auf einem Flop mit Ass (Top Pair, schwacher Kicker)", "correct": true },
+      { "text": "Ein kleiner Flush-Draw wie 6-5 suited, wenn ein höherer Flush möglich ist", "correct": true },
+      { "text": "Das untere Ende einer Straße (z. B. 5-6 auf 7-8-9)", "correct": true },
+      { "text": "Der Nut Flush Draw (Ass in der Farbe)", "correct": false }
+    ],
+    "explanation": "Reverse Implied Odds heißt: Du triffst, bist aber oft trotzdem hinten und zahlst dann viel. Ein schwacher Kicker, der kleine Flush und das untere Ende der Straße („Idiot End“) laufen in der Regel gegen bessere Hände. Der Nut Flush ist dagegen die beste Hand ihrer Art.",
+    "tags": ["implizite-odds"]
+  },
+  {
+    "id": "06-019", "chapter": 6, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Aussagen zum Erwartungswert (EV) sind richtig?",
+    "answers": [
+      { "text": "Ein Call mit positivem EV kann die einzelne Hand trotzdem verlieren", "correct": true },
+      { "text": "EV = Gewinnchance × möglicher Gewinn − Verlustchance × Einsatz", "correct": true },
+      { "text": "Wenn du die Hand verlierst, war der Call falsch", "correct": false },
+      { "text": "Ein +EV-Call bringt bei jeder Hand Gewinn", "correct": false }
+    ],
+    "explanation": "EV ist der Durchschnitt über sehr viele gleiche Situationen. Ob eine Entscheidung gut war, misst man am EV, nicht am Ergebnis der einzelnen Hand. Wer nach dem Ergebnis urteilt („Resulting“), lernt die falschen Lehren.",
+    "tags": ["ev"]
+  },
+  {
+    "id": "06-020", "chapter": 6, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Aussagen zur Fold Equity sind richtig?",
+    "answers": [
+      { "text": "Fold Equity hast du nur, wenn du setzt oder erhöhst – nicht beim Call", "correct": true },
+      { "text": "Ein Semi-Bluff mit einem Draw kann auf zwei Wegen gewinnen: Der Gegner foldet, oder du triffst", "correct": true },
+      { "text": "Gegen einen Spieler, der nie foldet, hat ein Bluff keine Fold Equity", "correct": true },
+      { "text": "Je weniger Chips du für dein All-in hast, desto mehr Fold Equity hast du in der Regel", "correct": false }
+    ],
+    "explanation": "Fold Equity ist der Wert, der daraus entsteht, dass der Gegner aufgibt – das geht nur, wenn du Druck machst. Ein sehr kleines All-in setzt den Gegner kaum unter Druck, er callt in der Regel billig. Deshalb sind Semi-Bluffs mit Draws stärker als reine Bluffs.",
+    "tags": ["fold-equity"]
+  },
+  {
+    "id": "06-021", "chapter": 6, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Aussagen zur benötigten Equity sind richtig?",
+    "answers": [
+      { "text": "Gegen eine halbe Pot-Bet brauchst du 25 %", "correct": true },
+      { "text": "Gegen eine Pot-Bet brauchst du rund 33 %", "correct": true },
+      { "text": "Gegen eine Bet vom doppelten Pot brauchst du 50 %", "correct": false },
+      { "text": "Je größer die Bet im Verhältnis zum Pot, desto mehr Equity brauchst du", "correct": true }
+    ],
+    "explanation": "Formel: Einsatz ÷ (Pot + 2 × Einsatz). Halber Pot: 50 ÷ 200 = 25 %, Pot: 100 ÷ 300 ≈ 33 %, doppelter Pot: 200 ÷ 500 = 40 % – nicht 50 %. Die benötigte Equity steigt mit der Bet-Größe, erreicht 50 % aber nie.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-022", "chapter": 6, "stoff": "grund", "points": 4, "type": "single", "difficulty": 2,
+    "question": "Flop, Pot 100. Dein Gegner geht mit 100 all-in. Du hast einen Flush-Draw und gehst davon aus, dass nur der Flush gewinnt. Call oder Fold – allein nach Pot Odds?",
+    "cards": { "hero": ["Js", "Ts"], "board": ["8s", "3s", "2d"] },
+    "answers": [
+      { "text": "Knapper Call: Du brauchst rund 33 % und triffst bis zum River mit rund 35 %", "correct": true },
+      { "text": "Fold: Du triffst nur mit rund 19 %", "correct": false },
+      { "text": "Fold: Du brauchst 50 %, weil der Gegner den ganzen Pot setzt", "correct": false }
+    ],
+    "explanation": "Benötigt: 100 ÷ 300 ≈ 33,3 %. Weil der Gegner all-in ist, siehst du Turn und River ohne weitere Bets: 9 Outs treffen exakt in rund 35 %. Die rund 19 % gelten nur für eine einzige Karte.",
+    "tags": ["pot-odds", "outs"]
   }
 ]

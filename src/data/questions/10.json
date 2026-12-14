@@ -22,5 +22,241 @@
     ],
     "explanation": "Freizeitspieler kontrollieren ihr Verhalten meist weniger als Profis. Einzelne Signale sind unsicher – zittern kann auch Aufregung über eine sehr starke Hand sein. Achte deshalb auf Veränderungen gegenüber dem gewohnten Verhalten und bleib selbst gleichförmig.",
     "tags": ["tells", "psychologie"]
+  },
+  {
+    "id": "10-003", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Du gehst vor dem Flop mit Ass-Ass All-in, dein Gegner callt mit König-König – und trifft einen dritten König. Wie bewertest du deine Entscheidung?",
+    "cards": { "hero": ["As", "Ah"], "board": ["Kd", "7c", "2s", "9h", "4c"] },
+    "answers": [
+      { "text": "Sie war gut – du warst klarer Favorit, das Ergebnis ändert daran nichts", "correct": true },
+      { "text": "Sie war schlecht, denn du hast verloren", "correct": false },
+      { "text": "Mit Assen hätte man lieber nur callen sollen, dann wäre das nicht passiert", "correct": false },
+      { "text": "Gegen König-König sollte man Asse vor dem Flop folden", "correct": false }
+    ],
+    "explanation": "Die Qualität einer Entscheidung misst sich an dem, was du zum Zeitpunkt der Entscheidung wusstest, nicht am Ergebnis einer einzelnen Hand. Mit Ass-Ass gegen König-König bist du vor dem Flop klarer Favorit, verlierst aber trotzdem manchmal. Wer nach dem Ergebnis urteilt („Resulting“), zieht oft die falschen Schlüsse.",
+    "tip": "Frag dich nach einer Hand: Würde ich mit dem, was ich wusste, wieder so spielen?",
+    "tags": ["ergebnisdenken", "psychologie"]
+  },
+  {
+    "id": "10-004", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 1,
+    "question": "Ein Gegner hat mit zwei kleinen Herzkarten bis zum River gecallt und schlägt deine Asse mit einem Flush. Du ärgerst dich sehr. Was ist jetzt meist die beste Reaktion?",
+    "cards": { "hero": ["Ac", "Ad"], "board": ["Kh", "8c", "2h", "9s", "5h"] },
+    "answers": [
+      { "text": "Kurz durchatmen, notfalls eine Pause machen und die nächsten Hände bewusst ruhig spielen", "correct": true },
+      { "text": "Die Verluste sofort mit vielen lockeren Calls zurückholen", "correct": false },
+      { "text": "Dem Gegner ausführlich erklären, wie schlecht er gespielt hat", "correct": false },
+      { "text": "Ab sofort nur noch mit Assen spielen – die gewinnen ja wenigstens meistens", "correct": false }
+    ],
+    "explanation": "Nach einem Bad Beat ist die Gefahr groß, in Tilt zu geraten und emotional statt überlegt zu spielen. Eine kurze Pause hilft oft, den Kopf freizubekommen. Den Gegner zu belehren ist unhöflich und kann dazu führen, dass er künftig besser spielt.",
+    "tags": ["tilt", "bad-beat", "psychologie"]
+  },
+  {
+    "id": "10-005", "chapter": 10, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 1,
+    "question": "Welche Anzeichen sprechen dafür, dass du selbst gerade auf Tilt bist?",
+    "answers": [
+      { "text": "Du willst deine Verluste unbedingt sofort zurückholen", "correct": true },
+      { "text": "Du spielst deutlich mehr Hände als sonst", "correct": true },
+      { "text": "Du ärgerst dich noch über eine Hand von vor zehn Minuten", "correct": true },
+      { "text": "Du foldest vor dem Flop eine schwache Hand", "correct": false }
+    ],
+    "explanation": "Typisch für Tilt sind der Drang, Verluste schnell auszugleichen, ein lockerer werdendes Spiel und Gedanken, die noch bei einer alten Hand hängen. Eine schwache Hand zu folden ist dagegen ganz normale, disziplinierte Spielweise.",
+    "tip": "Wer zwei dieser Anzeichen bei sich bemerkt, sollte eine kurze Pause einlegen.",
+    "tags": ["tilt", "psychologie"]
+  },
+  {
+    "id": "10-006", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 1,
+    "question": "Ein Mitspieler callt fast jeden Einsatz bis zum Showdown („Calling Station“). Wie passt du dich als Faustregel an?",
+    "answers": [
+      { "text": "Weniger bluffen und mit guten Händen eher auf Value setzen", "correct": true },
+      { "text": "Besonders oft bluffen, damit er irgendwann foldet", "correct": false },
+      { "text": "Gegen ihn nur noch checken, egal was du hast", "correct": false },
+      { "text": "Nichts ändern – Anpassungen an einzelne Gegner lohnen sich nicht", "correct": false }
+    ],
+    "explanation": "Ein Bluff funktioniert nur, wenn der Gegner auch einmal foldet – gegen jemanden, der fast immer callt, gehen Bluffs deshalb meist schief. Dafür bezahlt er deine guten Hände häufig. In der Regel lohnt es sich also, gegen ihn weniger zu bluffen und mit starken Händen zu setzen.",
+    "tags": ["anpassung", "freizeitspieler", "psychologie"]
+  },
+  {
+    "id": "10-007", "chapter": 10, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Welche Faustregeln zum Anpassen an Freizeitspieler sind sinnvoll?",
+    "answers": [
+      { "text": "Gegen Spieler, die fast alles callen, in der Regel weniger bluffen", "correct": true },
+      { "text": "Mit starken Händen gegen solche Spieler oft etwas größer auf Value setzen", "correct": true },
+      { "text": "Komplizierte Mehrfach-Bluffs funktionieren gegen unerfahrene Spieler meist besonders gut", "correct": false },
+      { "text": "Gegen sehr vorsichtige Spieler, die oft folden, können Bluffs häufiger funktionieren", "correct": true }
+    ],
+    "explanation": "Die Faustregel lautet: Bluffs gegen Spieler, die folden können; Value Bets gegen Spieler, die gern callen. Komplizierte Bluffs setzen voraus, dass der Gegner deine Geschichte versteht und darauf reagiert – unerfahrene Spieler achten oft nur auf ihre eigenen Karten. Das sind Tendenzen, keine Garantien.",
+    "tags": ["anpassung", "freizeitspieler", "psychologie"]
+  },
+  {
+    "id": "10-008", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Du wurdest heute zweimal beim Bluffen erwischt und hast die Karten jeweils gezeigt. Was folgt daraus meist für dein Image?",
+    "answers": [
+      { "text": "Deine starken Hände werden öfter bezahlt, weil man dir Bluffs zutraut", "correct": true },
+      { "text": "Deine Bluffs funktionieren jetzt besonders gut", "correct": false },
+      { "text": "Gar nichts – Gegner merken sich so etwas nicht", "correct": false },
+      { "text": "Du solltest nun so lange bluffen, bis es wieder klappt", "correct": false }
+    ],
+    "explanation": "Wer als Bluffer gilt, bekommt seine Einsätze oft eher bezahlt. Das ist gut für Value Bets mit starken Händen, aber schlecht für weitere Bluffs. Viele Freizeitspieler erinnern sich gut an gezeigte Bluffs.",
+    "tip": "Ein „wildes“ Image lässt sich nutzen: mit guten Händen setzen und sich bezahlen lassen.",
+    "tags": ["image", "psychologie"]
+  },
+  {
+    "id": "10-009", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Du hast eine Stunde lang fast jede Hand gefoldet und giltst als sehr vorsichtig („tight“). Was gilt dann oft?",
+    "answers": [
+      { "text": "Deine Erhöhungen werden eher respektiert, ein gelegentlicher Steal funktioniert häufiger", "correct": true },
+      { "text": "Gegner callen deine Raises jetzt besonders gern", "correct": false },
+      { "text": "Ein tightes Image hat keinerlei Einfluss auf die Gegner", "correct": false },
+      { "text": "Du musst jetzt jede Hand spielen, um das Image zu ändern", "correct": false }
+    ],
+    "explanation": "Wer lange nur starke Hände spielt, dem trauen die Gegner bei einem Raise meist eine gute Hand zu und folden öfter. Das kann man gelegentlich für einen Steal nutzen. Wie stark der Effekt ist, hängt davon ab, wie aufmerksam die Gegner sind.",
+    "tags": ["image", "psychologie"]
+  },
+  {
+    "id": "10-010", "chapter": 10, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Alle folden bis zu dir am Button (markierter Sitz). Beide Blinds spielen heute sehr vorsichtig und folden oft. Was ist meist eine sinnvolle Überlegung?",
+    "table": {
+      "seats": 6, "button": 4, "hero": 4,
+      "actions": [
+        { "seat": 1, "text": "Fold" },
+        { "seat": 2, "text": "Fold" },
+        { "seat": 3, "text": "Fold" }
+      ]
+    },
+    "answers": [
+      { "text": "Mit einer breiteren Auswahl an Händen erhöhen, weil die Blinds oft folden (Steal)", "correct": true },
+      { "text": "Nur mit Ass-Ass erhöhen, alles andere folden", "correct": false },
+      { "text": "Immer nur callen, um die Blinds nicht zu verärgern", "correct": false },
+      { "text": "Position und Gegner spielen hier keine Rolle", "correct": false }
+    ],
+    "explanation": "Am Button hast du nach dem Flop immer die letzte Aktion, und gegen vorsichtige Blinds gewinnt ein Raise oft schon ohne Gegenwehr. Deshalb kann man hier in der Regel mit mehr Händen erhöhen als aus früher Position. Wehren sich die Blinds häufiger, sollte man den Steal-Bereich wieder enger machen.",
+    "tags": ["image", "position", "steal", "psychologie"]
+  },
+  {
+    "id": "10-011", "chapter": 10, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Du (markierter Sitz) spielst am Button gegen den Big Blind, der heute fast jeden Einsatz bis zum Ende callt. Auf dem River hast du nichts getroffen, er checkt zu dir. Was ist meist die beste Wahl?",
+    "table": {
+      "seats": 6, "button": 3, "hero": 3,
+      "actions": [
+        { "seat": 5, "text": "Check" }
+      ]
+    },
+    "answers": [
+      { "text": "Ebenfalls checken – gegen jemanden, der fast immer callt, lohnt ein Bluff selten", "correct": true },
+      { "text": "All-in gehen, damit er endlich foldet", "correct": false },
+      { "text": "Einen kleinen Bluff setzen, das klappt gegen ihn besonders oft", "correct": false },
+      { "text": "Die Karten offen hinlegen und den Pot teilen", "correct": false }
+    ],
+    "explanation": "Ein Bluff hat nur Sinn, wenn der Gegner gelegentlich foldet. Gegen eine „Calling Station“ verliert man mit Bluffs meist Chips, auch wenn er schwach ist. Als Faustregel gegen solche Spieler: aufgeben, wenn man nichts hat, und mit guten Händen setzen.",
+    "tags": ["anpassung", "freizeitspieler", "psychologie"]
+  },
+  {
+    "id": "10-012", "chapter": 10, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 1,
+    "question": "Table Talk am Heimabend: Was ist in Ordnung?",
+    "answers": [
+      { "text": "Lockerer Smalltalk zwischen den Händen", "correct": true },
+      { "text": "Freundliches Necken ohne Beleidigungen", "correct": true },
+      { "text": "Nach dem eigenen Fold verraten, welche Karten man weggelegt hat, während die Hand noch läuft", "correct": false },
+      { "text": "Einem Mitspieler während der Hand sagen, was er tun sollte", "correct": false }
+    ],
+    "explanation": "Gespräche gehören zum Heimabend, solange sie eine laufende Hand nicht beeinflussen. Weggelegte Karten zu verraten gibt den noch Beteiligten Informationen, die sie nicht haben dürften. Ratschläge während der Hand verstoßen gegen „eine Person pro Hand“.",
+    "tags": ["table-talk", "psychologie"]
+  },
+  {
+    "id": "10-013", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Während einer Hand fragt dich dein Gegner: „Hast du es wirklich?“ Wie reagierst du meist am besten?",
+    "answers": [
+      { "text": "Freundlich schweigen oder immer gleich antworten – jede Reaktion kann gelesen werden", "correct": true },
+      { "text": "Ehrlich sagen, was du hast", "correct": false },
+      { "text": "Ausführlich erklären, warum du gesetzt hast", "correct": false },
+      { "text": "Je nach Hand mal nervös, mal entspannt antworten, um ihn zu verwirren", "correct": false }
+    ],
+    "explanation": "Fragen während der Hand sind oft ein Test, ob du dich durch Stimme oder Wortwahl verrätst. Wer immer gleich reagiert oder schweigt, gibt am wenigsten preis. Bewusstes Schauspielen geht bei Freizeitspielern oft schief.",
+    "tags": ["table-talk", "tells", "psychologie"]
+  },
+  {
+    "id": "10-014", "chapter": 10, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Welche Aussagen zu Tells sind als vorsichtige Faustregeln vertretbar?",
+    "answers": [
+      { "text": "Wer nach dem Flop plötzlich zu seinen Chips schaut, hat oft etwas getroffen – zuverlässig ist das aber nicht", "correct": true },
+      { "text": "Übertrieben starkes Auftreten kann bei Freizeitspielern auf eine schwache Hand hindeuten", "correct": true },
+      { "text": "Ein schneller Call bedeutet immer eine schwache Hand", "correct": false },
+      { "text": "Ein beobachteter Tell ist wichtiger als alles, was der Gegner bisher gesetzt hat", "correct": false }
+    ],
+    "explanation": "Körpersignale können Hinweise geben, sind aber nie sicher – deshalb „oft“ und „kann“ statt „immer“. Viele Freizeitspieler spielen unbewusst das Gegenteil ihrer Hand vor. Ein einzelnes Signal sollte nie wichtiger sein als das Einsatzverhalten des Gegners.",
+    "tags": ["tells", "psychologie"]
+  },
+  {
+    "id": "10-015", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Was ist am Pokertisch in der Regel die verlässlichere Informationsquelle?",
+    "answers": [
+      { "text": "Das Einsatzverhalten: wann und wie viel ein Spieler setzt", "correct": true },
+      { "text": "Ob jemand beim Ansehen der Karten lächelt", "correct": false },
+      { "text": "Die Kleidung und Sonnenbrille eines Spielers", "correct": false },
+      { "text": "Wie laut jemand seine Chips stapelt", "correct": false }
+    ],
+    "explanation": "Einsätze sind an echte Entscheidungen gebunden und lassen sich über viele Hände beobachten. Körpersignale sind dagegen mehrdeutig und von Mensch zu Mensch verschieden. Tells können ein Zusatzhinweis sein, aber in der Regel nicht die Hauptgrundlage.",
+    "tags": ["tells", "psychologie"]
+  },
+  {
+    "id": "10-016", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 1,
+    "question": "Wie gehst du mit Geld am privaten Pokerabend am vernünftigsten um?",
+    "answers": [
+      { "text": "Vorher ein festes Budget festlegen (Buy-in plus geplante Rebuys) und dabei bleiben", "correct": true },
+      { "text": "So lange nachkaufen, bis man wieder im Plus ist", "correct": false },
+      { "text": "Nach Verlusten mehr Geld einsetzen, um schneller aufzuholen", "correct": false },
+      { "text": "Sich spontan Geld von Mitspielern leihen, wenn es schlecht läuft", "correct": false }
+    ],
+    "explanation": "Ein vorher festgelegtes Budget schützt vor Entscheidungen im Ärger oder auf Tilt. Verlusten hinterherzujagen ist ein typisches Tilt-Muster und kann teuer werden. Spiel nur mit Geld, dessen Verlust dir nicht wehtut.",
+    "tip": "Budget schon vor dem Abend festlegen, nicht erst am Tisch.",
+    "tags": ["bankroll", "psychologie"]
+  },
+  {
+    "id": "10-017", "chapter": 10, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Ergebnis oder Entscheidung? Welche Aussagen sind richtig?",
+    "answers": [
+      { "text": "Eine gute Entscheidung kann im Einzelfall Chips kosten", "correct": true },
+      { "text": "Wer eine Hand gewinnt, hat sie automatisch richtig gespielt", "correct": false },
+      { "text": "Hände bewertet man sinnvoll nach dem, was man zum Zeitpunkt der Entscheidung wusste", "correct": true },
+      { "text": "Ein einzelner Abend sagt oft wenig über die eigene Spielstärke aus", "correct": true }
+    ],
+    "explanation": "Im Poker entscheidet kurzfristig viel Glück, deshalb können gute Entscheidungen verlieren und schlechte gewinnen. Bewerte deine Spielzüge nach den Informationen, die du damals hattest. Ob man gut spielt, zeigt sich erst über viele Hände.",
+    "tags": ["ergebnisdenken", "psychologie"]
+  },
+  {
+    "id": "10-018", "chapter": 10, "stoff": "grund", "points": 3, "type": "single", "difficulty": 1,
+    "question": "Was hilft am Pokerabend in der Regel am besten, Tilt vorzubeugen?",
+    "answers": [
+      { "text": "Pausen einplanen und bei Ärger bewusst ein paar Hände aussetzen", "correct": true },
+      { "text": "Nach einem Verlust die Einsätze erhöhen", "correct": false },
+      { "text": "Mehr Alkohol trinken, um entspannter zu werden", "correct": false },
+      { "text": "Jeden Bad Beat ausführlich mit dem Tisch durchsprechen", "correct": false }
+    ],
+    "explanation": "Kurze Pausen unterbrechen den Ärger, bevor er die Entscheidungen bestimmt. Höhere Einsätze nach Verlusten und viel Alkohol verstärken Tilt eher. Ständiges Grübeln über Bad Beats hält den Ärger am Leben.",
+    "tags": ["tilt", "psychologie"]
+  },
+  {
+    "id": "10-019", "chapter": 10, "stoff": "grund", "points": 2, "type": "single", "difficulty": 1,
+    "question": "Was ist eine „Calling Station“?",
+    "answers": [
+      { "text": "Ein Spieler, der sehr oft callt und selten foldet oder erhöht", "correct": true },
+      { "text": "Der Platz des Dealers", "correct": false },
+      { "text": "Ein Spieler, der fast immer erhöht", "correct": false },
+      { "text": "Die Stelle am Tisch, an der die Chips getauscht werden", "correct": false }
+    ],
+    "explanation": "Eine Calling Station geht mit vielen Händen mit, ohne selbst viel Druck zu machen. Gegen sie lohnen sich Bluffs selten, Value Bets dafür oft. Wer fast immer erhöht, wird eher „Maniac“ genannt.",
+    "tags": ["begriffe", "freizeitspieler", "psychologie"]
+  },
+  {
+    "id": "10-020", "chapter": 10, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Wie verhältst du dich selbst am Tisch, um möglichst wenig preiszugeben?",
+    "answers": [
+      { "text": "Möglichst immer ähnlich lange überlegen, egal ob die Hand stark oder schwach ist", "correct": true },
+      { "text": "Mit einer sehr starken Hand demonstrativ gelangweilt tun", "correct": false },
+      { "text": "Die eigenen Karten nur einmal ansehen und sich den Rang merken", "correct": true },
+      { "text": "Nach jedem gewonnenen Pot freiwillig die Karten zeigen", "correct": false }
+    ],
+    "explanation": "Gleichförmiges Verhalten macht es Gegnern schwer, Muster zu erkennen. Gespieltes Desinteresse ist ein bekanntes Muster, das aufmerksame Gegner oft durchschauen. Wer seine Karten ohne Not zeigt, gibt den Gegnern kostenlos Informationen über seine Spielweise.",
+    "tags": ["tells", "image", "psychologie"]
   }
 ]

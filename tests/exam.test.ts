@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ChoiceQuestion, Points, Question } from '../src/data/types';
-import { DEFAULT_EXAM, evaluateExam, selectExamQuestions } from '../src/exam/exam';
+import { DEFAULT_EXAM, FINAL_TABLE_RULES, evaluateExam, selectExamQuestions } from '../src/exam/exam';
 import type { Response } from '../src/exam/grading';
 import { createRng } from '../src/engine/cards';
 import { EMPTY_PROGRESS, type ProgressState, recordAnswer } from '../src/state/progress';
@@ -189,5 +189,24 @@ describe('Fragenauswahl der Prüfungssimulation', () => {
     const small = [q('01-001', 3), q('02-001', 5, true, 2), q('08-001', 3, false, 8)];
     const sel = selectExamQuestions(small, EMPTY_PROGRESS, createRng(1));
     expect(sel.map((x) => x.id)).toEqual(['01-001', '02-001', '08-001']);
+  });
+});
+
+describe('Final-Table-Prüfung: höchstens 8 Fehlerpunkte', () => {
+  const ft = [q('a', 4, false, 8), q('b', 4, false, 8), q('c', 3, false, 9), q('d', 2, false, 9)];
+  const res = (wrongIds: string[]) => {
+    const responses: Record<string, Response> = {};
+    for (const x of ft) responses[x.id] = wrongIds.includes(x.id) ? wrong : right;
+    return evaluateExam(ft, responses, FINAL_TABLE_RULES);
+  };
+  it('genau 8 Punkte → bestanden', () => expect(res(['a', 'b']).passed).toBe(true));
+  it('9 Punkte → nicht bestanden', () => {
+    const r = res(['a', 'c', 'd']);
+    expect(r.errorPoints).toBe(9);
+    expect(r.passed).toBe(false);
+  });
+  it('dieselben 9 Punkte bestehen in der Simulation (Grenze 10)', () => {
+    const responses: Record<string, Response> = { a: wrong, b: right, c: wrong, d: wrong };
+    expect(evaluateExam(ft, responses).passed).toBe(true);
   });
 });

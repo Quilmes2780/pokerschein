@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Question } from '../data/types';
 import { ALL_QUESTIONS } from '../data/questions';
 import type { Response } from '../exam/grading';
-import { type ExamResult, MAX_ERROR_POINTS, evaluateExam, selectExamQuestions } from '../exam/exam';
+import { type ExamResult, type ExamRules, MAX_ERROR_POINTS, SIMULATION_RULES, evaluateExam, selectExamQuestions } from '../exam/exam';
 import { QuestionSheet } from '../components/QuestionSheet';
 import { createRng } from '../engine/cards';
 import { navigate } from '../router';
@@ -64,7 +64,14 @@ export function ExamScreen() {
 
   if (phase.kind === 'intro') return <ExamIntro onStart={start} />;
   if (phase.kind === 'running') return <ExamRunning questions={phase.questions} deadline={phase.deadline} onFinish={finish} />;
-  return <ExamResultView result={phase.result} newBadgeIds={phase.newBadgeIds} onRestart={() => setPhase({ kind: 'intro' })} />;
+  return (
+    <ExamResultView
+      result={phase.result}
+      newBadgeIds={phase.newBadgeIds}
+      rules={SIMULATION_RULES}
+      onRestart={() => setPhase({ kind: 'intro' })}
+    />
+  );
 }
 
 function ExamIntro({ onStart }: { onStart: (strict: boolean) => void }) {
@@ -123,13 +130,18 @@ function ExamIntro({ onStart }: { onStart: (strict: boolean) => void }) {
   );
 }
 
-function ExamRunning({
+export function ExamRunning({
   questions,
   deadline,
   onFinish,
+  title = 'Prüfungssimulation',
+  stageOf,
 }: {
   questions: Question[];
   deadline: number | null;
+  title?: string;
+  /** Optionaler Abschnittsname je Frage (Final-Table-Prüfung: Turnierphase). */
+  stageOf?: (index: number) => string | undefined;
   onFinish: (q: Question[], r: Record<string, Response>) => void;
 }) {
   const [index, setIndex] = useState(0);
@@ -186,7 +198,7 @@ function ExamRunning({
     <div className="page">
       <header className="page-header row">
         <div>
-          <h1>Prüfungssimulation</h1>
+          <h1>{title}</h1>
           <p className="subtitle">
             {questions.length - unanswered}/{questions.length} beantwortet · {marked.size} markiert
             {remaining !== null && <> · Restzeit {mm}</>}
@@ -243,7 +255,7 @@ function ExamRunning({
       <QuestionSheet
         key={q.id}
         question={q}
-        position={`Frage ${index + 1} von ${questions.length}`}
+        position={`Frage ${index + 1} von ${questions.length}${stageOf?.(index) ? ` · ${stageOf(index)}` : ''}`}
         response={responses[q.id]}
         onResponse={onResponse}
         submitted={false}
@@ -267,11 +279,30 @@ function ExamRunning({
   );
 }
 
-function ExamResultView({ result, newBadgeIds, onRestart }: { result: ExamResult; newBadgeIds: string[]; onRestart: () => void }) {
+export function ExamResultView({
+  result,
+  newBadgeIds,
+  onRestart,
+  rules,
+  variant = 'simulation',
+}: {
+  result: ExamResult;
+  newBadgeIds: string[];
+  onRestart: () => void;
+  rules: ExamRules;
+  variant?: 'simulation' | 'final-table';
+}) {
+  const ft = variant === 'final-table';
   const { progress } = useProgress();
   const earnedNow = computeBadges(progress, ALL_QUESTIONS).filter((b) => newBadgeIds.includes(b.id));
   const wrong = result.outcomes.filter((o) => !o.correct);
-  const comment = result.passed
+  const comment = ft
+    ? result.passed
+      ? result.errorPoints === 0
+        ? 'Turniersieg ohne einen einzigen Fehler – Respekt!'
+        : 'Final Table gemeistert! Schau dir die Fehler unten trotzdem noch einmal an.'
+      : 'Diesmal kurz vor dem Ziel ausgeschieden. Kapitel 8 und 9 im Lernmodus helfen für den nächsten Anlauf.'
+    : result.passed
     ? result.errorPoints === 0
       ? 'Fehlerfrei! Damit bist du für euren Pokerabend bestens vorbereitet.'
       : 'Bestanden – schau dir die Fehler unten trotzdem noch einmal an.'
@@ -282,21 +313,21 @@ function ExamResultView({ result, newBadgeIds, onRestart }: { result: ExamResult
   return (
     <div className="page">
       <header className="page-header">
-        <h1>Auswertung</h1>
+        <h1>{ft ? 'Auswertung Final Table' : 'Auswertung'}</h1>
       </header>
       <section className={`sheet result-box ${result.passed ? 'passed' : 'failed'}`} aria-live="polite">
         <div className="stamp">{result.passed ? 'Bestanden' : 'Nicht bestanden'}</div>
         <dl className="result-stats">
           <div>
             <dt>Fehlerpunkte</dt>
-            <dd className={result.errorPoints > MAX_ERROR_POINTS ? 'bad' : ''}>
-              {result.errorPoints} <small>/ max. {MAX_ERROR_POINTS}</small>
+            <dd className={result.errorPoints > rules.maxErrorPoints ? 'bad' : ''}>
+              {result.errorPoints} <small>/ max. {rules.maxErrorPoints}</small>
             </dd>
           </div>
           <div>
             <dt>Showdown-Fehler</dt>
-            <dd className={result.showdownErrors >= 2 ? 'bad' : ''}>
-              {result.showdownErrors} <small>/ max. 1</small>
+            <dd className={result.showdownErrors > rules.maxShowdownErrors ? 'bad' : ''}>
+              {result.showdownErrors} <small>/ max. {rules.maxShowdownErrors}</small>
             </dd>
           </div>
           <div>
@@ -331,17 +362,19 @@ function ExamResultView({ result, newBadgeIds, onRestart }: { result: ExamResult
           ))}
         </div>
         <div className="exam-actions">
-          {result.passed && (
+          {result.passed && !ft && (
             <button type="button" className="btn primary" onClick={() => navigate('/urkunde')}>
               Zur Urkunde
             </button>
           )}
-          <button type="button" className={`btn ${result.passed ? '' : 'primary'}`} onClick={onRestart}>
-            Neue Prüfung
+          <button type="button" className={`btn ${result.passed && !ft ? '' : 'primary'}`} onClick={onRestart}>
+            {ft ? 'Turnier neu spielen' : 'Neue Prüfung'}
           </button>
-          <button type="button" className="btn" onClick={() => navigate('/fehlertraining')}>
-            Fehlertraining
-          </button>
+          {!ft && (
+            <button type="button" className="btn" onClick={() => navigate('/fehlertraining')}>
+              Fehlertraining
+            </button>
+          )}
           <button type="button" className="btn" onClick={() => navigate('/')}>
             Zum Start
           </button>

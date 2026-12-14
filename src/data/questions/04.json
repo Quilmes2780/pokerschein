@@ -1,57 +1,948 @@
 [
   {
-    "id": "04-001", "chapter": 4, "stoff": "grund", "points": 5, "showdownError": true, "type": "number",
+    "id": "04-001",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "number",
     "question": "Blinds 50/100. Spieler A erhöht auf 300. Auf welchen Betrag muss Spieler B mindestens erhöhen (Re-Raise)?",
-    "answer": 500, "tolerance": 0,
+    "answer": 500,
+    "tolerance": 0,
     "explanation": "Eine Erhöhung muss mindestens so groß sein wie die vorherige Erhöhung in dieser Runde. A hat um 200 erhöht (von 100 auf 300), also muss B auf mindestens 300 + 200 = 500 gehen.",
     "tip": "Häufiger Fehler: „Verdoppeln“ auf 600 ist zwar erlaubt, aber nicht das Minimum.",
-    "tags": ["mindest-raise"]
+    "tags": [
+      "mindest-raise"
+    ]
   },
   {
-    "id": "04-002", "chapter": 4, "stoff": "grund", "points": 4, "type": "single",
+    "id": "04-002",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "single",
     "question": "Blinds 100/200. Du legst wortlos einen einzelnen 1.000er-Chip vor dich, ohne etwas zu sagen. Wie wird das nach TDA-Regel gewertet?",
     "answers": [
-      { "text": "Als Erhöhung auf 1.000", "correct": false },
-      { "text": "Als Call (Mitgehen)", "correct": true },
-      { "text": "Als ungültige Aktion, die wiederholt werden muss", "correct": false }
+      {
+        "text": "Als Erhöhung auf 1.000",
+        "correct": false
+      },
+      {
+        "text": "Als Call (Mitgehen)",
+        "correct": true
+      },
+      {
+        "text": "Als ungültige Aktion, die wiederholt werden muss",
+        "correct": false
+      }
     ],
     "explanation": "Ein einzelner übergroßer Chip ohne Ansage gilt als Call. Wer erhöhen will, sagt „Raise“ bzw. den Betrag an, bevor der Chip die Linie überquert.",
-    "tags": ["ein-chip-regel", "tda"]
+    "tags": [
+      "ein-chip-regel",
+      "tda"
+    ]
   },
   {
-    "id": "04-003", "chapter": 4, "stoff": "grund", "points": 4, "type": "single",
+    "id": "04-003",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "single",
     "question": "Was ist ein „String Bet“?",
     "answers": [
-      { "text": "Ein Einsatz in mehreren Farben", "correct": false },
-      { "text": "Chips werden ohne vorherige Ansage in mehreren Bewegungen nachgeschoben – das ist nicht erlaubt", "correct": true },
-      { "text": "Eine Serie von Value Bets über drei Straßen", "correct": false },
-      { "text": "Ein erlaubter Trick, um Gegner zu verunsichern", "correct": false }
+      {
+        "text": "Ein Einsatz in mehreren Farben",
+        "correct": false
+      },
+      {
+        "text": "Chips werden ohne vorherige Ansage in mehreren Bewegungen nachgeschoben – das ist nicht erlaubt",
+        "correct": true
+      },
+      {
+        "text": "Eine Serie von Value Bets über drei Straßen",
+        "correct": false
+      },
+      {
+        "text": "Ein erlaubter Trick, um Gegner zu verunsichern",
+        "correct": false
+      }
     ],
     "explanation": "Wer ohne Ansage erst einen Teil setzt und dann nachlegt, könnte dabei die Reaktion der Gegner abwarten – deshalb ist das verboten. Gewertet wird dann nur die erste Bewegung bzw. ein Call. Ansagen oder alle Chips in einer Bewegung setzen vermeidet das Problem.",
-    "tags": ["string-bet", "tda"]
+    "tags": [
+      "string-bet",
+      "tda"
+    ]
   },
   {
-    "id": "04-004", "chapter": 4, "stoff": "grund", "points": 4, "type": "multi",
+    "id": "04-004",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
     "question": "Welche Aussagen sind richtig?",
     "answers": [
-      { "text": "Eine klare verbale Ansage („Raise auf 600“) ist bindend", "correct": true },
-      { "text": "Wer außerhalb der Reihe handelt, kann an seine Ansage gebunden werden, wenn sich die Situation bis zu ihm nicht ändert", "correct": true },
-      { "text": "Wer „Check“ sagt, darf es sich anders überlegen, solange noch keine Chips bewegt wurden", "correct": false },
-      { "text": "Man sollte am Tisch nie über eine laufende Hand sprechen, an der man nicht beteiligt ist", "correct": true }
+      {
+        "text": "Eine klare verbale Ansage („Raise auf 600“) ist bindend",
+        "correct": true
+      },
+      {
+        "text": "Wer außerhalb der Reihe handelt, kann an seine Ansage gebunden werden, wenn sich die Situation bis zu ihm nicht ändert",
+        "correct": true
+      },
+      {
+        "text": "Wer „Check“ sagt, darf es sich anders überlegen, solange noch keine Chips bewegt wurden",
+        "correct": false
+      },
+      {
+        "text": "Man sollte am Tisch nie über eine laufende Hand sprechen, an der man nicht beteiligt ist",
+        "correct": true
+      }
     ],
     "explanation": "Verbale Ansagen sind bindend – auch ein „Check“, das man nicht zurücknehmen kann. Eine Aktion außerhalb der Reihe bleibt nach TDA bindend, solange sich bis zum Spieler nichts ändert (kein Bet oder Raise davor). Kommentare zu einer laufenden Hand beeinflussen das Spiel und sind tabu.",
-    "tags": ["ansagen", "tda"]
+    "tags": [
+      "ansagen",
+      "tda"
+    ]
   },
   {
-    "id": "04-005", "chapter": 4, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "id": "04-005",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "single",
     "question": "Blinds 100/200. A erhöht auf 600. B (Small Blind) geht mit seinen letzten 800 All-in. C (Big Blind) callt. Darf A jetzt noch einmal erhöhen?",
     "answers": [
-      { "text": "Ja, eine Erhöhung ist immer möglich", "correct": false },
-      { "text": "Nein – Bs All-in war um nur 200 höher, das ist weniger als eine volle Erhöhung (400), daher wird die Setzrunde für A nicht wieder eröffnet. A kann nur callen oder folden.", "correct": true },
-      { "text": "Nur wenn C einverstanden ist", "correct": false }
+      {
+        "text": "Ja, eine Erhöhung ist immer möglich",
+        "correct": false
+      },
+      {
+        "text": "Nein – Bs All-in war um nur 200 höher, das ist weniger als eine volle Erhöhung (400), daher wird die Setzrunde für A nicht wieder eröffnet. A kann nur callen oder folden.",
+        "correct": true
+      },
+      {
+        "text": "Nur wenn C einverstanden ist",
+        "correct": false
+      }
     ],
     "explanation": "Ein All-in unter einer vollen Mindesterhöhung eröffnet das Setzen für Spieler, die bereits gehandelt haben, nicht neu (TDA). As Erhöhung betrug 400, Bs All-in liegt nur 200 darüber.",
     "houseRuleNote": "Am Heimtisch ist diese Regel oft unbekannt – gut, sie zu kennen und vorher anzusprechen.",
-    "tags": ["all-in", "mindest-raise", "tda"]
+    "tags": [
+      "all-in",
+      "mindest-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-006",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "number",
+    "difficulty": 1,
+    "question": "Blinds 100/200. Vor dir hat niemand erhöht. Auf welchen Betrag musst du mindestens erhöhen, wenn du raisen willst?",
+    "answer": 400,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "Der Big Blind zählt als erster voller Einsatz von 200, eine Erhöhung muss also mindestens 200 betragen: 200 + 200 = 400. Der häufige Fehler 300 (Small plus Big Blind) ist keine gültige Erhöhung.",
+    "tip": "Faustregel preflop ohne vorherigen Raise: Mindest-Raise = doppelter Big Blind.",
+    "tags": [
+      "mindest-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-007",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "number",
+    "difficulty": 1,
+    "question": "Blinds 100/200. Auf dem Flop hat noch niemand gesetzt. Wie viel musst du mindestens setzen, wenn du einen Einsatz (Bet) machen willst?",
+    "answer": 200,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "Der kleinste erlaubte Einsatz ist in jeder Setzrunde der Big Blind, hier also 200. Nur wer weniger Chips hat, darf mit dem Rest All-in gehen.",
+    "tags": [
+      "mindest-bet",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-008",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "number",
+    "difficulty": 2,
+    "question": "Blinds 100/200, Turn. A setzt 500, B erhöht auf 1.500. Auf welchen Betrag muss C mindestens erhöhen?",
+    "answer": 2500,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "B hat um 1.000 erhöht (von 500 auf 1.500), also muss C mindestens noch einmal 1.000 draufpacken: 1.500 + 1.000 = 2.500. Der häufige Fehler 2.000 orientiert sich an As Einsatz von 500 – maßgeblich ist aber die letzte, größere Erhöhung.",
+    "tags": [
+      "mindest-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-009",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "number",
+    "difficulty": 3,
+    "question": "Blinds 50/100. A erhöht auf 250, B erhöht auf 700. Auf welchen Betrag muss C mindestens erhöhen?",
+    "answer": 1150,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "Maßgeblich ist die größte Erhöhung dieser Setzrunde: B hat um 450 erhöht (von 250 auf 700). C muss also auf mindestens 700 + 450 = 1.150 gehen. Wer nur die Erhöhung von A (150) oder den Big Blind (100) addiert, liegt zu niedrig.",
+    "tags": [
+      "mindest-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-010",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "number",
+    "difficulty": 1,
+    "question": "Blinds 100/200. Du sitzt im Big Blind. UTG erhöht auf 700, alle anderen folden bis zu dir. Wie viele Chips musst du noch nachlegen, um zu callen?",
+    "answer": 500,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "Dein Big Blind von 200 liegt bereits im Pot und zählt zu deinem Einsatz. Für den Call fehlen dir also nur 700 − 200 = 500.",
+    "tip": "Gesetzte Blinds sind „live“ – sie zählen beim Callen mit.",
+    "tags": [
+      "call",
+      "blinds"
+    ]
+  },
+  {
+    "id": "04-011",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "number",
+    "difficulty": 2,
+    "question": "Im Pot liegen 600. Auf dem Flop geht A mit seinen letzten 300 All-in. B erhöht auf 1.000, C callt die 1.000. Wie groß ist der Hauptpot, um den alle drei spielen?",
+    "answer": 1500,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "A kann von jedem Gegner nur so viel gewinnen, wie er selbst eingesetzt hat: 600 + 3 × 300 = 1.500. Die übrigen 2 × 700 = 1.400 von B und C bilden einen Side Pot, um den A nicht mitspielt.",
+    "tags": [
+      "side-pot",
+      "all-in"
+    ]
+  },
+  {
+    "id": "04-012",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "number",
+    "difficulty": 3,
+    "question": "Vor dem Flop gehen drei Spieler All-in: A mit 2.000, B mit 5.000, C mit 8.000 (Blinds hier nicht mitgerechnet). Wie groß ist der Side Pot, um den nur B und C spielen?",
+    "answer": 6000,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "Der Hauptpot umfasst von jedem 2.000, also 3 × 2.000 = 6.000. B und C decken sich darüber hinaus bis 5.000 gegenseitig: 2 × 3.000 = 6.000 im Side Pot. Cs übrige 3.000 kann niemand callen – sie gehen an C zurück.",
+    "tags": [
+      "side-pot",
+      "all-in"
+    ]
+  },
+  {
+    "id": "04-013",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "number",
+    "difficulty": 2,
+    "question": "Blinds 200/400. A erhöht auf 1.000. B geht mit seinen letzten 1.300 All-in, alle anderen folden. Wie viele Chips muss A noch nachlegen, um zu callen?",
+    "answer": 300,
+    "tolerance": 0,
+    "unit": "Chips",
+    "explanation": "A hat bereits 1.000 im Pot, es fehlen 1.300 − 1.000 = 300. Bs All-in liegt nur 300 über As Raise und damit unter einer vollen Erhöhung (600) – A darf deshalb nur callen oder folden, aber nicht erneut erhöhen (TDA).",
+    "tags": [
+      "all-in",
+      "call",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-014",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
+    "difficulty": 2,
+    "question": "Handeln außerhalb der Reihe: Welche Aussagen entsprechen den TDA-Regeln?",
+    "answers": [
+      {
+        "text": "Eine Aktion außerhalb der Reihe ist bindend, wenn bis zu diesem Spieler nur gecheckt, gecallt oder gefoldet wird",
+        "correct": true
+      },
+      {
+        "text": "Setzt oder erhöht ein übersprungener Spieler, darf der vorzeitig handelnde Spieler neu entscheiden",
+        "correct": true
+      },
+      {
+        "text": "Der übersprungene Spieler verliert sein Recht zu handeln",
+        "correct": false
+      },
+      {
+        "text": "Handeln außerhalb der Reihe kann bestraft werden, auch wenn es versehentlich passiert",
+        "correct": true
+      }
+    ],
+    "explanation": "Ändert sich die Situation nicht (nur Check, Call oder Fold davor), bleibt die vorzeitige Aktion bindend. Kommt dagegen ein Bet oder Raise dazwischen, darf der Spieler neu wählen. Der übersprungene Spieler behält immer sein volles Handlungsrecht; Strafen sind nach TDA möglich, weil vorzeitiges Handeln anderen Informationen gibt.",
+    "tip": "Erst handeln, wenn du wirklich dran bist – auch beim Folden.",
+    "tags": [
+      "ausser-der-reihe",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-015",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
+    "difficulty": 2,
+    "question": "Chips ohne Ansage: Welche Aussagen sind nach TDA richtig?",
+    "answers": [
+      {
+        "text": "Ist noch kein Einsatz zu bezahlen, gilt ein einzelner großer Chip ohne Ansage als Bet in Höhe des vollen Chipwerts",
+        "correct": true
+      },
+      {
+        "text": "Gegen einen Einsatz gilt ein einzelner übergroßer Chip ohne Ansage als Call",
+        "correct": true
+      },
+      {
+        "text": "Gegen einen Einsatz von 600 gelten zwei wortlos gesetzte 500er als Call, weil beide Chips für den Call gebraucht werden",
+        "correct": true
+      },
+      {
+        "text": "Ein großer Chip gilt immer als Erhöhung um den vollen Chipwert",
+        "correct": false
+      }
+    ],
+    "explanation": "Ohne offenen Einsatz ist ein einzelner Chip ein Bet in voller Höhe. Gegen einen Einsatz ist ein übergroßer Chip ohne Ansage nur ein Call. Bei mehreren Chips gilt: Wird jeder Chip zum Callen gebraucht (ohne einen 500er bleiben nur 500, zu wenig für 600), ist es ein Call.",
+    "tip": "Wer erhöhen will, sagt „Raise“ – dann gibt es keine Diskussion.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen, wie übergroße Chips gewertet werden.",
+    "tags": [
+      "ein-chip-regel",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-016",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "multi",
+    "difficulty": 2,
+    "question": "Welche Aussagen zu Erhöhungen im No-Limit Hold'em sind richtig?",
+    "answers": [
+      {
+        "text": "Eine Erhöhung muss mindestens so groß sein wie der größte vorherige Bet oder Raise dieser Setzrunde",
+        "correct": true
+      },
+      {
+        "text": "Eine Erhöhung darf beliebig größer als das Minimum sein – bis zum gesamten eigenen Stack",
+        "correct": true
+      },
+      {
+        "text": "Der Höchsteinsatz ist auf die aktuelle Größe des Pots begrenzt",
+        "correct": false
+      },
+      {
+        "text": "All-in gehen ist immer erlaubt, auch wenn der Betrag unter dem Mindest-Raise liegt",
+        "correct": true
+      },
+      {
+        "text": "Eine Erhöhung muss immer mindestens das Doppelte des Pots betragen",
+        "correct": false
+      }
+    ],
+    "explanation": "Im No-Limit gibt es nur eine Untergrenze (die letzte volle Erhöhung) und als Obergrenze den eigenen Stack. Die Begrenzung auf die Potgröße gilt im Pot-Limit, nicht im No-Limit. Ein All-in ist immer erlaubt, auch wenn es keine volle Erhöhung ergibt.",
+    "tags": [
+      "mindest-raise",
+      "no-limit",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-017",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
+    "difficulty": 2,
+    "question": "Verbale Ansagen: Welche Aussagen sind nach TDA richtig?",
+    "answers": [
+      {
+        "text": "Wer „Raise auf 1.000“ ansagt, aber nur 800 vorschiebt, muss auf 1.000 ergänzen",
+        "correct": true
+      },
+      {
+        "text": "Kommen Ansage und Chips gleichzeitig, zählt eine klare Ansage",
+        "correct": true
+      },
+      {
+        "text": "Wer zuerst „Call“ sagt und dann „… und Raise“ nachschiebt, hat nur gecallt",
+        "correct": true
+      },
+      {
+        "text": "Ein angesagtes „All-in“ darf man zurücknehmen, solange die Chips noch nicht im Pot liegen",
+        "correct": false
+      }
+    ],
+    "explanation": "Eine klare Ansage in der richtigen Reihenfolge ist bindend – auch wenn die Chips (noch) nicht passen. Was zuerst kommt, Ansage oder Chips, legt die Aktion fest; deshalb bleibt es nach „Call“ beim Call. Ein „All-in“ ist genauso bindend wie jede andere Ansage.",
+    "tip": "Die sichere Variante: zuerst den Gesamtbetrag ansagen („Raise auf 1.000“), dann setzen.",
+    "tags": [
+      "ansagen",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-018",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
+    "difficulty": 1,
+    "question": "Du willst erhöhen. Welche Vorgehensweisen sind erlaubt (kein String Bet)?",
+    "answers": [
+      {
+        "text": "„Raise“ ansagen und die Chips danach in mehreren Bewegungen setzen",
+        "correct": true
+      },
+      {
+        "text": "Den Betrag ansagen („1.200“) und die Chips in Ruhe abzählen",
+        "correct": true
+      },
+      {
+        "text": "Wortlos 400 vorschieben, die Reaktion der anderen abwarten und dann 800 nachlegen",
+        "correct": false
+      },
+      {
+        "text": "Alle Chips wortlos in einer einzigen Bewegung vorschieben",
+        "correct": true
+      }
+    ],
+    "explanation": "Ein String Bet entsteht nur, wenn man ohne Ansage in mehreren Bewegungen setzt – dann könnte man die Reaktionen der Gegner abwarten. Mit vorheriger Ansage oder in einer einzigen Bewegung ist alles klar. Beim wortlosen Nachlegen zählt nur die erste Bewegung.",
+    "houseRuleNote": "Am Heimtisch wird das oft lockerer gehandhabt – vorher absprechen, ob String Bets beanstandet werden.",
+    "tags": [
+      "string-bet",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-019",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
+    "difficulty": 1,
+    "question": "Welche Aussagen zu Chips und Stack während einer Hand sind richtig?",
+    "answers": [
+      {
+        "text": "Es zählen nur die Chips, die zu Beginn der Hand auf dem Tisch liegen – nachkaufen mitten in der Hand ist nicht erlaubt",
+        "correct": true
+      },
+      {
+        "text": "Wer einen Einsatz nicht voll bezahlen kann, darf mit dem Rest All-in gehen",
+        "correct": true
+      },
+      {
+        "text": "Wer einen Einsatz nicht voll bezahlen kann, hat die Hand automatisch verloren",
+        "correct": false
+      },
+      {
+        "text": "Chips mit hohem Wert müssen für die Gegner sichtbar bleiben",
+        "correct": true
+      }
+    ],
+    "explanation": "Es gilt „Table Stakes“: Gespielt wird nur mit dem, was vor der Hand auf dem Tisch liegt. Wer zu wenig hat, geht All-in und spielt um den Teil des Pots, den er abdeckt. Große Chips dürfen nicht versteckt werden, damit Gegner den Stack einschätzen können.",
+    "tags": [
+      "table-stakes",
+      "chips",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-020",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
+    "difficulty": 2,
+    "question": "Ein Spieler ist All-in, zwei andere spielen weiter. Welche Aussagen sind richtig?",
+    "answers": [
+      {
+        "text": "Der All-in-Spieler kann von jedem Gegner höchstens so viel gewinnen, wie er selbst eingesetzt hat",
+        "correct": true
+      },
+      {
+        "text": "Weitere Einsätze der beiden anderen kommen in einen Side Pot, den der All-in-Spieler nicht gewinnen kann",
+        "correct": true
+      },
+      {
+        "text": "Hat der All-in-Spieler am Ende die beste Hand, bekommt er alle Pots einschließlich Side Pot",
+        "correct": false
+      },
+      {
+        "text": "Sind alle Setzaktionen abgeschlossen, werden nach TDA alle beteiligten Hände sofort aufgedeckt",
+        "correct": true
+      }
+    ],
+    "explanation": "Der Hauptpot enthält von jedem nur so viel, wie der All-in-Spieler gesetzt hat; alles darüber bildet einen Side Pot zwischen den übrigen Spielern. Deshalb kann der All-in-Spieler den Side Pot nie gewinnen, selbst mit der besten Hand. Nach TDA werden bei einem All-in alle Hände aufgedeckt, sobald keine weiteren Einsätze mehr möglich sind.",
+    "tags": [
+      "side-pot",
+      "all-in",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-021",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "table",
+    "difficulty": 3,
+    "question": "Blinds 100/200. Du (markierter Sitz, UTG) erhöhst auf 600. Sitz 4 geht mit seinen letzten 800 All-in, Sitz 5 mit seinen letzten 1.000. Alle anderen folden. Darfst du jetzt noch einmal erhöhen?",
+    "table": {
+      "seats": 6,
+      "button": 6,
+      "hero": 3,
+      "actions": [
+        {
+          "seat": 3,
+          "text": "Raise 600"
+        },
+        {
+          "seat": 4,
+          "text": "All-in 800"
+        },
+        {
+          "seat": 5,
+          "text": "All-in 1.000"
+        },
+        {
+          "seat": 6,
+          "text": "Fold"
+        },
+        {
+          "seat": 1,
+          "text": "Fold"
+        },
+        {
+          "seat": 2,
+          "text": "Fold"
+        }
+      ]
+    },
+    "answers": [
+      {
+        "text": "Ja – die beiden All-ins erhöhen zusammen um 400, das ist eine volle Erhöhung; die Setzrunde ist für dich wieder offen",
+        "correct": true
+      },
+      {
+        "text": "Nein – jedes einzelne All-in war kleiner als eine volle Erhöhung, also darfst du nur callen oder folden",
+        "correct": false
+      },
+      {
+        "text": "Nein – wer in einer Setzrunde schon erhöht hat, darf in ihr nie wieder erhöhen",
+        "correct": false
+      },
+      {
+        "text": "Ja, aber höchstens um 400",
+        "correct": false
+      }
+    ],
+    "explanation": "Nach TDA werden mehrere kurze All-ins zusammengezählt. Du hast um 400 erhöht und musst jetzt 1.000 − 600 = 400 nachlegen – das ist eine volle Erhöhung, also ist die Setzrunde für dich wieder eröffnet. Wäre nur Sitz 4 mit 800 All-in gegangen, dürftest du nur callen oder folden.",
+    "houseRuleNote": "Am Heimtisch ist diese Regel oft unbekannt – vorher absprechen.",
+    "tags": [
+      "all-in",
+      "mindest-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-022",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "table",
+    "difficulty": 3,
+    "question": "Blinds 100/200. Sitz 1 (UTG) erhöht auf 600, Sitz 2 geht mit seinen letzten 800 All-in. Du (markierter Sitz) hast in dieser Setzrunde noch nicht gehandelt und willst erhöhen. Auf welchen Betrag mindestens?",
+    "table": {
+      "seats": 6,
+      "button": 4,
+      "hero": 3,
+      "stacks": {
+        "1": 4400,
+        "3": 6000
+      },
+      "actions": [
+        {
+          "seat": 1,
+          "text": "Raise 600"
+        },
+        {
+          "seat": 2,
+          "text": "All-in 800"
+        }
+      ]
+    },
+    "answers": [
+      {
+        "text": "Auf 1.000",
+        "correct": false
+      },
+      {
+        "text": "Auf 1.200",
+        "correct": true
+      },
+      {
+        "text": "Auf 1.400",
+        "correct": false
+      },
+      {
+        "text": "Du darfst nicht erhöhen, nur callen oder folden",
+        "correct": false
+      }
+    ],
+    "explanation": "Das kurze All-in (nur 200 über 600) ändert die Mindesterhöhung nicht: Maßgeblich bleibt die letzte volle Erhöhung von 400, also 800 + 400 = 1.200. Erhöhen darfst du ohnehin, weil du noch nicht gehandelt hast – die Sperre nach einem kurzen All-in betrifft nur Spieler, die schon gehandelt haben.",
+    "tags": [
+      "all-in",
+      "mindest-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-023",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "table",
+    "difficulty": 2,
+    "question": "Turn, im Pot liegen 1.000. Sitz 4 setzt 300, Sitz 5 erhöht auf 900. Du (markierter Sitz) willst erhöhen. Auf welchen Betrag musst du mindestens gehen?",
+    "table": {
+      "seats": 6,
+      "button": 2,
+      "hero": 6,
+      "pot": 1000,
+      "stacks": {
+        "6": 8000
+      },
+      "actions": [
+        {
+          "seat": 4,
+          "text": "Bet 300"
+        },
+        {
+          "seat": 5,
+          "text": "Raise 900"
+        }
+      ]
+    },
+    "answers": [
+      {
+        "text": "Auf 1.200",
+        "correct": false
+      },
+      {
+        "text": "Auf 1.500",
+        "correct": true
+      },
+      {
+        "text": "Auf 1.800",
+        "correct": false
+      },
+      {
+        "text": "Auf 1.900",
+        "correct": false
+      }
+    ],
+    "explanation": "Sitz 5 hat um 600 erhöht (von 300 auf 900). Deine Erhöhung muss mindestens genauso groß sein: 900 + 600 = 1.500. Die 1.000 im Pot spielen für den Mindest-Raise keine Rolle.",
+    "tags": [
+      "mindest-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-024",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "table",
+    "difficulty": 1,
+    "question": "Blinds 100/200. UTG, Cutoff und Button callen je 200, der Small Blind ergänzt auf 200. Du sitzt im Big Blind (markierter Sitz). Welche Möglichkeiten hast du?",
+    "table": {
+      "seats": 5,
+      "button": 5,
+      "hero": 2,
+      "pot": 1000,
+      "actions": [
+        {
+          "seat": 3,
+          "text": "Call 200"
+        },
+        {
+          "seat": 4,
+          "text": "Call 200"
+        },
+        {
+          "seat": 5,
+          "text": "Call 200"
+        },
+        {
+          "seat": 1,
+          "text": "Call 200"
+        }
+      ]
+    },
+    "answers": [
+      {
+        "text": "Checken oder erhöhen – der Big Blind hat die „Option“",
+        "correct": true
+      },
+      {
+        "text": "Nur checken – alle haben ausgeglichen, die Setzrunde ist beendet",
+        "correct": false
+      },
+      {
+        "text": "Du musst noch einmal 200 bezahlen, um im Spiel zu bleiben",
+        "correct": false
+      },
+      {
+        "text": "Nur erhöhen oder folden",
+        "correct": false
+      }
+    ],
+    "explanation": "Der Big Blind ist ein Pflichteinsatz, mit dem du noch nicht freiwillig gehandelt hast. Wenn alle nur mitgehen, darfst du deshalb zum Schluss checken oder erhöhen. Bezahlen musst du nichts mehr, weil deine 200 bereits im Pot liegen.",
+    "tags": [
+      "blinds",
+      "option",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-025",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "single",
+    "difficulty": 3,
+    "question": "Blinds 100/200. A erhöht auf 1.000. B schiebt wortlos 1.500 vor, ohne etwas anzusagen. Wie wird das nach TDA gewertet?",
+    "answers": [
+      {
+        "text": "Als Call über 1.000 – die übrigen 500 bekommt B zurück",
+        "correct": false
+      },
+      {
+        "text": "Als gültige Erhöhung auf 1.500",
+        "correct": false
+      },
+      {
+        "text": "B muss auf die Mindesterhöhung von 1.800 ergänzen",
+        "correct": true
+      },
+      {
+        "text": "Die Aktion ist ungültig, B darf neu entscheiden",
+        "correct": false
+      }
+    ],
+    "explanation": "As Erhöhung betrug 800, ein Re-Raise muss also auf mindestens 1.800 gehen. Bs Zusatz von 500 ist mindestens die Hälfte dieser Erhöhung (400) – nach TDA muss er dann zur vollen Mindesterhöhung ergänzen. Läge der Zusatz unter der Hälfte, wäre es nur ein Call.",
+    "tip": "Sag den Betrag an, dann passiert dir das nicht.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen, wie zu kleine Erhöhungen gewertet werden.",
+    "tags": [
+      "mindest-raise",
+      "50-prozent-regel",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-026",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 5,
+    "showdownError": true,
+    "type": "single",
+    "difficulty": 3,
+    "question": "Blinds 100/200. A erhöht auf 600. B schiebt wortlos 700 vor, ohne etwas anzusagen. Wie wird das nach TDA gewertet?",
+    "answers": [
+      {
+        "text": "Als Call über 600 – B bekommt 100 zurück",
+        "correct": true
+      },
+      {
+        "text": "Als gültige Erhöhung auf 700",
+        "correct": false
+      },
+      {
+        "text": "B muss auf die Mindesterhöhung von 1.000 ergänzen",
+        "correct": false
+      },
+      {
+        "text": "Als Fold, weil der Betrag nicht passt",
+        "correct": false
+      }
+    ],
+    "explanation": "As Erhöhung betrug 400, Bs Zusatz über den Call liegt nur bei 100 – weniger als die Hälfte (200). Nach TDA ist das dann nur ein Call, der Rest geht an B zurück. Eine echte Erhöhung müsste auf mindestens 600 + 400 = 1.000 gehen.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen.",
+    "tags": [
+      "mindest-raise",
+      "50-prozent-regel",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-027",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "single",
+    "difficulty": 1,
+    "question": "Du checkst auf dem Flop, dein Gegner setzt, und du erhöhst jetzt (Check-Raise). Ist das nach TDA erlaubt?",
+    "answers": [
+      {
+        "text": "Ja, Check-Raise ist erlaubt",
+        "correct": true
+      },
+      {
+        "text": "Nein, wer gecheckt hat, darf in dieser Setzrunde nur noch callen oder folden",
+        "correct": false
+      },
+      {
+        "text": "Nur auf dem River",
+        "correct": false
+      },
+      {
+        "text": "Nur wenn man vorher „Check-Raise“ angekündigt hat",
+        "correct": false
+      }
+    ],
+    "explanation": "Ein Check gibt das Handlungsrecht nur weiter; setzt danach jemand, darfst du folden, callen oder erhöhen. Check-Raise ist im Turnierpoker ein ganz normaler Spielzug.",
+    "houseRuleNote": "In manchen Heimrunden ist Check-Raise verpönt oder verboten – vorher absprechen.",
+    "tags": [
+      "check-raise",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-028",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "single",
+    "difficulty": 2,
+    "question": "Ein Spieler sagt, bevor er an der Reihe ist: „Wenn du setzt, gehe ich mit.“ Wie ist so eine bedingte Ansage nach TDA einzuordnen?",
+    "answers": [
+      {
+        "text": "Sie verpflichtet den Gegner, jetzt zu setzen",
+        "correct": false
+      },
+      {
+        "text": "Sie ist völlig unverbindlich und ganz normaler Table Talk",
+        "correct": false
+      },
+      {
+        "text": "Sie ist erlaubt, wenn der Gegner zustimmt",
+        "correct": false
+      },
+      {
+        "text": "Sie ist unerwünscht und kann bindend sein; zusätzlich ist eine Strafe möglich",
+        "correct": true
+      }
+    ],
+    "explanation": "Bedingte Ansagen über künftige Aktionen sind nach TDA unerwünscht, weil sie den Gegner beeinflussen. Sie können als bindend gewertet und bestraft werden. Deshalb erst sprechen, wenn man dran ist.",
+    "tags": [
+      "ansagen",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-029",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "single",
+    "difficulty": 2,
+    "question": "Ein Gegner geht All-in, sein Stack ist schwer zu überblicken. Was darfst du nach TDA verlangen, bevor du dich entscheidest?",
+    "answers": [
+      {
+        "text": "Dass der All-in-Betrag genau gezählt wird",
+        "correct": true
+      },
+      {
+        "text": "Nichts – du musst den Betrag selbst schätzen",
+        "correct": false
+      },
+      {
+        "text": "Dass der Gegner seine Karten zeigt",
+        "correct": false
+      },
+      {
+        "text": "Dass der Gegner seinen Einsatz auf eine runde Summe verringert",
+        "correct": false
+      }
+    ],
+    "explanation": "Wer einem All-in gegenübersteht, hat Anspruch auf eine genaue Zählung, damit er weiß, wie viel er callen muss. Gezählt wird vom Dealer bzw. am Heimtisch vor allen Augen. Die Karten bleiben bis zum Showdown verdeckt.",
+    "tags": [
+      "all-in",
+      "chips",
+      "tda"
+    ]
+  },
+  {
+    "id": "04-030",
+    "chapter": 4,
+    "stoff": "grund",
+    "points": 4,
+    "type": "single",
+    "difficulty": 1,
+    "question": "Wie oft darf in einer Setzrunde beim No-Limit Hold'em höchstens erhöht werden?",
+    "answers": [
+      {
+        "text": "Unbegrenzt oft",
+        "correct": true
+      },
+      {
+        "text": "Höchstens dreimal",
+        "correct": false
+      },
+      {
+        "text": "Höchstens viermal (Bet plus drei Raises)",
+        "correct": false
+      },
+      {
+        "text": "Jeder Spieler höchstens einmal",
+        "correct": false
+      }
+    ],
+    "explanation": "Im No-Limit (und Pot-Limit) gibt es nach TDA keine Obergrenze für die Zahl der Erhöhungen. Ein „Cap“ nach einer bestimmten Anzahl von Raises gibt es nur im Limit-Poker.",
+    "houseRuleNote": "Manche Heimrunden kennen ein Raise-Limit aus dem Limit-Poker – vorher absprechen.",
+    "tags": [
+      "no-limit",
+      "tda"
+    ]
   }
 ]

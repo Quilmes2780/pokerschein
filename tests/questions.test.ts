@@ -7,8 +7,27 @@ const all = loadAllQuestionFiles().flatMap((f) => f.questions) as Question[];
 const byId = (id: string) => structuredClone(all.find((q) => q.id === id)!) as ChoiceQuestion;
 
 describe('Fragenkatalog', () => {
-  it('alle Startfragen aus Abschnitt 5 sind vorhanden (63)', () => {
-    expect(all).toHaveLength(63);
+  it('Zielumfang nach Konzept 5.13: 250–300 Fragen, je Kapitel ≥ 20, Kapitel 2 und 4 ≥ 30', () => {
+    expect(all.length).toBeGreaterThanOrEqual(250);
+    expect(all.length).toBeLessThanOrEqual(300);
+    for (let ch = 1; ch <= 12; ch++) {
+      const n = all.filter((q) => q.chapter === ch).length;
+      expect(n, `Kapitel ${ch}`).toBeGreaterThanOrEqual(ch === 2 || ch === 4 ? 30 : 20);
+    }
+  });
+
+  it('Fragetypen-Mix ungefähr nach Konzept 5.13', () => {
+    const share = (f: (q: Question) => boolean) => all.filter(f).length / all.length;
+    expect(share((q) => q.type === 'multi')).toBeGreaterThanOrEqual(0.22); // Ziel ≈ 30 %
+    expect(share((q) => q.type === 'number')).toBeGreaterThanOrEqual(0.1); // Ziel ≈ 15 %
+    expect(share((q) => q.cards !== undefined)).toBeGreaterThanOrEqual(0.18); // Ziel ≈ 25 %
+    expect(share((q) => q.type === 'table')).toBeGreaterThanOrEqual(0.06); // Ziel ≈ 10 %
+  });
+
+  it('alle 63 Startfragen aus Abschnitt 5 sind weiterhin vorhanden', () => {
+    const counts: Record<number, number> = { 1: 8, 2: 10, 3: 10, 4: 5, 5: 4, 6: 4, 7: 5, 8: 8, 9: 2, 10: 2, 11: 2, 12: 3 };
+    for (const [ch, n] of Object.entries(counts))
+      for (let i = 1; i <= n; i++) expect(all.some((q) => q.id === `${ch.padStart(2, '0')}-${String(i).padStart(3, '0')}`)).toBe(true);
   });
 
   it('Validierung ist grün', () => {
@@ -36,6 +55,14 @@ describe('Validierung erkennt Fehler', () => {
     q.answers[2].correct = false;
     q.answers[1].correct = true;
     expect(validateQuestions([q]).length).toBeGreaterThan(0);
+  });
+
+  it('Antwortkarte, die schon auf dem Board liegt', () => {
+    const q = byId('02-018');
+    const withCards = q.answers.findIndex((x) => x.cards);
+    expect(withCards).toBeGreaterThanOrEqual(0);
+    q.answers[withCards].cards = [q.cards!.board![0], q.answers[withCards].cards![1]];
+    expect(validateQuestions([q]).some((e) => /liegen schon auf Board/.test(e.message))).toBe(true);
   });
 
   it('doppelte Karte', () => {

@@ -4,9 +4,13 @@ import {
   type ProgressState,
   ampelOf,
   countAmpel,
+  exportProgress,
+  hasPassedFinalTable,
+  importProgress,
   parseProgress,
   recordAnswer,
   recordExam,
+  recordFinalTable,
   trainingQueue,
 } from '../src/state/progress';
 
@@ -81,5 +85,45 @@ describe('Speicherformat', () => {
     const p = parseProgress(raw);
     expect(Object.keys(p.questions)).toEqual(['ok']);
     expect(p.exams).toHaveLength(1);
+  });
+});
+
+describe('Export / Import des Lernstands', () => {
+  const exam = { date: 1, errorPoints: 8, showdownErrors: 1, passed: true, questionCount: 30 };
+  it('Rundreise: Export und Import ergeben denselben Stand samt Name', () => {
+    let s = answer(EMPTY_PROGRESS, '02-001', true, true);
+    s = answer(s, '04-002', false);
+    s = recordExam(s, exam);
+    s = recordFinalTable(s, { ...exam, questionCount: 10, errorPoints: 3 });
+    const r = importProgress(exportProgress(s, 'Alex'));
+    expect(r).toEqual({ ok: true, state: s, name: 'Alex' });
+  });
+  it('Datei ohne Name: kein Name im Ergebnis', () => {
+    const r = importProgress(exportProgress(EMPTY_PROGRESS));
+    expect(r).toEqual({ ok: true, state: EMPTY_PROGRESS });
+  });
+  it('fremde oder kaputte Dateien werden mit Meldung abgelehnt', () => {
+    for (const raw of ['', '{', 'null', '[]', '{"version":1,"questions":{}}', '{"app":"anderes","progress":{}}']) {
+      const r = importProgress(raw);
+      expect(r.ok).toBe(false);
+      if (!r.ok) expect(r.error.length).toBeGreaterThan(5);
+    }
+    const future = JSON.parse(exportProgress(EMPTY_PROGRESS));
+    future.exportVersion = 2;
+    expect(importProgress(JSON.stringify(future)).ok).toBe(false);
+  });
+  it('ungültige Einträge in einer Export-Datei werden verworfen, der Rest bleibt', () => {
+    const data = JSON.parse(exportProgress(answer(EMPTY_PROGRESS, 'a', true)));
+    data.progress.questions.b = { box: 9 };
+    data.progress.exams = [exam, { kaputt: true }];
+    const r = importProgress(JSON.stringify(data));
+    expect(r.ok && Object.keys(r.state.questions)).toEqual(['a']);
+    expect(r.ok && r.state.exams).toEqual([exam]);
+  });
+  it('alter Stand ohne Final-Table-Feld wird ergänzt', () => {
+    const p = parseProgress(JSON.stringify({ version: 1, questions: {}, exams: [exam] }));
+    expect(p.finalTables).toEqual([]);
+    expect(hasPassedFinalTable(p)).toBe(false);
+    expect(hasPassedFinalTable(recordFinalTable(p, exam))).toBe(true);
   });
 });

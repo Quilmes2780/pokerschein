@@ -22,5 +22,256 @@
     ],
     "explanation": "Handeln außerhalb der Reihe verrät Informationen, und in den Pot geworfene Chips lassen sich nicht mehr nachzählen. Tipps während einer Hand sind tabu, weil es „eine Person pro Hand“ heißt. Geschützte Karten können nicht versehentlich eingesammelt werden.",
     "tags": ["etikette"]
+  },
+  {
+    "id": "11-003", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Was versteht man unter „Angle Shooting“?",
+    "answers": [
+      { "text": "Regeln bewusst ausreizen oder täuschen, um sich einen unfairen Vorteil zu verschaffen", "correct": true },
+      { "text": "Einen Spielzug aus einem ungewöhnlichen Winkel am Tisch beobachten", "correct": false },
+      { "text": "Einen besonders großen Bluff am River", "correct": false },
+      { "text": "Aus später Position mit vielen Händen erhöhen", "correct": false }
+    ],
+    "explanation": "Angle Shooting meint Tricks am Rand der Regeln, z. B. so tun, als würde man callen, um eine Reaktion zu provozieren. Ein Bluff dagegen ist ein normaler, fairer Teil des Spiels. Angle Shooting kann nach TDA bestraft werden.",
+    "tags": ["etikette", "angle-shooting"]
+  },
+  {
+    "id": "11-004", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Warum soll man seine Chips nicht direkt in den Pot werfen („Splashing the Pot“)?",
+    "answers": [
+      { "text": "Weil dann niemand mehr sicher nachzählen kann, wie viel gesetzt wurde", "correct": true },
+      { "text": "Weil die Chips dabei beschädigt werden können", "correct": false },
+      { "text": "Weil es nur dem Dealer erlaubt ist, Chips zu bewegen", "correct": false },
+      { "text": "Weil es als Bluff-Signal gilt", "correct": false }
+    ],
+    "explanation": "Chips, die im Pot landen, vermischen sich mit den übrigen – der Einsatz lässt sich nicht mehr überprüfen. Deshalb setzt man die Chips sichtbar vor sich ab; der Dealer sammelt sie am Ende der Setzrunde ein.",
+    "tip": "Am Heimabend: Einsatz vor sich legen, laut ansagen, fertig.",
+    "tags": ["etikette", "splashing"]
+  },
+  {
+    "id": "11-005", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Dein Nachbar hat schon gefoldet und flüstert dir während der laufenden Hand zu, was du tun sollst. Welche Regel verletzt er?",
+    "answers": [
+      { "text": "„Eine Person pro Hand“ – jeder entscheidet allein über seine Hand", "correct": true },
+      { "text": "Keine – wer gefoldet hat, darf beraten", "correct": false },
+      { "text": "Er darf beraten, solange er nicht laut spricht", "correct": false },
+      { "text": "„Show one, show all“", "correct": false }
+    ],
+    "explanation": "Nach TDA gilt „one player to a hand“: Niemand darf einem Spieler während einer Hand helfen, auch nicht ein Zuschauer oder ein ausgeschiedener Spieler. Sonst würden zwei Köpfe gegen einen spielen.",
+    "tags": ["etikette", "tda"]
+  },
+  {
+    "id": "11-006", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Was bedeutet „Hollywooding“?",
+    "answers": [
+      { "text": "Möglichst viele Hände spielen, um ein auffälliges Tisch-Image aufzubauen", "correct": false },
+      { "text": "Absichtliches Theater am Tisch, um Gegner zu täuschen – etwa lange zögern, obwohl die Entscheidung klar ist", "correct": true },
+      { "text": "Ein Spiel mit besonders hohen Einsätzen", "correct": false },
+      { "text": "Das Filmen der Hand mit dem Handy", "correct": false }
+    ],
+    "explanation": "Hollywooding ist gespieltes Theater, um Gegner zu täuschen oder hinzuhalten. Es ist erlaubt, nachzudenken, aber endloses Schauspiel mit einer klaren Entscheidung kostet allen Zeit und gilt als schlechtes Benehmen.",
+    "tags": ["etikette", "hollywooding"]
+  },
+  {
+    "id": "11-007", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Nach einer Hand zeigt der Gewinner seine Karten nur seinem Sitznachbarn. Was gilt nach TDA-Regel?",
+    "answers": [
+      { "text": "„Show one, show all“: Alle Spieler am Tisch dürfen die Karten ebenfalls sehen", "correct": true },
+      { "text": "Er darf zeigen, wem er möchte – das ist Privatsache", "correct": false },
+      { "text": "Der Sitznachbar muss schweigen, sonst wird er bestraft", "correct": false },
+      { "text": "Die Karten werden zum Dealer gegeben und niemand sieht sie mehr", "correct": false }
+    ],
+    "explanation": "Wer seine Karten einem Mitspieler zeigt, gibt ihm eine Information, die die anderen nicht haben. Deshalb dürfen nach TDA dann alle am Tisch die Karten sehen. So bleibt der Informationsstand fair.",
+    "tags": ["etikette", "karten-zeigen", "tda"]
+  },
+  {
+    "id": "11-008", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Am privaten Pokerabend teilt reihum jeder selbst aus. Was ist zum Thema Trinkgeld üblich?",
+    "answers": [
+      { "text": "Im Casino gibt man dem Dealer nach einem gewonnenen Pot oft ein kleines Trinkgeld; am Heimabend ohne bezahlten Dealer entfällt das", "correct": true },
+      { "text": "Der Gewinner jedes Pots gibt dem Geber dieser Hand Chips ab", "correct": false },
+      { "text": "Trinkgeld ist beim Pokern überall verboten", "correct": false },
+      { "text": "Der Gastgeber bekommt von jedem Pot einen Anteil", "correct": false }
+    ],
+    "explanation": "Trinkgeld ist ein Dank an einen bezahlten Dealer, wie im Casino. Am Heimabend, wo die Spieler selbst geben, wechselt nur das Austeilen – Chips abzugeben würde die Turnierstacks verfälschen.",
+    "tip": "Für Snacks und Getränke lieber vorher einen kleinen Beitrag vereinbaren.",
+    "tags": ["etikette", "heimabend"]
+  },
+  {
+    "id": "11-009", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Am River hast du die bestmögliche Hand (die „Nuts“). Dein Gegner geht All-in, du callst, und er deckt sein Blatt auf. Was ist das richtige Verhalten?",
+    "cards": { "hero": ["Ah", "Kh"], "board": ["Qh", "Jh", "Th", "2c", "3d"] },
+    "answers": [
+      { "text": "Sofort aufdecken – du hast einen Royal Flush, den niemand schlagen kann", "correct": true },
+      { "text": "Erst ein enttäuschtes Gesicht machen und dann langsam aufdecken", "correct": false },
+      { "text": "Fragen, ob er wirklich sicher ist, und dann aufdecken", "correct": false },
+      { "text": "Die Karten verdeckt lassen, bis der Gegner den Pot nehmen will", "correct": false }
+    ],
+    "explanation": "Mit Ass und König in Herz hast du einen Royal Flush – unschlagbar. Wer dann absichtlich zögert oder den Gegner erst jubeln lässt, macht einen Slow Roll, eine der größten Unhöflichkeiten am Tisch.",
+    "tags": ["etikette", "slow-roll", "showdown"]
+  },
+  {
+    "id": "11-010", "chapter": 11, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Im Showdown deckst du auf und sagst „Nur ein Paar Siebenen“. Was gilt?",
+    "cards": { "hero": ["Ah", "7h"], "board": ["Kh", "7c", "2h", "9h", "Qs"] },
+    "answers": [
+      { "text": "„Karten sprechen“: Gewertet wird dein Flush, nicht deine Ansage", "correct": true },
+      { "text": "Es zählt deine Ansage, also nur ein Paar Siebenen", "correct": false },
+      { "text": "Deine Hand ist ungültig, weil die Ansage falsch war", "correct": false },
+      { "text": "Die Mitspieler stimmen ab, was gilt", "correct": false }
+    ],
+    "explanation": "Du hast mit Ass und Sieben in Herz plus drei Herz auf dem Board einen Flush. Nach TDA gilt „Karten sprechen“: Liegen die Karten offen, zählt die tatsächliche Hand. Mitspieler und Dealer sollten auf eine übersehene Hand hinweisen; absichtlich falsches Ansagen kann aber bestraft werden.",
+    "tip": "Im Zweifel einfach beide Karten offen hinlegen und den Tisch lesen lassen.",
+    "tags": ["etikette", "karten-sprechen", "showdown"]
+  },
+  {
+    "id": "11-011", "chapter": 11, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Am Heimabend ohne festen Dealer: Wer teilt aus, und wie?",
+    "answers": [
+      { "text": "Der Spieler am Button teilt aus, beginnend beim Spieler links von ihm, und spielt die Hand normal mit", "correct": true },
+      { "text": "Der Spieler am Button teilt aus, beginnend bei sich selbst", "correct": false },
+      { "text": "Wer austeilt, setzt in dieser Hand aus", "correct": false },
+      { "text": "Der Big Blind teilt aus, weil er zuletzt handelt", "correct": false }
+    ],
+    "explanation": "Ohne festen Dealer gibt üblicherweise der Spieler am Button, im Uhrzeigersinn beginnend links von ihm – der Small Blind bekommt also die erste Karte, der Geber die letzte. Er spielt ganz normal mit; der Button zeigt nur, wer gibt und wer zuletzt handelt.",
+    "houseRuleNote": "Manche Runden haben einen festen Geber – vorher absprechen.",
+    "tags": ["etikette", "heimabend", "dealer"]
+  },
+  {
+    "id": "11-012", "chapter": 11, "stoff": "grund", "points": 2, "type": "multi",
+    "question": "Welche Verhaltensweisen gelten als Angle Shooting?",
+    "answers": [
+      { "text": "Chips über die Linie schieben und wieder zurückziehen, um die Reaktion des Gegners zu sehen", "correct": true },
+      { "text": "Im Showdown „Ich hab die Straße“ behaupten, damit der Gegner seine bessere Hand wegwirft", "correct": true },
+      { "text": "Die Karten so halten, als würde man gleich folden, um eine Reaktion zu provozieren", "correct": true },
+      { "text": "Bei einer schwierigen Entscheidung angemessen lange nachdenken", "correct": false }
+    ],
+    "explanation": "Angle Shooting nutzt Täuschungen über die eigene Aktion oder Hand, statt mit Einsätzen zu bluffen. Nachdenken ist dagegen völlig in Ordnung, solange es im Rahmen bleibt.",
+    "tags": ["etikette", "angle-shooting"]
+  },
+  {
+    "id": "11-013", "chapter": 11, "stoff": "grund", "points": 2, "type": "multi",
+    "question": "Welche Aussagen zum Schützen der eigenen Karten sind richtig?",
+    "answers": [
+      { "text": "Ein Chip oder Kartenschutz auf den Karten verhindert, dass sie versehentlich eingesammelt werden", "correct": true },
+      { "text": "Die Karten bleiben gut sichtbar auf dem Tisch vor dir liegen", "correct": true },
+      { "text": "Werden ungeschützte Karten versehentlich eingesammelt, hat der Spieler in der Regel keinen Anspruch mehr auf den Pot", "correct": true },
+      { "text": "Am besten hält man die Karten in der Hand unter der Tischkante", "correct": false }
+    ],
+    "explanation": "Jeder Spieler ist nach TDA selbst für den Schutz seiner Karten verantwortlich. Liegen sie geschützt auf dem Tisch, sieht jeder, dass die Hand noch lebt. Karten unter der Tischkante sind nicht im Blick und wirken verdächtig.",
+    "tags": ["etikette", "karten-schuetzen", "tda"]
+  },
+  {
+    "id": "11-014", "chapter": 11, "stoff": "grund", "points": 2, "type": "multi",
+    "question": "Welche Aussagen zum Zeigen von Karten sind richtig?",
+    "answers": [
+      { "text": "Wer seine Karten einem Mitspieler zeigt, muss sie auf Wunsch allen zeigen", "correct": true },
+      { "text": "Wer gefoldet hat, zeigt seine Karten nicht, solange die Hand noch läuft", "correct": true },
+      { "text": "Ein Spieler, der gefoldet hat, darf seine Karten dem Nachbarn zeigen, wenn dieser schon gefoldet hat", "correct": false },
+      { "text": "Im Showdown darf man den Pot fordern, ohne seine Karten aufzudecken", "correct": false }
+    ],
+    "explanation": "„Show one, show all“ sorgt für gleiche Information am Tisch. Gefoldete Karten während einer laufenden Hand zu zeigen – auch nur einem Nachbarn – kann die Entscheidungen der noch aktiven Spieler beeinflussen. Den Pot bekommt nur, wer seine Hand offen zeigt.",
+    "tags": ["etikette", "karten-zeigen"]
+  },
+  {
+    "id": "11-015", "chapter": 11, "stoff": "grund", "points": 2, "type": "multi",
+    "question": "Was ist am privaten Turnierabend gute Praxis?",
+    "answers": [
+      { "text": "Vorher Hausregeln absprechen, z. B. ungerader Chip oder Blindstruktur", "correct": true },
+      { "text": "Das Handy weglegen, solange man in einer Hand ist", "correct": true },
+      { "text": "Bei Unklarheiten den vereinbarten Spielleiter entscheiden lassen", "correct": true },
+      { "text": "Während einer Hand die Karten kommentieren, die man gerade weggeworfen hat", "correct": false }
+    ],
+    "explanation": "Klare Absprachen vorher vermeiden Streit während des Spiels. Wer in einer Hand ist, sollte voll dabei sein – nach TDA ist das Telefonieren am Tisch nicht erlaubt. Kommentare zu weggeworfenen Karten verraten noch aktiven Spielern Informationen.",
+    "tags": ["etikette", "heimabend"]
+  },
+  {
+    "id": "11-016", "chapter": 11, "stoff": "grund", "points": 2, "type": "multi",
+    "question": "Welche Aussagen zum Zeitverbrauch am Tisch sind richtig?",
+    "answers": [
+      { "text": "Bei einer schwierigen Entscheidung darf man nachdenken („tanken“)", "correct": true },
+      { "text": "Braucht jemand übermäßig lange, kann ein Spieler den Turnierleiter bitten, „die Uhr zu stellen“", "correct": true },
+      { "text": "Mit einer klaren Entscheidung absichtlich lange zögern gilt als schlechtes Benehmen", "correct": true },
+      { "text": "Wer am Zug ist, darf beliebig lange überlegen", "correct": false }
+    ],
+    "explanation": "Nachdenken gehört dazu, aber nicht unbegrenzt: Nach TDA kann nach angemessener Zeit die Uhr gestellt werden, danach bleibt nur noch eine kurze Frist. Absichtliches Hinhalten mit klarer Entscheidung bremst den ganzen Tisch.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen, ob und wie die Uhr gestellt wird.",
+    "tags": ["etikette", "zeit", "tda"]
+  },
+  {
+    "id": "11-017", "chapter": 11, "stoff": "grund", "points": 2, "type": "multi",
+    "question": "Welche Regeln gelten für den eigenen Chipstapel?",
+    "answers": [
+      { "text": "Chips gut sichtbar und zählbar vor sich stapeln", "correct": true },
+      { "text": "Die Chips mit dem höchsten Wert müssen sichtbar sein", "correct": true },
+      { "text": "Chips dürfen während des Turniers nicht vom Tisch genommen werden", "correct": true },
+      { "text": "Große Chips hinter kleinen Stapeln verstecken, damit der Stack kleiner wirkt", "correct": false }
+    ],
+    "explanation": "Mitspieler müssen deinen Stack ungefähr einschätzen können, weil das ihre Entscheidungen beeinflusst. Nach TDA bleiben Turnierchips deshalb sichtbar auf dem Tisch, die wertvollsten gut erkennbar. Versteckte große Chips täuschen die Gegner.",
+    "tags": ["etikette", "chips", "tda"]
+  },
+  {
+    "id": "11-018", "chapter": 11, "stoff": "grund", "points": 3, "type": "table",
+    "question": "River: Sitz 5 checkt, Sitz 1 setzt 500, Sitz 5 callt. Alle anderen haben gefoldet. Wer muss nach TDA-Regel zuerst seine Karten zeigen?",
+    "table": {
+      "seats": 6, "button": 3,
+      "actions": [
+        { "seat": 5, "text": "Check, Call" },
+        { "seat": 1, "text": "Bet 500" }
+      ]
+    },
+    "answers": [
+      { "text": "Sitz 1", "correct": true },
+      { "text": "Sitz 5", "correct": false },
+      { "text": "Beide gleichzeitig", "correct": false },
+      { "text": "Wer den größeren Stack hat", "correct": false }
+    ],
+    "explanation": "Wer in der letzten Setzrunde zuletzt gesetzt oder erhöht hat, zeigt zuerst – hier Sitz 1. Dass Sitz 5 näher links vom Button sitzt, zählt nur, wenn am River niemand gesetzt hat. Sitz 5 darf mucken, wenn er sieht, dass er verloren hat.",
+    "houseRuleNote": "Am Heimtisch wird das oft lockerer gehandhabt – vorher klären.",
+    "tags": ["showdown", "tda", "karten-zeigen"]
+  },
+  {
+    "id": "11-019", "chapter": 11, "stoff": "grund", "points": 3, "type": "table",
+    "question": "Am River checken alle drei verbliebenen Spieler (Sitze 2, 4 und 6). Wer muss nach TDA-Regel zuerst seine Karten zeigen?",
+    "table": {
+      "seats": 6, "button": 4,
+      "actions": [
+        { "seat": 2, "text": "Check" },
+        { "seat": 4, "text": "Check" },
+        { "seat": 6, "text": "Check" },
+        { "seat": 1, "text": "gefoldet" },
+        { "seat": 3, "text": "gefoldet" },
+        { "seat": 5, "text": "gefoldet" }
+      ]
+    },
+    "answers": [
+      { "text": "Sitz 6", "correct": true },
+      { "text": "Sitz 4", "correct": false },
+      { "text": "Sitz 2", "correct": false },
+      { "text": "Sitz 5", "correct": false }
+    ],
+    "explanation": "Hat in der letzten Setzrunde niemand gesetzt, zeigt der erste noch aktive Spieler links vom Button zuerst. Links vom Button (Sitz 4) hat Sitz 5 gefoldet, also ist Sitz 6 der Erste. Der Button zeigt in diesem Fall zuletzt.",
+    "houseRuleNote": "Am Heimtisch wird das oft lockerer gehandhabt – vorher klären.",
+    "tags": ["showdown", "tda", "karten-zeigen"]
+  },
+  {
+    "id": "11-020", "chapter": 11, "stoff": "grund", "points": 3, "type": "table",
+    "question": "Preflop: Sitz 4 ist am Zug, aber Sitz 5 sagt schon „Call“. Danach foldet Sitz 4. Was gilt nach TDA-Regel für Sitz 5?",
+    "table": {
+      "seats": 6, "button": 1,
+      "actions": [
+        { "seat": 4, "text": "am Zug" },
+        { "seat": 5, "text": "„Call“" }
+      ]
+    },
+    "answers": [
+      { "text": "Sein Call ist bindend, weil sich durch den Fold von Sitz 4 für ihn nichts geändert hat", "correct": true },
+      { "text": "Sein Call gilt nicht; er darf neu entscheiden", "correct": false },
+      { "text": "Seine Hand ist tot, weil er außer der Reihe gehandelt hat", "correct": false },
+      { "text": "Sitz 4 wird übersprungen und muss in dieser Hand passen", "correct": false }
+    ],
+    "explanation": "Handeln außer der Reihe wird zum richtigen Spieler zurückgeführt. Ändert sich die Lage für den vorschnellen Spieler nicht (Check, Call oder Fold davor), bleibt seine Aktion nach TDA bindend; erst ein Einsatz oder eine Erhöhung dazwischen gibt ihm alle Optionen zurück. Wiederholtes Handeln außer der Reihe kann bestraft werden.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen.",
+    "tags": ["etikette", "ausser-der-reihe", "tda"]
   }
 ]

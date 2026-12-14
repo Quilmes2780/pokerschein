@@ -30,7 +30,23 @@ export interface ExamResult {
   failReasons: ('punkte' | 'showdown')[];
 }
 
-export function evaluateExam(questions: readonly Question[], responses: Record<string, Response | undefined>): ExamResult {
+/** Bestehensgrenzen; Standard = Prüfungssimulation. */
+export interface ExamRules {
+  maxErrorPoints: number;
+  maxShowdownErrors: number;
+}
+export const SIMULATION_RULES: ExamRules = { maxErrorPoints: MAX_ERROR_POINTS, maxShowdownErrors: MAX_SHOWDOWN_ERRORS };
+/**
+ * Final-Table-Prüfung (Bonus, 10 Szenariofragen): eigene, im Projekt festgelegte Grenze –
+ * höchstens 8 Fehlerpunkte (etwa zwei falsche Fragen), Showdown-Regel wie in der Simulation.
+ */
+export const FINAL_TABLE_RULES: ExamRules = { maxErrorPoints: 8, maxShowdownErrors: MAX_SHOWDOWN_ERRORS };
+
+export function evaluateExam(
+  questions: readonly Question[],
+  responses: Record<string, Response | undefined>,
+  rules: ExamRules = SIMULATION_RULES,
+): ExamResult {
   const outcomes = questions.map((q) => {
     const response = responses[q.id];
     const answered = response !== undefined && hasAnswer(response);
@@ -40,8 +56,8 @@ export function evaluateExam(questions: readonly Question[], responses: Record<s
   const errorPoints = wrong.reduce((s, o) => s + o.question.points, 0);
   const showdownErrors = wrong.filter((o) => o.question.showdownError).length;
   const failReasons: ExamResult['failReasons'] = [];
-  if (errorPoints > MAX_ERROR_POINTS) failReasons.push('punkte');
-  if (showdownErrors > MAX_SHOWDOWN_ERRORS) failReasons.push('showdown');
+  if (errorPoints > rules.maxErrorPoints) failReasons.push('punkte');
+  if (showdownErrors > rules.maxShowdownErrors) failReasons.push('showdown');
   return { outcomes, errorPoints, showdownErrors, wrongCount: wrong.length, passed: failReasons.length === 0, failReasons };
 }
 

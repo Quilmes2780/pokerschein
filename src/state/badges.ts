@@ -4,7 +4,7 @@
  * - Nuts erkannt: alle Fragen in Kapitel 2 (Handwertigkeiten) grün
  * - Kein Showdown-Fehler: eine Prüfung bestanden, ohne einen einzigen Showdown-Fehler
  * - Bubble überlebt: die erste Prüfung bestanden („im Geld")
- * - Final Table: alle Klasse-T-Fragen (Kapitel 8 und 9) grün
+ * - Final Table: die Final-Table-Prüfung (Bonus) bestanden
  * - Heads-up-Champion: eine Prüfung mit 0 Fehlerpunkten bestanden
  */
 import type { Question } from '../data/types';
@@ -24,7 +24,7 @@ const DEFS: Omit<Badge, 'earned'>[] = [
   { id: 'nuts', title: 'Nuts erkannt', condition: 'Alle Fragen zu den Handwertigkeiten (Kapitel 2) grün', image: 'badge-nuts.webp' },
   { id: 'showdown', title: 'Kein Showdown-Fehler', condition: 'Prüfung bestanden ohne einen einzigen Showdown-Fehler', image: 'badge-showdown.webp' },
   { id: 'bubble', title: 'Bubble überlebt', condition: 'Die erste Prüfung bestanden', image: 'badge-bubble.webp' },
-  { id: 'final-table', title: 'Final Table', condition: 'Alle Klasse-T-Fragen (Kapitel 8 und 9) grün', image: 'badge-final-table.webp' },
+  { id: 'final-table', title: 'Final Table', condition: 'Final-Table-Prüfung bestanden', image: 'badge-final-table.webp' },
   { id: 'headsup', title: 'Heads-up-Champion', condition: 'Prüfung mit 0 Fehlerpunkten bestanden', image: 'badge-headsup.webp' },
 ];
 
@@ -38,7 +38,7 @@ export function computeBadges(state: ProgressState, questions: Question[]): Badg
     nuts: allGreen(state, questions.filter((q) => q.chapter === 2)),
     showdown: passed.some((e) => e.showdownErrors === 0),
     bubble: passed.length > 0,
-    'final-table': allGreen(state, questions.filter((q) => q.stoff === 'klasseT')),
+    'final-table': state.finalTables.some((e) => e.passed),
     headsup: passed.some((e) => e.errorPoints === 0),
   };
   return DEFS.map((d) => ({ ...d, earned: earned[d.id] }));

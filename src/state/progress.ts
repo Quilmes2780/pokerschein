@@ -23,6 +23,8 @@ export interface ProgressState {
   version: 1;
   questions: Record<string, QuestionProgress>;
   exams: ExamRecord[];
+  /** Ergebnisse der Final-Table-Prüfung (Bonus, getrennt von der Prüfungssimulation). */
+  finalTables: ExamRecord[];
 }
 
 export interface ExamRecord {
@@ -33,7 +35,7 @@ export interface ExamRecord {
   questionCount: number;
 }
 
-export const EMPTY_PROGRESS: ProgressState = { version: 1, questions: {}, exams: [] };
+export const EMPTY_PROGRESS: ProgressState = { version: 1, questions: {}, exams: [], finalTables: [] };
 
 export function ampelOf(p: QuestionProgress | undefined): Ampel {
   if (!p) return 'grau';
@@ -59,6 +61,14 @@ export function recordAnswer(state: ProgressState, id: string, correct: boolean,
 
 export function recordExam(state: ProgressState, exam: ExamRecord): ProgressState {
   return { ...state, exams: [...state.exams, exam].slice(-50) };
+}
+
+export function recordFinalTable(state: ProgressState, exam: ExamRecord): ProgressState {
+  return { ...state, finalTables: [...state.finalTables, exam].slice(-50) };
+}
+
+export function hasPassedFinalTable(state: ProgressState): boolean {
+  return state.finalTables.some((e) => e.passed);
 }
 
 export interface AmpelCounts {
@@ -104,10 +114,10 @@ export function parseProgress(raw: string | null): ProgressState {
         questions[id] = { box: p.box, attempts: p.attempts, correct: Number(p.correct) || 0, last: p.last };
       }
     }
-    const exams = Array.isArray(data.exams)
-      ? data.exams.filter((e) => e && typeof e.passed === 'boolean' && Number.isFinite(e.errorPoints))
-      : [];
-    return { version: 1, questions, exams };
+    const okExam = (e: ExamRecord) => e && typeof e.passed === 'boolean' && Number.isFinite(e.errorPoints);
+    const exams = Array.isArray(data.exams) ? data.exams.filter(okExam) : [];
+    const finalTables = Array.isArray(data.finalTables) ? data.finalTables.filter(okExam) : [];
+    return { version: 1, questions, exams, finalTables };
   } catch {
     return EMPTY_PROGRESS;
   }
@@ -135,4 +145,44 @@ export function clearProgress(): void {
   } catch {
     /* ignorieren */
   }
+}
+
+// ---------- Export / Import (Konzept Phase 6) ----------
+
+export interface ProgressExport {
+  app: 'pokerschein';
+  exportVersion: 1;
+  exportedAt: string;
+  /** Name für die Urkunde, falls eingetragen. */
+  name?: string;
+  progress: ProgressState;
+}
+
+/** Lernstand als JSON-Text zum Speichern (Datei). */
+export function exportProgress(state: ProgressState, name?: string, now = new Date()): string {
+  const data: ProgressExport = { app: 'pokerschein', exportVersion: 1, exportedAt: now.toISOString(), progress: state };
+  if (name) data.name = name;
+  return JSON.stringify(data, null, 2);
+}
+
+export type ImportResult = { ok: true; state: ProgressState; name?: string } | { ok: false; error: string };
+
+/** Liest eine Export-Datei. Unbrauchbare Einträge werden verworfen; eine fremde Datei wird abgelehnt. */
+export function importProgress(raw: string): ImportResult {
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: 'Die Datei ist kein gültiges JSON.' };
+  }
+  const d = data as Partial<ProgressExport> | null;
+  if (!d || typeof d !== 'object' || d.app !== 'pokerschein' || !d.progress) {
+    return { ok: false, error: 'Das ist keine Lernstand-Datei des Pokerscheins.' };
+  }
+  if (d.exportVersion !== 1 || (d.progress as Partial<ProgressState>).version !== 1) {
+    return { ok: false, error: 'Diese Lernstand-Datei stammt aus einer unbekannten Version.' };
+  }
+  const state = parseProgress(JSON.stringify(d.progress));
+  const name = typeof d.name === 'string' ? d.name.slice(0, 60) : undefined;
+  return name ? { ok: true, state, name } : { ok: true, state };
 }

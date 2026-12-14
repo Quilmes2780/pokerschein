@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeBadges, newBadges } from '../src/state/badges';
-import { EMPTY_PROGRESS, type ProgressState, recordAnswer, recordExam } from '../src/state/progress';
+import { EMPTY_PROGRESS, type ProgressState, recordAnswer, recordExam, recordFinalTable } from '../src/state/progress';
 import { ALL_QUESTIONS } from '../src/data/questions';
 
 const earned = (s: ProgressState) => computeBadges(s, ALL_QUESTIONS).filter((b) => b.earned).map((b) => b.id).sort();
@@ -45,8 +45,16 @@ describe('Abzeichen', () => {
     expect(earned(recordAnswer(all, one.id, false))).toEqual([]);
   });
 
-  it('Klasse T komplett grün → Final Table', () => {
-    expect(earned(green(EMPTY_PROGRESS, (q) => q.stoff === 'klasseT'))).toEqual(['final-table']);
+  it('bestandene Final-Table-Prüfung → Final Table; nicht bestandene oder grüne Klasse-T-Fragen allein reichen nicht', () => {
+    expect(earned(recordFinalTable(EMPTY_PROGRESS, { ...exam(4, 0, true), questionCount: 10 }))).toEqual(['final-table']);
+    expect(earned(recordFinalTable(EMPTY_PROGRESS, { ...exam(12, 0, false), questionCount: 10 }))).toEqual([]);
+    expect(earned(green(EMPTY_PROGRESS, (q) => q.stoff === 'klasseT'))).toEqual([]);
+  });
+
+  it('Final-Table-Ergebnisse zählen nicht als bestandene Prüfungssimulation', () => {
+    const s = recordFinalTable(EMPTY_PROGRESS, { ...exam(0, 0, true), questionCount: 10 });
+    expect(earned(s)).not.toContain('bubble');
+    expect(earned(s)).not.toContain('headsup');
   });
 
   it('newBadges meldet nur neu hinzugekommene', () => {

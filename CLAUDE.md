@@ -6,7 +6,7 @@ Browser-Lernspiel im Stil der Führerschein-Theorieprüfung für No-Limit Texas 
 
 ## Arbeitsweise
 - Phasen aus Konzept-Abschnitt 8 **der Reihe nach** abarbeiten und **nach jeder Phase anhalten**, damit der Nutzer testen kann.
-- Stand: Phasen 1–5 umgesetzt (Fundament; Fragebogen/Lernmodus/Validierung; Prüfung/Ampel/Fehlertraining; Trainingsplatz; Grafik/Urkunde/Abzeichen).
+- Stand: alle Phasen 1–6 umgesetzt (Fundament; Fragebogen/Lernmodus/Validierung; Prüfung/Ampel/Fehlertraining; Trainingsplatz; Grafik/Urkunde/Abzeichen; Ausbau: 276 Fragen, Final-Table-Prüfung, Turnier-Briefing, Export/Import).
 - Nach jeder Phase: committen und auf `main` pushen – GitHub Actions testet, validiert und veröffentlicht auf https://quilmes2780.github.io/pokerschein/.
 
 ## Harte Regeln
@@ -19,6 +19,7 @@ Browser-Lernspiel im Stil der Führerschein-Theorieprüfung für No-Limit Texas 
 6. Hand-Bewertung ist eine **eigene, getestete Implementierung** (`src/engine/evaluator.ts`) – keine ungeprüfte Fremdbibliothek. Änderungen daran nur mit grünen Tests inkl. Häufigkeitstest.
 
 ## Fachliche Kernregeln (Prüfungslogik)
+- Jede 5-Punkte-Frage ist eine Showdown-Fehler-Frage (`showdownError: true`, Konzept 1.1); Ausnahmen nur bei den Startfragen aus Konzept 5.
 - Fehlerpunkte je Frage 2–5: 5 = Handwertigkeit/Showdown/zwingende Setzregeln · 4 = Wahrscheinlichkeiten, Pot Odds, Turnier-Kernwissen · 3 = Strategie, Position · 2 = Begriffe, Etikette.
 - **Bestanden = Fehlerpunkte ≤ 10 UND weniger als zwei falsche Showdown-Fehler-Fragen (`showdownError`).**
 - Eine Frage zählt nur als richtig, wenn genau die richtigen Kästchen angekreuzt sind.
@@ -43,6 +44,13 @@ Browser-Lernspiel im Stil der Führerschein-Theorieprüfung für No-Limit Texas 
 - Neue Fragetypen: `pick-cards` (alle gleichwertigen Lösungen in `solutions`, Validator vergleicht mit `allBestFives`), `order` mit `itemCards` (Validator prüft streng absteigende Stärke).
 - Trainingsplatz zählt nichts: kein Einfluss auf Ampel und Prüfungsstatistik.
 
+## Ausbau (Phase 6)
+- Katalog: `tests/questions.test.ts` sichert Zielumfang (250–300, je Kapitel ≥ 20, Kapitel 2 und 4 ≥ 30) und Typen-Mix. Zahlenbelege je Kapitelpaar in `tests/belege-*.test.ts`.
+- Antwortkarten (`answers[].cards`) dürfen nicht auf Board oder Hero liegen (Validator).
+- Final-Table-Prüfung (`#/final-table`, `src/screens/FinalTableScreen.tsx`): 10 Szenariofragen in `src/data/finaltable.json` (IDs 08-9NN/09-9NN, Klasse T, je ein Phasen-Tag `phase-…`), feste Reihenfolge; freigeschaltet nach bestandener Simulation; bestanden bei ≤ 8 Fehlerpunkten (`FINAL_TABLE_RULES`). Ergebnisse in `progress.finalTables`, zählen nicht für Ampel/Urkunde, bringen das Abzeichen „Final Table“.
+- Turnier-Briefing (`#/briefing`): Logik in `src/briefing/houseRules.ts` (Stack in BB, M-Ratio, Push-or-Fold-Faustregel ab 15 BB, Bubble, Preisgeld), Fragen B-NN müssen den Validator bestehen (`tests/briefing.test.ts`, 500 Zufallsregeln). Hausregeln in localStorage `pokerschein.houserules.v1`.
+- Export/Import: `exportProgress`/`importProgress` in `src/state/progress.ts` (Datei mit `app: "pokerschein"`, `exportVersion: 1`, optional Urkunden-Name), UI in den Einstellungen; Import ersetzt nach Rückfrage.
+
 ## Grafik (Konzept 6)
 - Higgsfield-Bilder als WebP in `public/assets/`, Pfade nur über `asset()` aus `src/assets.ts` (BASE_URL, wegen GitHub-Pages-Unterordner). Vor dem Einbau prüfen: keine Kartenvorderseiten, keine Ziffern, kein Text.
 - Maskottchen „Fahrlehrer-Croupier": `src/components/Mascot.tsx` (neutral/happy/sad), kurze Kommentare ohne erfundene Zahlen.
@@ -51,7 +59,7 @@ Browser-Lernspiel im Stil der Führerschein-Theorieprüfung für No-Limit Texas 
 
 ## Technik
 - Vite + React + TypeScript, Vitest. Kein Backend; Fortschritt in `localStorage` (mit try/catch), Export/Import als JSON.
-- `npm run dev` – App (Hash-Routen `#/`, `#/lernen`, `#/lernen/3`, `#/pruefung`, `#/fehlertraining`, `#/trainingsplatz`, `#/trainingsplatz/<generator>/<stufe>`, `#/urkunde`, `#/kartentest`) · `npm test` – alle Tests · `npm run validate` – Fragen prüfen · `npm run build` – Validierung + Typprüfung + Build.
+- `npm run dev` – App (Hash-Routen `#/`, `#/lernen`, `#/lernen/3`, `#/pruefung`, `#/fehlertraining`, `#/trainingsplatz`, `#/trainingsplatz/<generator>/<stufe>`, `#/urkunde`, `#/final-table`, `#/briefing`, `#/kartentest`) · `npm test` – alle Tests · `npm run validate` – Fragen prüfen · `npm run build` – Validierung + Typprüfung + Build.
 - Engine: `src/engine/cards.ts` (Kartenmodell, Parser, Deck, seedbares Mischen), `src/engine/evaluator.ts`
   (`evaluateBest`, `compareHands`, `determineWinners`, `allBestFives`, `describeHand`), `src/engine/equity.ts`
   (`scoreBest` schnell und gegen `evaluateBest` getestet, `exactEquity`, `monteCarloEquity`, `countOuts`).

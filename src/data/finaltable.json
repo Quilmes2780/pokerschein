@@ -1,0 +1,136 @@
+[
+  {
+    "id": "08-901", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "number",
+    "question": "Turnierstart: 24 Spieler an drei Tischen, jeder bekommt 10.000 Chips. Level 1: Blinds 25/50. Wie viele Big Blinds hast du?",
+    "answer": 200, "tolerance": 0, "unit": "BB",
+    "explanation": "10.000 ÷ 50 = 200 Big Blinds – ein sehr tiefer Stack. In der frühen Phase gibt es keinen Grund zur Eile: Die Blinds sind im Verhältnis winzig, ein frühes Ausscheiden dagegen endgültig.",
+    "check": { "kind": "stack-bb", "stack": 10000, "bb": 50 },
+    "tags": ["phase-frueh", "stack-in-bb"]
+  },
+  {
+    "id": "08-902", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "single",
+    "question": "Level 2 (Blinds 50/100), du hast noch 10.000 Chips (100 BB). Ein Spieler erhöht auf 300, zwei Spieler callen. Du sitzt am Button mit der Hand unten. Was ist meist sinnvoll?",
+    "cards": { "hero": ["6h", "6c"] },
+    "answers": [
+      { "text": "Callen und auf ein Set hoffen – bei tiefen Stacks kann ein Set viel einbringen", "correct": true },
+      { "text": "All-in – Paare sind vor dem Flop stark", "correct": false },
+      { "text": "Re-Raise auf 1.200, um den Pot sofort zu gewinnen", "correct": false },
+      { "text": "Folden, weil kleine Paare im Turnier nichts wert sind", "correct": false }
+    ],
+    "explanation": "Ein Set auf dem Flop trifft man nur in rund 11,8 % der Fälle, dann aber oft gegen starke Hände mit viel Geld dahinter. Mit 100 BB und mehreren Gegnern stimmen diese impliziten Odds meist. Ein All-in riskiert 100 BB für einen kleinen Pot – gegen mehrere Gegner ist 66 dann oft hinten.",
+    "tip": "Trifft der Flop dein Set nicht und es kommt Gegenwehr, ist das Aufgeben meist billig.",
+    "tags": ["phase-frueh", "implied-odds", "faustregel"]
+  },
+  {
+    "id": "08-903", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "number",
+    "question": "Mittlere Phase, Level 6: Blinds 200/400 mit Big-Blind-Ante 400. Du hast 13.600 Chips. Wie groß ist deine M-Ratio? (eine Nachkommastelle)",
+    "answer": 13.6, "tolerance": 0.1,
+    "explanation": "Eine Runde kostet 200 + 400 + 400 = 1.000 Chips, also M = 13.600 ÷ 1.000 = 13,6. In Big Blinds sind es 34 BB. Ab jetzt lohnt es sich, öfter die Blinds samt Ante zu stehlen, denn ohne Gewinne schrumpft der Stack mit jedem Level.",
+    "check": { "kind": "m-ratio", "stack": 13600, "sb": 200, "bb": 400, "antePerRound": 400 },
+    "tags": ["phase-mitte", "m-ratio"]
+  },
+  {
+    "id": "08-904", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "table",
+    "question": "Level 7: Blinds 300/600, Big-Blind-Ante 600. Noch 18 Spieler an drei Sechsertischen. Du (markiert) sitzt am Button mit 12.000 Chips (20 BB) und der Hand unten. Der Hijack erhöht auf 1.500. Was ist meist richtig?",
+    "cards": { "hero": ["Ad", "Jc"] },
+    "table": {
+      "seats": 6, "button": 6, "hero": 6,
+      "stacks": { "4": 25000, "6": 12000 },
+      "actions": [{ "seat": 3, "text": "Fold" }, { "seat": 4, "text": "Raise 1.500" }, { "seat": 5, "text": "Fold" }],
+      "pot": 3000
+    },
+    "answers": [
+      { "text": "All-in (Re-Raise mit dem ganzen Stack)", "correct": true },
+      { "text": "Callen und den Flop abwarten", "correct": false },
+      { "text": "Folden – A-J ist gegen einen Raise zu schwach", "correct": false },
+      { "text": "Auf 3.500 erhöhen und bei einem All-in folden", "correct": false }
+    ],
+    "explanation": "Mit rund 20 BB ist der Re-Raise All-in eine typische Waffe: Folden alle, gewinnst du 3.000 Chips ohne Showdown, und A-J ist gegen eine Raise-Range oft gut genug, wenn gecallt wird. Ein Raise auf 3.500 bindet fast ein Drittel deines Stacks und macht ein Folden danach teuer. Das ist eine Faustregel, keine feste Tabelle.",
+    "tags": ["phase-mitte", "re-steal", "faustregel"]
+  },
+  {
+    "id": "08-905", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "table",
+    "question": "Bubble: Noch 9 Spieler an zwei Tischen, 8 werden bezahlt. Level 8: Blinds 400/800, Big-Blind-Ante 800. Nach einem gewonnenen All-in hast du 30.000 (37,5 BB) und sitzt am Button (markiert). Am anderen Tisch hat ein Spieler nur noch 1.600 (2 BB). Alle folden zu dir. Was ist meist richtig?",
+    "table": {
+      "seats": 5, "button": 3, "hero": 3,
+      "stacks": { "1": 9000, "2": 41000, "3": 30000, "4": 12000, "5": 14400 },
+      "actions": [{ "seat": 1, "text": "Fold" }, { "seat": 2, "text": "Fold" }],
+      "pot": 2000
+    },
+    "answers": [
+      { "text": "Mit vielen Händen raisen – die Blinds (15 und 18 BB) riskieren ungern ihr Turnier, solange ein 2-BB-Stack kurz vor dem Ausscheiden steht", "correct": true },
+      { "text": "Nur mit Assen oder Königen spielen, bis die Bubble platzt", "correct": false },
+      { "text": "Limpen, um billig mitzuspielen", "correct": false },
+      { "text": "Folden, denn als großer Stack hast du an der Bubble nichts zu gewinnen", "correct": false }
+    ],
+    "explanation": "Die Spieler in den Blinds verlieren bei einem Duell mit dir alles und würden damit knapp das Geld verpassen – sie spielen deshalb meist nur starke Hände weiter. Das macht deine Raises besonders wirksam, und im Pot liegen schon 2.000 Chips. Faustregel: An der Bubble sind große Stacks die Angreifer.",
+    "tags": ["phase-bubble", "icm", "steal"]
+  },
+  {
+    "id": "08-906", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "multi",
+    "question": "Immer noch Bubble (9 Spieler, 8 werden bezahlt). Der Turnierleiter ruft „Hand for Hand“ aus. Was gilt nach den TDA-Regeln?",
+    "answers": [
+      { "text": "Jede Hand beginnt an allen Tischen gleichzeitig; ein Tisch wartet, bis der andere seine Hand beendet hat", "correct": true },
+      { "text": "Scheiden in derselben Hand am selben Tisch zwei Spieler aus, belegt der mit mehr Chips zu Beginn der Hand den besseren Platz", "correct": true },
+      { "text": "Scheiden in derselben Hand an verschiedenen Tischen zwei Spieler aus, gelten sie als gleich platziert und teilen sich das Preisgeld der betroffenen Plätze", "correct": true },
+      { "text": "Wer seine Karten zuerst aufdeckt, belegt den besseren Platz", "correct": false },
+      { "text": "An der Bubble darf man beliebig lange überlegen – die Uhr darf niemand verlangen", "correct": false }
+    ],
+    "explanation": "Hand for Hand verhindert, dass ein Shortstack durch absichtliches Verzögern an einem Tisch Plätze gewinnt. Gleichzeitige Ausscheider werden nach dem Chipstand zu Beginn der Hand gereiht (gleicher Tisch) bzw. teilen sich die Plätze (verschiedene Tische).",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen, wie ihr bei gleichzeitigem Ausscheiden verfahrt.",
+    "tags": ["phase-bubble", "regeln", "tda"]
+  },
+  {
+    "id": "08-907", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "table",
+    "question": "Die Bubble ist geplatzt: 8 Spieler, alle im Geld. Die beiden Tische werden aufgelöst, der Final Table wird gebildet und die Plätze neu ausgelost. Du (markiert, 34.000 Chips) ziehst Sitz 8, der Button startet auf Sitz 2. Welche Position hast du in der ersten Hand?",
+    "table": { "seats": 8, "button": 2, "hero": 8, "stacks": { "8": 34000 }, "ask": "position" },
+    "answers": [
+      { "text": "Hijack", "correct": true },
+      { "text": "Cutoff", "correct": false },
+      { "text": "Lojack", "correct": false },
+      { "text": "Button", "correct": false }
+    ],
+    "explanation": "Vom Button auf Sitz 2 aus im Uhrzeigersinn: Sitz 3 Small Blind, 4 Big Blind, 5 Under the Gun, 6 UTG+1, 7 Lojack, 8 Hijack. Die neue Auslosung sorgt dafür, dass niemand seinen Platz am Final Table wählen kann.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen, ob neu ausgelost wird.",
+    "tags": ["phase-tischaufloesung", "position", "final-table"]
+  },
+  {
+    "id": "09-901", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Final Table, 8 Spieler, Level 10: Blinds 600/1.200, Big-Blind-Ante 1.200. Du hast 33.000 (27,5 BB) im Big Blind. Der Chipleader (80.000) geht aus früher Position All-in, alle anderen folden. Zwei Spieler am Tisch haben weniger als 4 BB. Du hast die Hand unten. Was ist meist richtig?",
+    "cards": { "hero": ["Ad", "Tc"] },
+    "answers": [
+      { "text": "Folden – ein Call riskiert dein Turnier, während die kurzen Stacks bald ausscheiden könnten", "correct": true },
+      { "text": "Callen – ein Ass ist am Final Table immer gut genug", "correct": false },
+      { "text": "Callen, weil du den Big Blind schon bezahlt hast", "correct": false },
+      { "text": "Callen, weil der Chipleader sowieso oft blufft", "correct": false }
+    ],
+    "explanation": "Aus früher Position zeigt ein All-in meist eine starke Hand; gegen ein Paar wie J-J hat A-T nur rund 29 %. Verlierst du, scheidest du aus, obwohl zwei Spieler mit unter 4 BB wahrscheinlich vor dir gehen würden – das kostet sichere Pay Jumps (ICM). Faustregel: Gegen den Chipleader braucht ein mittlerer Stack zum Callen eine sehr starke Hand.",
+    "tags": ["phase-final-table", "icm", "pay-jump"]
+  },
+  {
+    "id": "09-902", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "number",
+    "question": "Final Table, noch 5 Spieler. Level 11: Blinds 1.000/2.000, Big-Blind-Ante 2.000. Du hast 50.000 und sitzt im Big Blind (Blind und Ante sind bezahlt). Ein Shortstack geht vom Button für insgesamt 8.000 All-in, der Small Blind foldet. Wie viel Equity brauchst du mindestens für den Call? (ganze Prozent)",
+    "answer": 32, "tolerance": 1, "unit": "%",
+    "explanation": "Im Pot liegen 1.000 + 2.000 + 2.000 Ante + 8.000 = 13.000. Du zahlst 6.000 nach und spielst um 19.000: 6.000 ÷ 19.000 ≈ 31,6 %, gerundet 32 %. Gegen die breite All-in-Range eines Shortstacks erreichen viele Hände das – und weil er dich nicht ausschalten kann, ist der Call meist richtig.",
+    "check": { "kind": "pot-odds", "pot": 7000, "bet": 6000 },
+    "tags": ["phase-final-table", "pot-odds", "shortstack"]
+  },
+  {
+    "id": "09-903", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "table",
+    "question": "Heads-up um den Sieg! Level 13: Blinds 2.000/4.000, Big-Blind-Ante 4.000. Du (markiert) hast 150.000 Chips und den Button, dein Gegner 90.000. Du hast die Hand unten. Was ist meist richtig?",
+    "cards": { "hero": ["Kh", "8c"] },
+    "table": {
+      "seats": 2, "button": 1, "hero": 1,
+      "stacks": { "1": 150000, "2": 90000 },
+      "pot": 10000
+    },
+    "answers": [
+      { "text": "Raisen – heads-up spielt man vom Button sehr viele Hände, und nach dem Flop handelst du zuletzt", "correct": true },
+      { "text": "Folden – K-8 offsuit ist zu schwach", "correct": false },
+      { "text": "Nur limpen, weil du nach dem Flop als Erster handeln musst", "correct": false },
+      { "text": "Auf ein Ass oder ein Paar warten", "correct": false }
+    ],
+    "explanation": "K-8 liegt gegen eine zufällige Hand vorne, und am Button hast du nach dem Flop Position. Der effektive Stack sind 90.000 = 22,5 BB – genug für einen normalen Raise. Wer heads-up auf Premiumhände wartet, zahlt in jeder Hand Blinds und wird langsam ausgeblutet.",
+    "tags": ["phase-heads-up", "heads-up", "faustregel"]
+  }
+]

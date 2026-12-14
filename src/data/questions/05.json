@@ -47,5 +47,268 @@
     ],
     "explanation": "Gezählt werden die Einsätze einer Runde: Der Big Blind ist der erste, die Eröffnungserhöhung der zweite, die Re-Raise darauf der dritte – die 3-Bet. Mit der Größe des Einsatzes hat der Name nichts zu tun.",
     "tags": ["preflop", "begriffe"]
+  },
+  {
+    "id": "05-005", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 1,
+    "question": "Tisch mit 6 Spielern. Wie heißt der markierte Sitz?",
+    "table": { "seats": 6, "button": 3, "hero": 5, "ask": "position" },
+    "answers": [
+      { "text": "Small Blind", "correct": false },
+      { "text": "Big Blind", "correct": true },
+      { "text": "Under the Gun", "correct": false },
+      { "text": "Cutoff", "correct": false }
+    ],
+    "explanation": "Im Uhrzeigersinn folgen auf den Button zuerst der Small Blind und dann der Big Blind – der markierte Sitz ist zwei Plätze links vom Button. Der häufige Fehler ist, vom Button aus in die falsche Richtung zu zählen.",
+    "tip": "Merksatz: Die Blinds sitzen immer links vom Button, der Cutoff rechts davon.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-006", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 1,
+    "question": "Tisch mit 9 Spielern. Wie heißt der markierte Sitz?",
+    "table": { "seats": 9, "button": 9, "hero": 3, "ask": "position" },
+    "answers": [
+      { "text": "Big Blind", "correct": false },
+      { "text": "Under the Gun", "correct": true },
+      { "text": "UTG+1", "correct": false },
+      { "text": "Small Blind", "correct": false }
+    ],
+    "explanation": "Sitz 1 ist der Small Blind, Sitz 2 der Big Blind – der Platz direkt danach heißt „Under the Gun“. Er muss vor dem Flop als Erster handeln und steht damit „unter der Waffe“.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-007", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Tisch mit 10 Spielern. Wie heißt der markierte Sitz?",
+    "table": { "seats": 10, "button": 4, "hero": 1, "ask": "position" },
+    "answers": [
+      { "text": "UTG+3", "correct": false },
+      { "text": "Lojack", "correct": true },
+      { "text": "Hijack", "correct": false },
+      { "text": "Cutoff", "correct": false }
+    ],
+    "explanation": "Vom Button rückwärts gezählt: Sitz 3 ist der Cutoff, Sitz 2 der Hijack, Sitz 1 der Lojack. Bei 10 Spielern liegen davor vier Under-the-Gun-Plätze (UTG bis UTG+3).",
+    "tip": "Von hinten zählen geht meist schneller: Button – Cutoff – Hijack – Lojack.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-008", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Tisch mit 8 Spielern. Wie heißt der markierte Sitz?",
+    "table": { "seats": 8, "button": 2, "hero": 8, "ask": "position" },
+    "answers": [
+      { "text": "Cutoff", "correct": false },
+      { "text": "Hijack", "correct": true },
+      { "text": "Lojack", "correct": false },
+      { "text": "UTG+1", "correct": false }
+    ],
+    "explanation": "Rechts vom Button (Sitz 2) sitzt auf Sitz 1 der Cutoff, davor auf Sitz 8 der Hijack. Wer nur einen Platz zurückzählt, landet fälschlich beim Cutoff.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-009", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 1,
+    "question": "Tisch mit 7 Spielern. Wie heißt der markierte Sitz?",
+    "table": { "seats": 7, "button": 5, "hero": 6, "ask": "position" },
+    "answers": [
+      { "text": "Button", "correct": false },
+      { "text": "Small Blind", "correct": true },
+      { "text": "Big Blind", "correct": false },
+      { "text": "Cutoff", "correct": false }
+    ],
+    "explanation": "Der Sitz direkt links vom Button (im Uhrzeigersinn der nächste) zahlt den Small Blind. Ab dem Flop handelt er als Erster und hat damit die schlechteste Position.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-010", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Vor dem Flop, Blinds 100/200. Sitz 4 erhöht, Sitz 5 und Sitz 6 folden. Wer ist als Nächster dran?",
+    "table": {
+      "seats": 9, "button": 1,
+      "actions": [
+        { "seat": 2, "text": "SB 100" },
+        { "seat": 3, "text": "BB 200" },
+        { "seat": 4, "text": "Raise 600" },
+        { "seat": 5, "text": "Fold" },
+        { "seat": 6, "text": "Fold" }
+      ]
+    },
+    "answers": [
+      { "text": "Sitz 7 (Lojack)", "correct": true },
+      { "text": "Sitz 2 (Small Blind)", "correct": false },
+      { "text": "Sitz 3 (Big Blind)", "correct": false },
+      { "text": "Sitz 1 (Button)", "correct": false }
+    ],
+    "explanation": "Gehandelt wird immer im Uhrzeigersinn, also ist nach Sitz 6 der Sitz 7 an der Reihe. Die Blinds kommen vor dem Flop erst ganz am Schluss dran – ihre Blinds sind Pflichteinsätze, keine Aktion.",
+    "tags": ["position", "ablauf"]
+  },
+  {
+    "id": "05-011", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Blinds 100/200. Zwei Spieler limpen (callen nur den Big Blind), alle anderen folden bis zu dir am Button. Du hast A-J. Was ist meist sinnvoll?",
+    "cards": { "hero": ["As", "Jd"] },
+    "table": {
+      "seats": 9, "button": 9, "hero": 9,
+      "actions": [
+        { "seat": 1, "text": "SB 100" },
+        { "seat": 2, "text": "BB 200" },
+        { "seat": 3, "text": "Call 200" },
+        { "seat": 4, "text": "Fold" },
+        { "seat": 5, "text": "Call 200" },
+        { "seat": 6, "text": "Fold" },
+        { "seat": 7, "text": "Fold" },
+        { "seat": 8, "text": "Fold" }
+      ]
+    },
+    "answers": [
+      { "text": "Deutlich erhöhen (Isolation-Raise), um die Limper unter Druck zu setzen und möglichst gegen einen Gegner mit Position zu spielen", "correct": true },
+      { "text": "Nur mitlimpen, damit der Flop billig bleibt", "correct": false },
+      { "text": "Folden, weil schon zwei Spieler im Pot sind", "correct": false },
+      { "text": "All-in gehen, damit sicher niemand mehr mitspielt", "correct": false }
+    ],
+    "explanation": "Limper zeigen meist eine mittelmäßige Hand. Mit einer starken Hand und dem Button im Rücken erhöht man in der Regel, gewinnt oft schon sofort oder spielt den Pot heads-up mit Positionsvorteil. Mitlimpen lädt dagegen die Blinds billig ein und führt zu einem Multiway-Pot, in dem A-J schwer zu spielen ist.",
+    "tip": "Isolation-Raise: In der Regel größer erhöhen als bei einer normalen Eröffnung – pro Limper etwas mehr.",
+    "tags": ["preflop", "isolation", "faustregel"]
+  },
+  {
+    "id": "05-012", "chapter": 5, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Blinds 100/200. Alle folden bis zum Button, der auf 500 erhöht; der Small Blind foldet. Du sitzt im Big Blind mit K-9 suited. Was ist in der Regel vertretbar?",
+    "cards": { "hero": ["Kh", "9h"] },
+    "table": {
+      "seats": 6, "button": 6, "hero": 2,
+      "actions": [
+        { "seat": 3, "text": "Fold" },
+        { "seat": 4, "text": "Fold" },
+        { "seat": 5, "text": "Fold" },
+        { "seat": 6, "text": "Raise 500" },
+        { "seat": 1, "text": "Fold" }
+      ]
+    },
+    "answers": [
+      { "text": "Callen und den Big Blind verteidigen", "correct": true },
+      { "text": "Folden – ohne Paar spielt man aus den Blinds nie weiter", "correct": false },
+      { "text": "Checken, weil du den Big Blind schon gesetzt hast", "correct": false },
+      { "text": "Folden, weil der Button immer eine starke Hand hat", "correct": false }
+    ],
+    "explanation": "Vom Button wird oft mit vielen Händen erhöht, um die Blinds zu stehlen. Der Big Blind hat schon 200 Chips im Pot und muss nur noch wenig dazuzahlen – deshalb verteidigt man ihn gegen einen späten Raise meist mit deutlich mehr Händen als gegen einen Raise aus früher Position. Wer immer foldet, lässt sich die Blinds kampflos abnehmen; checken darf der Big Blind nur, wenn niemand erhöht hat.",
+    "tags": ["preflop", "blinds", "faustregel"]
+  },
+  {
+    "id": "05-013", "chapter": 5, "stoff": "grund", "points": 3, "type": "number", "difficulty": 2,
+    "question": "Tisch mit 9 Spielern, du sitzt im Hijack. Wie viele Spieler handeln vor dem Flop nach dir (wenn niemand vorher foldet)?",
+    "answer": 4,
+    "unit": "Spieler",
+    "explanation": "Nach dem Hijack folgen Cutoff und Button, und vor dem Flop handeln die Blinds zuletzt: Small Blind und Big Blind. Das sind vier Spieler, die noch auf deine Aktion reagieren können.",
+    "tip": "Je weniger Spieler nach dir handeln, desto mehr Hände kannst du in der Regel eröffnen.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-014", "chapter": 5, "stoff": "grund", "points": 3, "type": "number", "difficulty": 1,
+    "question": "Blinds 100/200. Du willst als Erster auf das 2,5-Fache des Big Blinds erhöhen. Auf wie viele Chips erhöhst du?",
+    "answer": 500,
+    "unit": "Chips",
+    "explanation": "2,5 × 200 = 500 Chips. Im Turnier liegt eine Eröffnung meist bei etwa dem 2- bis 3-Fachen des Big Blinds; die Größe wird immer in Big Blinds gedacht, nicht in festen Chipbeträgen.",
+    "tags": ["preflop", "bet-sizing"]
+  },
+  {
+    "id": "05-015", "chapter": 5, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 1,
+    "question": "Welche Vorteile hast du, wenn du nach dem Flop nach deinem Gegner handelst (Position hast)?",
+    "answers": [
+      { "text": "Du siehst, ob er checkt oder setzt, bevor du entscheidest", "correct": true },
+      { "text": "Du kannst die Größe des Pots leichter steuern (z. B. hinterher checken)", "correct": true },
+      { "text": "Du bekommst im Schnitt bessere Karten", "correct": false },
+      { "text": "Ein Check des Gegners gibt dir oft eine Gelegenheit, den Pot mit einem Einsatz zu gewinnen", "correct": true },
+      { "text": "Du musst in dieser Hand keine Blinds zahlen", "correct": false }
+    ],
+    "explanation": "Wer zuletzt handelt, hat mehr Informationen und das letzte Wort in jeder Setzrunde: Er kann günstig mitgehen, den Pot klein halten oder auf Schwäche setzen. Die Karten sind für alle Plätze gleich verteilt, und Blinds zahlt jeder reihum gleich oft.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-016", "chapter": 5, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 1,
+    "question": "Du bist am vollen Tisch Under the Gun. Welche Hände kannst du in der Regel eröffnen?",
+    "answers": [
+      { "text": "A-A", "cards": ["Ac", "Ad"], "correct": true },
+      { "text": "A-K suited", "cards": ["Ah", "Kh"], "correct": true },
+      { "text": "Q-Q", "cards": ["Qs", "Qd"], "correct": true },
+      { "text": "K-7 offsuit", "cards": ["Kc", "7d"], "correct": false },
+      { "text": "9-4 suited", "cards": ["9s", "4s"], "correct": false },
+      { "text": "J-5 offsuit", "cards": ["Jh", "5c"], "correct": false }
+    ],
+    "explanation": "Aus früher Position sitzen noch viele Spieler hinter dir, daher eröffnet man dort in der Regel nur starke Hände wie große Paare und starke Asse. Hände wie K-7 offsuit sehen gut aus, werden aber oft von besseren Königen dominiert.",
+    "tip": "Grob gilt: früh wenige, starke Hände – je näher am Button, desto mehr Hände.",
+    "tags": ["preflop", "opening-range", "faustregel"]
+  },
+  {
+    "id": "05-017", "chapter": 5, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Warum ist Limpen als erster Spieler im Pot meist schwächer als eine Erhöhung?",
+    "answers": [
+      { "text": "Mit einem Limp kannst du den Pot nicht sofort gewinnen", "correct": true },
+      { "text": "Der Big Blind und weitere Spieler sehen den Flop billig – es entstehen oft Multiway-Pots", "correct": true },
+      { "text": "Ein Limp zeigt meist eine mittelmäßige Hand und lädt zu Erhöhungen ein", "correct": true },
+      { "text": "Limpen ist nach TDA-Regeln verboten", "correct": false },
+      { "text": "Ein Limp kostet mehr Chips als eine Erhöhung", "correct": false }
+    ],
+    "explanation": "Eine Erhöhung kann den Pot sofort gewinnen und verkleinert das Feld, ein Limp kann beides nicht. Erlaubt ist Limpen trotzdem – es ist nur in der Regel die schwächere Wahl.",
+    "tags": ["preflop", "limp", "faustregel"]
+  },
+  {
+    "id": "05-018", "chapter": 5, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Welche Aussagen zur 3-Bet treffen in der Regel zu?",
+    "answers": [
+      { "text": "Mit sehr starken Händen wie A-A oder K-K 3-bettet man meist, um mehr Chips in den Pot zu bekommen", "correct": true },
+      { "text": "Eine 3-Bet kann den Pot schon vor dem Flop gewinnen", "correct": true },
+      { "text": "Gegen einen Raise aus früher Position braucht man meist eine stärkere Hand als gegen einen Raise vom Button", "correct": true },
+      { "text": "Eine 3-Bet muss immer ein All-in sein", "correct": false },
+      { "text": "Eine 3-Bet ist nur aus dem Big Blind erlaubt", "correct": false }
+    ],
+    "explanation": "Die 3-Bet bringt mit Top-Händen Wert und kann den Pot sofort gewinnen. Aus früher Position wird in der Regel mit stärkeren Händen eröffnet, deshalb braucht man dort für eine 3-Bet auch selbst mehr. Die Größe ist frei wählbar und jeder Spieler darf sie machen.",
+    "tags": ["preflop", "3-bet", "faustregel"]
+  },
+  {
+    "id": "05-019", "chapter": 5, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Du sitzt im Small Blind (Tisch mit mehr als zwei Spielern). Welche Aussagen stimmen?",
+    "answers": [
+      { "text": "Ab dem Flop handelst du in jeder Setzrunde als Erster", "correct": true },
+      { "text": "Nach dem Flop gilt der Small Blind meist als schlechteste Position", "correct": true },
+      { "text": "Dass schon ein halber Big Blind im Pot liegt, ist allein kein Grund, jede Hand zu spielen", "correct": true },
+      { "text": "Du handelst vor dem Flop als Letzter", "correct": false },
+      { "text": "Aus dem Small Blind darfst du nicht erhöhen", "correct": false }
+    ],
+    "explanation": "Ab dem Flop beginnt der erste aktive Spieler links vom Button – das ist der Small Blind, der dadurch ohne Information handelt. Vor dem Flop handelt der Big Blind als Letzter, nicht der Small Blind. Der gesetzte Blind gehört bereits dem Pot; man spielt trotzdem nur Hände, die die Position aushalten.",
+    "tags": ["position", "blinds"]
+  },
+  {
+    "id": "05-020", "chapter": 5, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Voller Tisch (9 Spieler), du sitzt Under the Gun und bist als Erster an der Reihe. Du hast K-J offsuit. Was ist meist sinnvoll?",
+    "cards": { "hero": ["Kd", "Jc"] },
+    "answers": [
+      { "text": "Folden – aus früher Position ist K-J offsuit meist zu schwach", "correct": true },
+      { "text": "Erhöhen – zwei Bildkarten sind immer stark", "correct": false },
+      { "text": "Limpen, um den Flop billig zu sehen", "correct": false },
+      { "text": "All-in gehen", "correct": false }
+    ],
+    "explanation": "Hinter dir sitzen noch acht Spieler; wer davon weitermacht, hat oft eine bessere Hand wie A-K, A-J oder K-Q, die K-J dominiert. Deshalb wirft man K-J offsuit aus früher Position in der Regel weg. Limpen ist meist die schlechteste Wahl, weil es den Pot nicht gewinnen kann und zu Erhöhungen einlädt.",
+    "tags": ["preflop", "opening-range", "faustregel"]
+  },
+  {
+    "id": "05-021", "chapter": 5, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Alle folden bis zu dir am Button. Du hast K-J offsuit. Was ist meist sinnvoll?",
+    "cards": { "hero": ["Ks", "Jh"] },
+    "answers": [
+      { "text": "Erhöhen (Open-Raise)", "correct": true },
+      { "text": "Folden – K-J ist zu schwach", "correct": false },
+      { "text": "Limpen und abwarten", "correct": false },
+      { "text": "Checken", "correct": false }
+    ],
+    "explanation": "Am Button müssen nur noch die beiden Blinds geschlagen werden, und du hast nach dem Flop immer Position. Dort ist K-J offsuit in der Regel eine klare Eröffnung – dieselbe Hand, die Under the Gun meist ein Fold ist. „Checken“ geht vor dem Flop nur im Big Blind, wenn niemand erhöht hat.",
+    "tags": ["preflop", "opening-range", "position", "faustregel"]
+  },
+  {
+    "id": "05-022", "chapter": 5, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Under the Gun erhöht, alle folden bis zu dir im Cutoff. Du hast Q-Q. Was ist meist sinnvoll?",
+    "cards": { "hero": ["Qs", "Qh"] },
+    "answers": [
+      { "text": "Erhöhen (3-Bet) – Q-Q gehört zu den stärksten Starthänden", "correct": true },
+      { "text": "Folden – gegen einen Raise aus früher Position ist Q-Q zu schwach", "correct": false },
+      { "text": "Nur den Big Blind mitgehen", "correct": false },
+      { "text": "Mit 100 Big Blinds sofort all-in, damit niemand eine bessere Hand trifft", "correct": false }
+    ],
+    "explanation": "Q-Q ist eine der stärksten Starthände und gegen einen frühen Raise in der Regel zum Weiterspielen gut genug, meist mit einer 3-Bet. Folden wäre viel zu vorsichtig. „Nur den Big Blind mitgehen“ ist nach einer Erhöhung gar nicht möglich – man muss mindestens den Raise callen.",
+    "tip": "Aus Angst vor A-A oder K-K jede Dame wegzuwerfen, kostet am Pokerabend mehr, als es spart.",
+    "tags": ["preflop", "3-bet", "faustregel"]
   }
 ]

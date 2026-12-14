@@ -268,5 +268,132 @@
       "preflop",
       "dominanz"
     ]
+  },
+  {
+    "id": "03-011", "chapter": 3, "stoff": "grund", "points": 3, "type": "number",
+    "question": "Du hältst A-Q. Wie viele Kombinationen A-K kann dein Gegner jetzt noch haben?",
+    "cards": { "hero": ["As", "Qd"] },
+    "answer": 12, "tolerance": 0, "unit": "Kombinationen",
+    "explanation": "Ohne Blocker gibt es 4 × 4 = 16 Kombinationen A-K. Dein Ass nimmt eines der vier Asse weg, also bleiben 3 × 4 = 12. Das nennt man Blocker-Effekt: Karten in deiner Hand machen bestimmte Gegnerhände seltener.",
+    "tags": ["kombinatorik", "blocker"]
+  },
+  {
+    "id": "03-012", "chapter": 3, "stoff": "grund", "points": 3, "type": "number",
+    "question": "Auf dem Flop liegt ein Ass, du selbst hast keins. Wie viele Kombinationen A-A (Pocket Aces) kann dein Gegner noch haben?",
+    "cards": { "hero": ["Kd", "Ks"], "board": ["Ah", "7c", "2d"] },
+    "answer": 3, "tolerance": 0, "unit": "Kombinationen",
+    "explanation": "Es sind nur noch drei Asse unbekannt, und aus drei Karten lassen sich 3 × 2 ÷ 2 = 3 Paare bilden. Vor dem Flop waren es 6 Kombinationen – ein sichtbares Ass halbiert sie also.",
+    "tags": ["kombinatorik", "blocker"]
+  },
+  {
+    "id": "03-013", "chapter": 3, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Wie oft bekommst du ungefähr irgendein Pocket Pair (2-2 bis A-A) als Starthand?",
+    "answers": [
+      { "text": "Etwa jede 221. Hand (ca. 0,5 %)", "correct": false },
+      { "text": "Etwa jede 17. Hand (ca. 6 %)", "correct": true },
+      { "text": "Etwa jede 8. Hand (ca. 12 %)", "correct": false },
+      { "text": "Etwa jede 4. Hand (ca. 25 %)", "correct": false }
+    ],
+    "explanation": "13 Paare mit je 6 Kombinationen ergeben 78 von 1.326 Starthänden, also 1 zu 17 bzw. rund 5,9 %. Die 221 gilt nur für ein bestimmtes Paar wie A-A – das ist der häufigste Verwechsler.",
+    "tags": ["kombinatorik", "wahrscheinlichkeit"]
+  },
+  {
+    "id": "03-014", "chapter": 3, "stoff": "grund", "points": 4, "type": "number", "difficulty": 2,
+    "question": "Turn. Dein Gegner (Spieler 1) zeigt seine Hand. Wie viele Outs hast du am River, um allein zu gewinnen?",
+    "cards": { "hero": ["9h", "8h"], "villain": [["As", "Ad"]], "board": ["7h", "6c", "2h", "Ks"] },
+    "check": { "kind": "outs", "hero": ["9h", "8h"], "villain": ["As", "Ad"], "board": ["7h", "6c", "2h", "Ks"] },
+    "answer": 15, "tolerance": 0, "unit": "Outs",
+    "explanation": "Du hast Flush-Draw und Open-Ended Straight Draw zugleich: 9 Herz plus die drei übrigen Zehnen und drei übrigen Fünfen = 15 Outs. Herz-Zehn und Herz-Fünf darfst du nicht doppelt zählen – sie stecken schon in den 9 Herz.",
+    "tags": ["outs", "kombo-draw"]
+  },
+  {
+    "id": "03-015", "chapter": 3, "stoff": "grund", "points": 4, "type": "number", "difficulty": 3,
+    "question": "Turn. Dein Gegner (Spieler 1) zeigt seine Hand. Wie viele Outs hast du am River, um allein zu gewinnen?",
+    "cards": { "hero": ["Ah", "Kh"], "villain": [["7s", "7c"]], "board": ["7d", "Qh", "4h", "2s"] },
+    "check": { "kind": "outs", "hero": ["Ah", "Kh"], "villain": ["7s", "7c"], "board": ["7d", "Qh", "4h", "2s"] },
+    "answer": 7, "tolerance": 0, "unit": "Outs",
+    "explanation": "Neun Herz sind noch im Deck, aber zwei davon helfen dem Gegner mehr: Herz-Sieben gibt ihm einen Vierling, Herz-Zwei paart das Board und gibt ihm ein Full House. Bleiben 7 saubere Outs. Gegen ein Set sind Outs, die das Board paaren, „schmutzige Outs“.",
+    "tags": ["outs", "flush-draw"]
+  },
+  {
+    "id": "03-016", "chapter": 3, "stoff": "grund", "points": 4, "type": "single", "difficulty": 2,
+    "question": "Du hast am Flop 15 Outs und siehst Turn und River. Was stimmt zur Vierer-Regel (Outs × 4)?",
+    "answers": [
+      { "text": "Sie ist exakt: 15 × 4 = 60 %", "correct": false },
+      { "text": "Sie überschätzt hier: Sie sagt 60 %, exakt sind es rund 54 %", "correct": true },
+      { "text": "Sie unterschätzt hier: exakt sind es rund 70 %", "correct": false },
+      { "text": "Mit mehr als 8 Outs darf man sie gar nicht anwenden", "correct": false }
+    ],
+    "explanation": "Die Regel ist nur eine Näherung. Exakt: 1 − (32 über 2) ÷ (47 über 2) ≈ 54,1 %. Bei vielen Outs liegt Outs × 4 deutlich zu hoch, bei wenigen Outs passt sie gut.",
+    "tags": ["outs", "faustregel"]
+  },
+  {
+    "id": "03-017", "chapter": 3, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Aussagen zu Outs und Trefferchancen sind richtig?",
+    "answers": [
+      { "text": "Mit 8 Outs am Turn triffst du den River in rund 17 % der Fälle (8 ÷ 46)", "correct": true },
+      { "text": "Ein Gutshot (4 Outs) trifft vom Flop bis zum River in rund 16,5 % der Fälle", "correct": true },
+      { "text": "Ein Flush-Draw am Flop ist bis zum River Favorit (über 50 %)", "correct": false },
+      { "text": "Outs × 4 gilt auch, wenn nur noch eine Karte kommt", "correct": false }
+    ],
+    "explanation": "Am Turn sind 46 Karten unbekannt, 8 davon helfen: rund 17,4 %. Der Gutshot trifft bis zum River exakt in rund 16,5 %. Ein Flush-Draw kommt nur auf rund 35 %, und für eine einzelne Karte gilt Outs × 2, nicht × 4.",
+    "tags": ["outs", "faustregel"]
+  },
+  {
+    "id": "03-018", "chapter": 3, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Preflop All-in: J-J gegen 7-7. Wie verteilen sich die Chancen ungefähr?",
+    "answers": [
+      { "text": "Etwa 50 : 50", "correct": false },
+      { "text": "Etwa 65 : 35 für J-J", "correct": false },
+      { "text": "Etwa 80 : 20 für J-J", "correct": true },
+      { "text": "Etwa 95 : 5 für J-J", "correct": false }
+    ],
+    "explanation": "Exakt über alle Boards hat J-J je nach Farben 80,2 % bis 81,6 % Equity, also rund 4 : 1. Das kleinere Paar braucht praktisch einen Drilling. Höheres Paar gegen kleineres Paar ist immer klarer Favorit – kein Coinflip.",
+    "tags": ["equity", "preflop"]
+  },
+  {
+    "id": "03-019", "chapter": 3, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Preflop All-in: 2-2 gegen A-K offsuit. Was trifft zu?",
+    "answers": [
+      { "text": "A-K ist klarer Favorit, weil beide Karten höher sind", "correct": false },
+      { "text": "2-2 ist knapper Favorit (rund 52 bis 53 %)", "correct": true },
+      { "text": "2-2 ist klarer Favorit (rund 80 %)", "correct": false },
+      { "text": "Genau 50 : 50", "correct": false }
+    ],
+    "explanation": "Exakt gerechnet hat 2-2 gegen A-K offsuit je nach Farben 52,3 % bis 53,0 % Equity. Das Paar liegt vorne und muss nur halten, A-K muss ein Ass oder einen König treffen. Deshalb gilt auch das kleinste Paar gegen zwei Overcards als „Coinflip“.",
+    "tags": ["equity", "preflop", "coinflip"]
+  },
+  {
+    "id": "03-020", "chapter": 3, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Aussagen zur Kombinatorik sind richtig?",
+    "answers": [
+      { "text": "Hältst du K-K, kann ein Gegner nur noch eine Kombination K-K haben", "correct": true },
+      { "text": "Insgesamt gibt es 78 Kombinationen für Pocket Pairs (13 × 6)", "correct": true },
+      { "text": "Hältst du ein Ass, kann kein Gegner mehr A-A haben", "correct": false },
+      { "text": "Eine offsuit Hand wie K-Q offsuit hat 12 Kombinationen", "correct": true }
+    ],
+    "explanation": "Bei K-K in deiner Hand bleiben zwei Könige – genau eine Kombination. Mit einem Ass in deiner Hand bleiben drei Asse und damit noch 3 Kombinationen A-A, unmöglich ist es also nicht. Offsuit: 4 × 4 = 16 minus 4 suited = 12.",
+    "tags": ["kombinatorik", "blocker"]
+  },
+  {
+    "id": "03-021", "chapter": 3, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Flop. Welche Aussagen über deine Hand sind richtig?",
+    "cards": { "hero": ["8h", "7h"], "board": ["9s", "6d", "Kc"] },
+    "answers": [
+      { "text": "Du hast einen Open-Ended Straight Draw mit 8 Outs", "correct": true },
+      { "text": "Nach der Vierer-Regel schätzt du bis zum River rund 32 %", "correct": true },
+      { "text": "Exakt triffst du die Straße bis zum River in rund 31,5 %", "correct": true },
+      { "text": "Du hast nur einen Gutshot mit 4 Outs", "correct": false }
+    ],
+    "explanation": "Jede Fünf und jede Zehn vervollständigt die Straße: 4 + 4 = 8 Outs. Outs × 4 ergibt 32 %, exakt sind es 1 − (39 über 2) ÷ (47 über 2) ≈ 31,5 %. Bei wenigen Outs liegt die Vierer-Regel also sehr nah am exakten Wert.",
+    "tags": ["outs", "strassen-draw", "faustregel"]
+  },
+  {
+    "id": "03-022", "chapter": 3, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Flop. Du hast zwei Overcards. Wie viele Outs hast du am Turn, um ein Ass- oder Königspaar zu treffen?",
+    "cards": { "hero": ["Ah", "Kd"], "board": ["8c", "5s", "2h"] },
+    "answer": 6, "tolerance": 0, "unit": "Outs",
+    "explanation": "Drei Asse und drei Könige sind noch im Deck: 6 Outs, also rund 12,8 % für den Turn (6 ÷ 47). Vorsicht: Gegen eine bessere Hand (z. B. ein Set) sind diese Outs wertlos – Overcard-Outs sind in der Regel nur „halbe“ Outs.",
+    "tags": ["outs", "overcards"]
   }
 ]

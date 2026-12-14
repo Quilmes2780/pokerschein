@@ -143,6 +143,11 @@ export function validateQuestions(input: unknown[], options: ValidateOptions = {
         if (a.cards !== undefined) {
           const cs = parse(a.cards, `Antwort ${i + 1}`);
           if (cs && findDuplicates(cs).length) err(`Antwort ${i + 1}: doppelte Karten.`);
+          // Antwortkarten (z. B. mögliche Handkarten) dürfen nicht schon auf Board oder in der eigenen Hand liegen
+          else if (cs) {
+            const clash = findDuplicates([...(board ?? []), ...(hero ?? []), ...cs]);
+            if (clash.length) err(`Antwort ${i + 1}: Karte(n) ${cardsToString(clash)} liegen schon auf Board oder Hand.`);
+          }
         }
       });
     }

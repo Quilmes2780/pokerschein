@@ -6,29 +6,13 @@ import { navigate } from '../router';
 import { useProgress } from '../state/ProgressContext';
 import { type Badge, computeBadges } from '../state/badges';
 import type { ExamRecord } from '../state/progress';
+import { loadName, saveName } from '../state/name';
 import { Mascot } from '../components/Mascot';
 
 /**
  * Pokerschein-Urkunde (Konzept 1.3): per Canvas erzeugt, mit Name, Datum, Fehlerpunkten und Abzeichen.
  * Hintergrund von Higgsfield (ohne Text) – alle Texte werden hier im Code darübergelegt.
  */
-const NAME_KEY = 'pokerschein.name.v1';
-
-function loadName(): string {
-  try {
-    return localStorage.getItem(NAME_KEY) ?? '';
-  } catch {
-    return '';
-  }
-}
-function saveName(name: string) {
-  try {
-    localStorage.setItem(NAME_KEY, name);
-  } catch {
-    /* Speichern nicht möglich – Name gilt nur für diese Sitzung */
-  }
-}
-
 /** Beste bestandene Prüfung: wenigste Fehlerpunkte, bei Gleichstand die früheste. */
 export function bestPassedExam(exams: ExamRecord[]): ExamRecord | undefined {
   return exams

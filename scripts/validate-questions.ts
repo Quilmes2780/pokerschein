@@ -12,6 +12,15 @@ import type { Question } from '../src/data/types';
 
 export const QUESTIONS_DIR = join(fileURLToPath(new URL('.', import.meta.url)), '..', 'src', 'data', 'questions');
 
+export const FINAL_TABLE_FILE = join(QUESTIONS_DIR, '..', 'finaltable.json');
+
+/** Fragen der Final-Table-Prüfung (eigene Datei, feste Reihenfolge). */
+export function loadFinalTable(file = FINAL_TABLE_FILE): unknown[] {
+  const data = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+  if (!Array.isArray(data)) throw new Error('finaltable.json: erwartet ein JSON-Array.');
+  return data;
+}
+
 export function loadAllQuestionFiles(dir = QUESTIONS_DIR): { file: string; questions: unknown[] }[] {
   return readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
@@ -26,7 +35,13 @@ export function loadAllQuestionFiles(dir = QUESTIONS_DIR): { file: string; quest
 function main() {
   const files = loadAllQuestionFiles();
   const all = files.flatMap((f) => f.questions);
-  const errors = validateQuestions(all);
+  const finalTable = loadFinalTable();
+  // Gemeinsam prüfen, damit IDs über beide Dateien eindeutig bleiben
+  const errors = validateQuestions([...all, ...finalTable]);
+  for (const q of finalTable as Question[]) {
+    if (q.stoff !== 'klasseT' || !/^0[89]-9\d\d$/.test(q.id))
+      errors.push({ id: q.id, message: 'Final-Table-Fragen brauchen Klasse T und eine ID 08-9NN oder 09-9NN.' });
+  }
   // Datei passt zum Kapitel?
   for (const { file, questions } of files) {
     const nr = Number(file.replace('.json', ''));
@@ -40,7 +55,7 @@ function main() {
       Object.entries(counts)
         .map(([k, v]) => `Kap. ${k}: ${v}`)
         .join(', ') +
-      ')',
+      `) + ${finalTable.length} Final-Table-Fragen`,
   );
   if (errors.length) {
     console.error(`\n${errors.length} Fehler:`);

@@ -20,5 +20,215 @@
     ],
     "explanation": "Im Heads-up zahlst du in jeder Hand einen Blind – wer nur auf Premiumhände wartet, wird ausgeblindet. Außerdem hat der Gegner meist auch nichts Besonderes, daher gewinnen schon mittlere Hände oft. Die Handwertigkeiten bleiben gleich, nur ihr relativer Wert steigt.",
     "tags": ["heads-up"]
+  },
+  {
+    "id": "09-003", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "number",
+    "question": "Auszahlung: 1. Platz 220 €, 2. Platz 130 €, 3. Platz 80 €, 4. Platz 50 €. Noch 4 Spieler sind dabei. Um wie viel Euro steigt dein Preisgeld, wenn du Dritter statt Vierter wirst?",
+    "answer": 30, "tolerance": 0, "unit": "€",
+    "explanation": "80 € − 50 € = 30 €. Diese Differenz heißt Pay Jump. Oben werden die Sprünge meist größer: Von Platz 2 auf Platz 1 sind es hier 90 €.",
+    "tags": ["pay-jump"]
+  },
+  {
+    "id": "09-004", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "number",
+    "question": "Auszahlung bei 1.000 € Preispool: 400 / 250 / 150 / 100 / 60 / 40 € für die Plätze 1 bis 6. Noch 6 Spieler, du hast den kleinsten Stack. Wie viel Euro hast du mindestens mehr sicher, wenn zwei andere Spieler vor dir ausscheiden?",
+    "answer": 60, "tolerance": 0, "unit": "€",
+    "explanation": "Scheiden zwei vor dir aus, bist du mindestens Vierter: 100 € statt 40 €, also 60 € mehr. Darum lohnt es sich für einen Shortstack manchmal, eine Runde zu warten, wenn andere noch kürzer sind – solange die Blinds ihn nicht auffressen.",
+    "tags": ["pay-jump", "shortstack"]
+  },
+  {
+    "id": "09-005", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "number",
+    "question": "Heads-up: Du hast 130.000 Chips, dein Gegner 30.000. Blinds 1.500/3.000. Wie viele Big Blinds beträgt der effektive Stack?",
+    "answer": 10, "tolerance": 0, "unit": "BB",
+    "explanation": "Effektiv ist immer der kleinere Stack: Mehr als 30.000 kann in einer Hand niemand gewinnen oder verlieren. 30.000 ÷ 3.000 = 10 BB – die Hände werden also nach Push-or-Fold-Faustregeln gespielt, auch für den großen Stack.",
+    "check": { "kind": "stack-bb", "stack": 30000, "bb": 3000 },
+    "tags": ["heads-up", "stack-in-bb"]
+  },
+  {
+    "id": "09-006", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "table",
+    "question": "Heads-up: Du (markiert) hast den Dealer-Button. Welche Position hast du in dieser Hand?",
+    "table": { "seats": 2, "button": 1, "hero": 1, "ask": "position" },
+    "answers": [
+      { "text": "Button (zugleich Small Blind)", "correct": true },
+      { "text": "Big Blind", "correct": false },
+      { "text": "Button – beide Blinds zahlt der Gegner", "correct": false }
+    ],
+    "explanation": "Im Heads-up ist der Button zugleich Small Blind, der Gegner zahlt den Big Blind. Häufiger Fehler: die Regel vom vollen Tisch übernehmen, wo die Blinds links vom Button sitzen.",
+    "tags": ["heads-up", "regeln"]
+  },
+  {
+    "id": "09-007", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "table",
+    "question": "Heads-up: Der Button liegt bei deinem Gegner (Sitz 2), du (markiert) bist Big Blind. Wer handelt vor dem Flop zuerst?",
+    "table": { "seats": 2, "button": 2, "hero": 1, "stacks": { "1": 60000, "2": 100000 } },
+    "answers": [
+      { "text": "Dein Gegner am Button – er ist zugleich Small Blind", "correct": true },
+      { "text": "Du im Big Blind", "correct": false },
+      { "text": "Wer mehr Chips hat", "correct": false }
+    ],
+    "explanation": "Vor dem Flop handelt heads-up der Button (Small Blind) zuerst, der Big Blind zuletzt – genau wie am vollen Tisch, wo die Blinds vor dem Flop als Letzte sprechen. Nach dem Flop dreht sich das um.",
+    "tags": ["heads-up", "regeln"]
+  },
+  {
+    "id": "09-008", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "table",
+    "question": "Heads-up: Der Gegner am Button (Sitz 2) hat geraist, du (markiert) hast im Big Blind gecallt. Der Flop liegt. Wer handelt jetzt zuerst?",
+    "table": {
+      "seats": 2, "button": 2, "hero": 1,
+      "actions": [{ "seat": 2, "text": "Raise 6.000" }, { "seat": 1, "text": "Call" }],
+      "pot": 12000
+    },
+    "answers": [
+      { "text": "Du im Big Blind – der Button handelt nach dem Flop zuletzt", "correct": true },
+      { "text": "Der Gegner am Button, weil er auch vor dem Flop zuerst dran war", "correct": false },
+      { "text": "Wer vor dem Flop geraist hat", "correct": false }
+    ],
+    "explanation": "Nach dem Flop handelt immer der Spieler links vom Button zuerst – heads-up ist das der Big Blind. Der Button hat damit auf Flop, Turn und River Position, ein Grund, warum man vom Button so viele Hände spielt.",
+    "tags": ["heads-up", "regeln", "position"]
+  },
+  {
+    "id": "09-009", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "single",
+    "question": "Heads-up, Blinds 1.000/2.000, beide Stacks tief (über 40 BB). Der Gegner am Button erhöht auf 4.000. Du hast im Big Blind die Hand unten. Was ist meist richtig?",
+    "cards": { "hero": ["Jc", "6d"] },
+    "answers": [
+      { "text": "Callen – du zahlst 2.000, um 8.000 zu gewinnen, und gegen die breite Range des Buttons reicht das meist", "correct": true },
+      { "text": "Folden – J6 offsuit ist eine schwache Hand", "correct": false },
+      { "text": "All-in, damit du nach dem Flop nicht als Erster handeln musst", "correct": false }
+    ],
+    "explanation": "Du musst 2.000 nachlegen und spielst um 8.000 – dafür brauchst du nur 25 % Equity. Heads-up raist der Button sehr viele Hände, deshalb verteidigt der Big Blind gegen kleine Raises meist breit. Ein All-in riskiert über 40 BB, um 6.000 zu gewinnen.",
+    "tags": ["heads-up", "pot-odds", "faustregel"]
+  },
+  {
+    "id": "09-010", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Heads-up, beide sind vor dem Flop All-in. Du hast die obere Hand, dein Gegner (Spieler 1) die untere. Wer ist Favorit?",
+    "cards": { "hero": ["Ah", "2c"], "villain": [["Kd", "Qs"]] },
+    "answers": [
+      { "text": "Du mit A-2 – rund 58 % Equity", "correct": true },
+      { "text": "Der Gegner mit K-Q, weil beide Karten höher sind als deine 2", "correct": false },
+      { "text": "Genau 50 : 50", "correct": false }
+    ],
+    "explanation": "Das Ass ist höher als beide Karten des Gegners; trifft keiner etwas, gewinnt A-hoch. Exakt gerechnet hat A-2 rund 57,7 % Equity gegen K-Q. Heads-up ist ein Ass deshalb oft schon eine starke Hand.",
+    "tags": ["heads-up", "equity"]
+  },
+  {
+    "id": "09-011", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "single",
+    "question": "Final Table, 7 Spieler. Du hast nur noch 6 BB und sitzt Under the Gun mit der Hand unten. Was ist meist richtig?",
+    "cards": { "hero": ["9s", "9d"] },
+    "answers": [
+      { "text": "All-in", "correct": true },
+      { "text": "Limpen, um einen Raise zu provozieren", "correct": false },
+      { "text": "Folden und auf den nächsten Pay Jump warten", "correct": false },
+      { "text": "Minraise und nach dem Flop entscheiden", "correct": false }
+    ],
+    "explanation": "Mit 6 BB ist ein mittleres Paar eine klare All-in-Hand. Warten auf Pay Jumps lohnt sich nur, wenn du die Blinds noch lange überlebst – mit 6 BB bist du in wenigen Runden selbst der Nächste. Ein Limp oder Minraise verschenkt Fold Equity.",
+    "tags": ["shortstack", "push-fold", "faustregel"]
+  },
+  {
+    "id": "09-012", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "multi",
+    "question": "Du bist am Final Table klarer Chipleader. Was gilt in der Regel für deine Rolle?",
+    "answers": [
+      { "text": "Du kannst die mittleren Stacks unter Druck setzen, weil sie ungern um ihr Turnierleben spielen", "correct": true },
+      { "text": "Große Pots gegen den zweitgrößten Stack meidest du eher, weil er dich ernsthaft verletzen kann", "correct": true },
+      { "text": "Du musst jedes All-in callen, weil du es dir leisten kannst", "correct": false },
+      { "text": "Für dich gilt ICM nicht", "correct": false }
+    ],
+    "explanation": "Die anderen verlieren bei einem Duell mit dir alles, du nur einen Teil – das macht deine Raises wirksam. ICM gilt aber für alle: Verlorene Chips wiegen auch für den Chipleader schwerer als gewonnene, darum callt er nicht wahllos.",
+    "tags": ["final-table", "bigstack", "icm"]
+  },
+  {
+    "id": "09-013", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "multi",
+    "question": "Du bist am Final Table Shortstack. Was gilt in der Regel?",
+    "answers": [
+      { "text": "Mit einer ordentlichen Hand gehst du eher früh All-in, bevor die Blinds dich auffressen", "correct": true },
+      { "text": "Scheiden andere Shortstacks vor dir aus, steigst du in der Auszahlung", "correct": true },
+      { "text": "Je länger du wartest, desto mehr Fold Equity hat dein All-in", "correct": false },
+      { "text": "Am besten limpst du viele Hände, um billig Flops zu sehen", "correct": false }
+    ],
+    "explanation": "Je kleiner dein Stack wird, desto eher callen die anderen dein All-in – die Fold Equity sinkt also mit jedem Umlauf. Gleichzeitig bringt jedes Ausscheiden eines anderen dir einen Pay Jump; der Shortstack wägt beides ab.",
+    "tags": ["final-table", "shortstack", "pay-jump"]
+  },
+  {
+    "id": "09-014", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "multi",
+    "question": "Am Final Table kommt die Frage nach einem Deal auf. Was stimmt?",
+    "answers": [
+      { "text": "Ein Deal gilt nur, wenn alle verbliebenen Spieler zustimmen", "correct": true },
+      { "text": "Beim reinen Chip-Chop wird das restliche Preisgeld nach Chipanteil verteilt – das benachteiligt meist den Shortstack", "correct": true },
+      { "text": "Ein Deal sollte klar festgehalten werden: wer wie viel bekommt und ob um einen Rest weitergespielt wird", "correct": true },
+      { "text": "Sobald nur noch drei Spieler übrig sind, ist ein Deal Pflicht", "correct": false }
+    ],
+    "explanation": "Ein Deal ist eine freiwillige Absprache – niemand muss zustimmen. Der Chip-Chop übersieht, dass der Shortstack mindestens das Preisgeld des letzten Platzes sicher hat; ein ICM-Deal berücksichtigt das.",
+    "houseRuleNote": "Deals sind eine Hausregel – am Heimtisch vorher absprechen, ob sie erlaubt sind.",
+    "tags": ["deal", "icm"]
+  },
+  {
+    "id": "09-015", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "multi",
+    "question": "Welche Faustregeln gelten für das Heads-up?",
+    "answers": [
+      { "text": "Am Button spielt man deutlich mehr Hände als am vollen Tisch", "correct": true },
+      { "text": "Ein Ass oder ein König als hohe Karte ist heads-up oft schon eine gute Hand", "correct": true },
+      { "text": "Aggression lohnt sich, weil der Gegner den Flop meist nicht trifft", "correct": true },
+      { "text": "Man spielt nur Paare ab Zehnern", "correct": false },
+      { "text": "Position spielt heads-up keine Rolle mehr", "correct": false }
+    ],
+    "explanation": "Heads-up zahlst du in jeder Hand einen Blind, und der Gegner hat meist auch nichts Besonderes. Eine Hand ohne Paar trifft den Flop nur in rund einem Drittel der Fälle mit einem Paar oder besser – wer setzt, gewinnt also oft sofort. Der Button handelt nach dem Flop zuletzt, Position bleibt also wichtig.",
+    "tags": ["heads-up", "faustregel"]
+  },
+  {
+    "id": "09-016", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "multi",
+    "question": "Final Table: 8 Spieler, zusammen 240.000 Chips. Blinds 600/1.200 mit Big-Blind-Ante 1.200. Welche Aussagen stimmen?",
+    "answers": [
+      { "text": "Der Durchschnittsstack beträgt 30.000 – das sind 25 BB", "correct": true },
+      { "text": "Eine Runde kostet 600 + 1.200 + 1.200 = 3.000, ein Durchschnittsstack hat also ein M von 10", "correct": true },
+      { "text": "Steigen die Blinds auf 1.000/2.000, hat derselbe Stack nur noch 15 BB", "correct": true },
+      { "text": "Ab dem Final Table steigen die Blinds nicht mehr", "correct": false }
+    ],
+    "explanation": "240.000 ÷ 8 = 30.000 Chips, bei 1.200 Big Blind also 25 BB; geteilt durch 3.000 pro Runde ergibt M = 10. Die Blinds steigen weiter, deshalb wird am Final Table oft schnell Push or Fold gespielt.",
+    "houseRuleNote": "Manche Heimrunden verlängern am Final Table die Level – vorher absprechen.",
+    "tags": ["final-table", "blinds", "m-ratio"]
+  },
+  {
+    "id": "09-017", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Von drei Spielern scheidet einer aus, jetzt geht es ins Heads-up. Was regeln die TDA-Regeln für den Button?",
+    "answers": [
+      { "text": "Der Button wird bei Bedarf so gesetzt, dass niemand zweimal hintereinander den Big Blind zahlt", "correct": true },
+      { "text": "Der Button wird neu ausgelost", "correct": false },
+      { "text": "Der Button bleibt immer, wo er ist – auch wenn dadurch jemand zweimal Big Blind zahlt", "correct": false },
+      { "text": "Im Heads-up gibt es keinen Button mehr", "correct": false }
+    ],
+    "explanation": "Beim Übergang ins Heads-up muss der Button manchmal angepasst werden, damit niemand zweimal in Folge den Big Blind zahlt. Danach gilt: Button = Small Blind, vor dem Flop zuerst, nach dem Flop zuletzt.",
+    "tags": ["heads-up", "regeln", "tda"]
+  },
+  {
+    "id": "09-018", "chapter": 9, "stoff": "klasseT", "points": 2, "type": "single",
+    "question": "Was ist ein „Pay Jump“?",
+    "answers": [
+      { "text": "Der Unterschied im Preisgeld zwischen zwei aufeinanderfolgenden Plätzen", "correct": true },
+      { "text": "Ein Sprung der Blinds auf das nächste Level", "correct": false },
+      { "text": "Die Auszahlung für den Sieger", "correct": false }
+    ],
+    "explanation": "Jedes Ausscheiden eines anderen Spielers lässt dich einen Platz aufsteigen – der Pay Jump ist, was das an Preisgeld bringt. Große Pay Jumps sind der Grund, warum man am Final Table vorsichtiger callt.",
+    "tags": ["pay-jump", "begriffe"]
+  },
+  {
+    "id": "09-019", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Heads-up: Der Sieger bekommt 220 €, der Zweite 130 €. Du hast 75 % aller Chips. Wie viel ist dein Stack nach ICM wert?",
+    "answers": [
+      { "text": "197,50 €", "correct": true },
+      { "text": "165 €", "correct": false },
+      { "text": "262,50 €", "correct": false },
+      { "text": "175 €", "correct": false }
+    ],
+    "explanation": "Die 130 € für Platz 2 sind beiden sicher; um die restlichen 90 € wird gespielt. Im ICM gewinnst du heads-up mit deinem Chipanteil: 130 € + 0,75 × 90 € = 197,50 €. 75 % von 220 € (165 €) übersieht das sichere Preisgeld für Platz 2, und 262,50 € wäre mehr als der erste Preis.",
+    "tags": ["heads-up", "icm"]
+  },
+  {
+    "id": "09-020", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Heads-up stehen noch 160 € (Platz 1) und 96 € (Platz 2) aus. Die Stacks: 120.000 gegen 40.000. Ihr wollt einen Deal nach ICM. Was bekommt der Shortstack?",
+    "answers": [
+      { "text": "112 €", "correct": true },
+      { "text": "64 €", "correct": false },
+      { "text": "96 €", "correct": false },
+      { "text": "128 €", "correct": false }
+    ],
+    "explanation": "Sicher hat jeder 96 €; um die Differenz von 64 € spielt der Shortstack mit 25 % der Chips: 96 € + 16 € = 112 €. Ein reiner Chip-Chop (25 % von 256 € = 64 €) gäbe ihm sogar weniger als den zweiten Preis – darum ist er für den Shortstack unfair.",
+    "houseRuleNote": "Deals sind eine Hausregel – am Heimtisch vorher absprechen, ob sie erlaubt sind.",
+    "tags": ["heads-up", "deal", "icm"]
   }
 ]

@@ -10,6 +10,7 @@ import { BadgeShelf } from '../components/BadgeShelf';
 import { Mascot } from '../components/Mascot';
 import { asset } from '../assets';
 import { AmpelBar } from '../components/Ampel';
+import { ProgressTransfer } from '../components/ProgressTransfer';
 
 export function StartScreen() {
   const { progress } = useProgress();
@@ -59,6 +60,14 @@ export function StartScreen() {
         <button type="button" className="menu-item" onClick={() => navigate('/trainingsplatz')}>
           <strong>Trainingsplatz</strong>
           <span>Unendlich viele Zufallsaufgaben: Wer gewinnt?, beste fünf Karten, Outs, Pot Odds …</span>
+        </button>
+        <button type="button" className="menu-item" onClick={() => navigate('/final-table')}>
+          <strong>Final-Table-Prüfung {!passed && <span className="badge">gesperrt</span>}</strong>
+          <span>{passed ? 'Bonus: 10 Szenariofragen von der frühen Phase bis zum Heads-up' : 'Bonus – wird mit der ersten bestandenen Prüfung freigeschaltet'}</span>
+        </button>
+        <button type="button" className="menu-item" onClick={() => navigate('/briefing')}>
+          <strong>Turnier-Briefing</strong>
+          <span>Eure Hausregeln eintragen: Spickzettel mit Stack in BB je Level und passende Fragen</span>
         </button>
         <button type="button" className="menu-item" onClick={() => navigate('/urkunde')}>
           <strong>Urkunde</strong>
@@ -137,6 +146,7 @@ function SettingsPanel() {
       <label>
         <input type="checkbox" checked={s.animations} onChange={(e) => s.update({ animations: e.target.checked })} /> Animationen
       </label>
+      <ProgressTransfer />
       <div className="reset-row">
         {!confirmReset ? (
           <button type="button" className="btn small" onClick={() => setConfirmReset(true)}>

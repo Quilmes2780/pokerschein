@@ -7,6 +7,7 @@ import {
   loadProgress,
   recordAnswer,
   recordExam,
+  recordFinalTable,
   saveProgress,
 } from './progress';
 
@@ -16,6 +17,9 @@ interface Ctx {
   /** Mehrere Antworten auf einmal (z. B. nach Abgabe der Prüfung). */
   answerMany: (items: { id: string; correct: boolean }[]) => void;
   addExam: (exam: ExamRecord) => void;
+  addFinalTable: (exam: ExamRecord) => void;
+  /** Ganzen Lernstand ersetzen (Import). */
+  replace: (state: ProgressState) => void;
   reset: () => void;
 }
 
@@ -32,12 +36,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [],
   );
   const addExam = useCallback((exam: ExamRecord) => setProgress((p) => recordExam(p, exam)), []);
+  const addFinalTable = useCallback((exam: ExamRecord) => setProgress((p) => recordFinalTable(p, exam)), []);
+  const replace = useCallback((state: ProgressState) => setProgress(state), []);
   const reset = useCallback(() => {
     clearProgress();
     setProgress(EMPTY_PROGRESS);
   }, []);
 
-  const value = useMemo(() => ({ progress, answer, answerMany, addExam, reset }), [progress, answer, answerMany, addExam, reset]);
+  const value = useMemo(
+    () => ({ progress, answer, answerMany, addExam, addFinalTable, replace, reset }),
+    [progress, answer, answerMany, addExam, addFinalTable, replace, reset],
+  );
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
 

@@ -58,5 +58,230 @@
     "explanation": "Wer zu oft callt, bezahlt deine guten Hände, foldet aber selten auf Bluffs. Deshalb in der Regel mit starken Händen selbst setzen statt slowplayen – der Gegner setzt meist nicht für dich.",
     "tip": "Am Heimabend die typische Strategie: wenig bluffen, gute Hände konsequent ausspielen.",
     "tags": ["gegner-anpassung", "faustregel"]
+  },
+  {
+    "id": "07-006", "chapter": 7, "stoff": "grund", "points": 3, "type": "single", "difficulty": 1,
+    "question": "Wie beschreibt man diesen Flop am besten?",
+    "cards": { "board": ["Qs", "7h", "2d"] },
+    "answers": [
+      { "text": "Trocken – unverbunden, drei verschiedene Farben, kaum Draws möglich", "correct": true },
+      { "text": "Nass – viele Straßen- und Flush-Draws möglich", "correct": false },
+      { "text": "Monoton – alle Karten in einer Farbe", "correct": false },
+      { "text": "Gepaart – zwei Karten gleichen Rangs", "correct": false }
+    ],
+    "explanation": "Dame, Sieben und Zwei liegen weit auseinander, und keine zwei Karten haben dieselbe Farbe – Flush-Draws sind unmöglich, Straßen-Draws selten. Auf so einem Board ändert sich die Rangfolge der Hände bis zum River meist wenig.",
+    "tags": ["board-textur"]
+  },
+  {
+    "id": "07-007", "chapter": 7, "stoff": "grund", "points": 3, "type": "single", "difficulty": 1,
+    "question": "Wie nennt man diesen Flop?",
+    "cards": { "board": ["Jh", "8h", "4h"] },
+    "answers": [
+      { "text": "Monoton – drei Karten einer Farbe, ein Flush ist schon möglich", "correct": true },
+      { "text": "Regenbogen („Rainbow“) – drei verschiedene Farben", "correct": false },
+      { "text": "Trocken – keine Draws möglich", "correct": false },
+      { "text": "Gepaart", "correct": false }
+    ],
+    "explanation": "Drei Karten derselben Farbe heißen „monoton“: Wer zwei Herz hält, hat bereits einen Flush, und wer eins hält, einen Flush-Draw. Auf solchen Boards spielt man ein Paar ohne passende Farbkarte in der Regel vorsichtiger.",
+    "tags": ["board-textur"]
+  },
+  {
+    "id": "07-008", "chapter": 7, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Du hast vom Button erhöht, nur der Big Blind hat gecallt. Am Flop checkt er zu dir. Du hast nichts getroffen. Was ist meist sinnvoll?",
+    "cards": { "hero": ["Ad", "Qs"], "board": ["Kc", "7d", "2h"] },
+    "answers": [
+      { "text": "Eine eher kleine C-Bet – das trockene Board trifft den Big Blind selten", "correct": true },
+      { "text": "Hinterher checken, weil man ohne Paar nie setzen sollte", "correct": false },
+      { "text": "All-in gehen, damit der Gegner sicher foldet", "correct": false },
+      { "text": "Folden", "correct": false }
+    ],
+    "explanation": "Heads-up auf einem trockenen Board hat der Gegner meist ebenfalls nichts, und als Preflop-Raiser wird dir der König eher geglaubt – eine kleine C-Bet gewinnt hier oft den Pot. Ein All-in riskiert viel, um wenig zu gewinnen. Folden, wenn zu dir gecheckt wurde, verschenkt den Pot ohne Not.",
+    "tags": ["c-bet", "board-textur", "faustregel"]
+  },
+  {
+    "id": "07-009", "chapter": 7, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Heads-up am Flop, dein Gegner checkt zu dir. Du hast den Nut-Flush-Draw. Was ist meist ein guter Plan?",
+    "cards": { "hero": ["Ah", "5h"], "board": ["Kh", "9h", "3c"] },
+    "answers": [
+      { "text": "Setzen als Semi-Bluff – du gewinnst, wenn er foldet, oder später mit dem Flush", "correct": true },
+      { "text": "Nur setzen, wenn der Flush schon fertig ist", "correct": false },
+      { "text": "Folden, weil du noch kein Paar hast", "correct": false },
+      { "text": "Checken und am Turn auf jeden Fall aufgeben", "correct": false }
+    ],
+    "explanation": "Mit neun Herz-Outs zum besten Flush hat deine Hand viel Potenzial, auch wenn sie jetzt noch nichts ist. Ein Einsatz gewinnt den Pot sofort, wenn der Gegner foldet, und wenn er callt, kannst du den Flush noch treffen – deshalb ist der Semi-Bluff in der Regel stärker als ein reiner Bluff.",
+    "tags": ["semi-bluff", "draw", "faustregel"]
+  },
+  {
+    "id": "07-010", "chapter": 7, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Am Turn checkt dein Gegner zu dir. Du hast ein mittleres Paar mit Ass-Kicker. Was ist meist sinnvoll?",
+    "cards": { "hero": ["Ac", "9d"], "board": ["Kh", "9s", "5c", "2d"] },
+    "answers": [
+      { "text": "Hinterher checken und den Pot klein halten (Pot Control)", "correct": true },
+      { "text": "Groß setzen, um herauszufinden, wo du stehst", "correct": false },
+      { "text": "All-in, um den Pot sofort zu gewinnen", "correct": false },
+      { "text": "Folden", "correct": false }
+    ],
+    "explanation": "Ein mittleres Paar schlägt oft Bluffs, ist aber gegen Könige und bessere Hände klar hinten. Ein großer Einsatz wird meist nur von besseren Händen gecallt, während schlechtere folden – du lernst also wenig und riskierst viel. Mit Pot Control siehst du günstig den River und hast trotzdem Showdown-Chancen.",
+    "tags": ["pot-control", "showdown-value", "faustregel"]
+  },
+  {
+    "id": "07-011", "chapter": 7, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "River. Dein Gegner hat am Flop und Turn gecallt und checkt jetzt zu dir. Du hast Top Pair mit bestem Kicker. Was ist meist sinnvoll?",
+    "cards": { "hero": ["As", "Ks"], "board": ["Ad", "Jc", "7h", "4s", "2c"] },
+    "answers": [
+      { "text": "Für Value setzen – schlechtere Asse und Paare callen oft noch", "correct": true },
+      { "text": "Checken, damit der Gegner nicht foldet", "correct": false },
+      { "text": "Checken, weil ein Einsatz am River nichts mehr bringt", "correct": false },
+      { "text": "Ein winziger Einsatz ist Pflicht, mehr wäre ein Bluff", "correct": false }
+    ],
+    "explanation": "Mit Top Pair und dem besten Kicker liegst du in der Regel vorne, und ein Gegner, der zweimal gecallt hat, hält oft ein schwächeres Ass oder ein Paar. Wer hier checkt, verschenkt die Chips, die dieser Gegner noch bezahlt hätte. Eine Value Bet zielt genau auf diese schlechteren Hände.",
+    "tags": ["value-bet", "river", "faustregel"]
+  },
+  {
+    "id": "07-012", "chapter": 7, "stoff": "grund", "points": 3, "type": "table", "difficulty": 2,
+    "question": "Am Flop checken drei Gegner zu dir an den Button. Du hast nichts getroffen. Was gilt für einen reinen Bluff in diesem Multiway-Pot meist?",
+    "table": {
+      "seats": 6, "button": 4, "hero": 4,
+      "actions": [
+        { "seat": 1, "text": "Check" },
+        { "seat": 2, "text": "Check" },
+        { "seat": 3, "text": "Check" },
+        { "seat": 5, "text": "Fold" },
+        { "seat": 6, "text": "Fold" }
+      ]
+    },
+    "answers": [
+      { "text": "Er klappt seltener als heads-up, weil alle drei Gegner folden müssen", "correct": true },
+      { "text": "Er klappt öfter, weil mehr Gegner mehr Angst haben", "correct": false },
+      { "text": "Er klappt immer, weil alle gecheckt haben", "correct": false },
+      { "text": "Die Anzahl der Gegner spielt keine Rolle", "correct": false }
+    ],
+    "explanation": "Ein Bluff gewinnt nur, wenn jeder Gegner foldet – je mehr Spieler im Pot sind, desto eher hat einer etwas, das er nicht weglegt. Deshalb blufft man in Multiway-Pots in der Regel deutlich seltener und spielt auch mittelstarke Hände vorsichtiger. Ein Check zeigt nicht immer Schwäche, manche Spieler checken auch starke Hände.",
+    "tags": ["multiway", "bluff", "faustregel"]
+  },
+  {
+    "id": "07-013", "chapter": 7, "stoff": "grund", "points": 3, "type": "table", "difficulty": 1,
+    "question": "Flop, heads-up: Der Big Blind checkt, der Button setzt 400, der Big Blind erhöht auf 1.200. Wie nennt man den Spielzug des Big Blinds?",
+    "table": {
+      "seats": 6, "button": 6, "hero": 2,
+      "actions": [
+        { "seat": 2, "text": "Check, dann Raise 1.200" },
+        { "seat": 6, "text": "Bet 400" }
+      ]
+    },
+    "answers": [
+      { "text": "Check-Raise", "correct": true },
+      { "text": "Continuation Bet", "correct": false },
+      { "text": "Donk Bet", "correct": false },
+      { "text": "Slowplay", "correct": false }
+    ],
+    "explanation": "Erst checken und dann auf den Einsatz des Gegners erhöhen heißt Check-Raise. Er wird meist mit starken Händen oder starken Draws gespielt und zeigt viel Stärke. Eine C-Bet macht dagegen der Preflop-Raiser, und eine Donk Bet ist ein Einsatz in den Preflop-Raiser hinein, ohne vorher zu checken.",
+    "houseRuleNote": "Nach TDA-Regeln ist der Check-Raise erlaubt. Am Heimtisch wird er manchmal verboten – vorher absprechen.",
+    "tags": ["check-raise", "begriffe"]
+  },
+  {
+    "id": "07-014", "chapter": 7, "stoff": "grund", "points": 3, "type": "number", "difficulty": 1,
+    "question": "Im Pot liegen 1.200 Chips. Du willst den halben Pot setzen. Wie viele Chips setzt du?",
+    "answer": 600,
+    "unit": "Chips",
+    "explanation": "Der halbe Pot ist 1.200 ÷ 2 = 600 Chips. Einsätze denkt man in Bruchteilen des Pots, damit sie zur Situation passen – egal wie groß die Blinds gerade sind.",
+    "tags": ["bet-sizing"]
+  },
+  {
+    "id": "07-015", "chapter": 7, "stoff": "grund", "points": 3, "type": "number", "difficulty": 2,
+    "question": "Im Pot liegen 900 Chips. Du willst zwei Drittel des Pots setzen. Wie viele Chips setzt du?",
+    "answer": 600,
+    "unit": "Chips",
+    "explanation": "Ein Drittel von 900 sind 300, zwei Drittel also 600 Chips. Größere Einsätze wie zwei Drittel Pot wählt man in der Regel auf nassen Boards, damit Draws teuer werden.",
+    "tags": ["bet-sizing"]
+  },
+  {
+    "id": "07-016", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 1,
+    "question": "Was kann eine C-Bet bewirken?",
+    "answers": [
+      { "text": "Den Pot sofort gewinnen, wenn der Gegner den Flop verfehlt hat", "correct": true },
+      { "text": "Mit einer starken Hand mehr Chips in den Pot bringen", "correct": true },
+      { "text": "Die Initiative behalten, sodass spätere Einsätze glaubwürdiger wirken", "correct": true },
+      { "text": "Den Gegner zwingen, seine Karten zu zeigen", "correct": false },
+      { "text": "Den Pot möglichst klein halten", "correct": false }
+    ],
+    "explanation": "Die C-Bet nutzt aus, dass der Gegner den Flop oft verfehlt, und bringt mit starken Händen gleichzeitig Value. Karten zeigen muss nur, wer beim Showdown ankommt – und wer setzt, macht den Pot größer, nicht kleiner.",
+    "tags": ["c-bet"]
+  },
+  {
+    "id": "07-017", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "In welchen Situationen ist eine C-Bet als Bluff meist weniger erfolgversprechend?",
+    "answers": [
+      { "text": "Gegen mehrere Gegner (Multiway-Pot)", "correct": true },
+      { "text": "Auf einem verbundenen, farbigen Board wie 9-8-7 mit zwei Karten einer Farbe", "correct": true },
+      { "text": "Gegen einen Gegner, der fast nie foldet", "correct": true },
+      { "text": "Heads-up auf einem trockenen Board mit einem Ass oben, nachdem du preflop erhöht hast", "correct": false }
+    ],
+    "explanation": "Ein Bluff funktioniert nur, wenn der Gegner foldet: Gegen mehrere Spieler, auf Boards mit vielen Draws und gegen Calling Stations passiert das seltener. Heads-up auf einem trockenen Board mit Ass ist dagegen eine typische Situation für eine C-Bet, weil das Ass besser zur Range des Preflop-Raisers passt.",
+    "tags": ["c-bet", "board-textur", "faustregel"]
+  },
+  {
+    "id": "07-018", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Welche Aussagen zum Semi-Bluff stimmen?",
+    "answers": [
+      { "text": "Er kann auf zwei Wegen gewinnen: sofort durch Fold oder später durch Treffen", "correct": true },
+      { "text": "Je mehr Outs du hast, desto besser eignet sich die Hand meist dafür", "correct": true },
+      { "text": "Er braucht einen Gegner, der überhaupt folden kann", "correct": true },
+      { "text": "Am River ist jeder Einsatz mit einem verpassten Draw noch ein Semi-Bluff", "correct": false },
+      { "text": "Semi-Bluff und Slowplay bedeuten dasselbe", "correct": false }
+    ],
+    "explanation": "Der Semi-Bluff verbindet Fold-Equity mit der Chance, sich noch zu verbessern. Am River kommt keine Karte mehr – ein Einsatz mit verpasstem Draw ist dort ein reiner Bluff. Slowplay ist das Gegenteil: eine starke Hand passiv spielen.",
+    "tags": ["semi-bluff", "draw"]
+  },
+  {
+    "id": "07-019", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Welche Gründe sprechen in der Regel für einen Check-Raise?",
+    "answers": [
+      { "text": "Du hast eine starke Hand und erwartest, dass der Gegner setzt", "correct": true },
+      { "text": "Du hast einen starken Draw und willst semi-bluffen", "correct": true },
+      { "text": "Der Gegner setzt fast jeden Flop als C-Bet", "correct": true },
+      { "text": "Du hast eine schwache Hand und willst den Pot billig sehen", "correct": false },
+      { "text": "Ein Check-Raise ist nach TDA-Regeln verboten", "correct": false }
+    ],
+    "explanation": "Ein Check-Raise bringt mit starken Händen mehr Chips in den Pot oder setzt als Semi-Bluff Druck auf. Gegen Spieler, die fast immer c-betten, wird er auch als Bluff in der Regel öfter funktionieren. Billig ist er nie – er vergrößert den Pot deutlich.",
+    "houseRuleNote": "Nach TDA-Regeln ist der Check-Raise erlaubt. Am Heimtisch wird er manchmal verboten – vorher absprechen.",
+    "tags": ["check-raise", "faustregel"]
+  },
+  {
+    "id": "07-020", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Was spricht in der Regel für einen eher größeren Einsatz?",
+    "answers": [
+      { "text": "Das Board ist nass, und Draws sollen teuer werden", "correct": true },
+      { "text": "Du hast eine starke Hand gegen einen Gegner, der zu oft callt", "correct": true },
+      { "text": "Du hast eine mittelmäßige Hand und willst den Pot klein halten", "correct": false },
+      { "text": "Du willst mit einem Bluff möglichst wenig riskieren", "correct": false }
+    ],
+    "explanation": "Große Einsätze lohnen sich, wenn der Gegner mit Draws teuer bezahlen soll oder ohnehin callt. Mit mittelmäßigen Händen und bei billigen Bluffversuchen setzt man dagegen meist kleiner oder checkt.",
+    "tags": ["bet-sizing", "faustregel"]
+  },
+  {
+    "id": "07-021", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi", "difficulty": 2,
+    "question": "Value Bet oder Bluff – welche Aussagen stimmen?",
+    "answers": [
+      { "text": "Eine Value Bet will von schlechteren Händen bezahlt werden", "correct": true },
+      { "text": "Ein Bluff will bessere Hände zum Folden bringen", "correct": true },
+      { "text": "Mit einer mittelstarken Hand ist am River Checken oft besser als ein Einsatz, den nur bessere Hände callen", "correct": true },
+      { "text": "Ein Bluff will von schlechteren Händen gecallt werden", "correct": false },
+      { "text": "Mit der bestmöglichen Hand (Nuts) setzt man am River nie", "correct": false }
+    ],
+    "explanation": "Jeder Einsatz braucht ein Ziel: Value = schlechtere Hände callen, Bluff = bessere Hände folden. Wenn nur bessere Hände callen und schlechtere folden, ist der Einsatz weder das eine noch das andere – dann ist Checken meist besser. Mit den Nuts setzt man in der Regel, weil man nicht verlieren kann.",
+    "tags": ["value-bet", "bluff"]
+  },
+  {
+    "id": "07-022", "chapter": 7, "stoff": "grund", "points": 3, "type": "single", "difficulty": 2,
+    "question": "Was bedeutet „Showdown Value“?",
+    "answers": [
+      { "text": "Die Hand kann beim Showdown gewinnen, ohne dass man weiter setzen muss – z. B. ein mittleres Paar", "correct": true },
+      { "text": "Die Hand ist die Nuts", "correct": false },
+      { "text": "Der Wert aller Chips, die beim Showdown im Pot liegen", "correct": false },
+      { "text": "Eine Hand, die man unbedingt aufdecken muss", "correct": false }
+    ],
+    "explanation": "Hände mit Showdown Value sind nicht stark genug für große Value Bets, gewinnen aber oft, wenn es ohne weitere Einsätze zum Showdown kommt. Mit ihnen bluffen ist meist unnötig – man würde damit nur schlechtere Hände vertreiben und bessere nicht.",
+    "tags": ["showdown-value"]
   }
 ]

@@ -88,5 +88,173 @@
     ],
     "explanation": "Wenn die Blinds steigen, braucht man die kleinsten Chips nicht mehr. Sie werden in größere getauscht; was nicht aufgeht, wird beim Chip Race per Karten verlost.",
     "tags": ["color-up", "begriffe"]
+  },
+  {
+    "id": "08-009", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "number",
+    "question": "Hausturnier mit 10.000 Startchips. In Level 6 (Blinds 200/400, Big-Blind-Ante 400) hast du noch 9.000 Chips. Wie viele Big Blinds sind das?",
+    "answer": 22.5, "tolerance": 0, "unit": "BB",
+    "explanation": "9.000 ÷ 400 = 22,5 Big Blinds. Zu Beginn (Blinds 25/50) waren 10.000 Chips noch 200 BB – obwohl du kaum Chips verloren hast, ist dein Stack in Big Blinds stark geschrumpft. Deshalb zählt im Turnier der Stack in BB, nicht die Chipzahl.",
+    "tip": "Schau bei jedem Levelwechsel kurz nach, wie viele BB du noch hast.",
+    "check": { "kind": "stack-bb", "stack": 9000, "bb": 400 },
+    "tags": ["stack-in-bb"]
+  },
+  {
+    "id": "08-010", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "number",
+    "question": "Dein Stack: 12.000. Blinds 200/400, jeder der 9 Spieler zahlt eine Ante von 50. Wie groß ist deine M-Ratio? (eine Nachkommastelle)",
+    "answer": 11.4, "tolerance": 0.1,
+    "explanation": "Eine Runde kostet 200 + 400 + 9 × 50 = 1.050 Chips. M = 12.000 ÷ 1.050 ≈ 11,4. Häufiger Fehler: die Antes vergessen – dann käme man auf 20 und hielte sich für viel sicherer, als man ist.",
+    "check": { "kind": "m-ratio", "stack": 12000, "sb": 200, "bb": 400, "antePerRound": 450 },
+    "tags": ["m-ratio", "ante"]
+  },
+  {
+    "id": "08-011", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "number",
+    "question": "Dein Stack: 15.000. Blinds 300/600 mit Big-Blind-Ante 600. Wie groß ist deine M-Ratio? (eine Nachkommastelle)",
+    "answer": 10, "tolerance": 0.1,
+    "explanation": "Pro Runde zahlt genau ein Spieler die Big-Blind-Ante, also kostet ein Umlauf 300 + 600 + 600 = 1.500. M = 15.000 ÷ 1.500 = 10,0. In Big Blinds sind es 25 BB – die M-Ratio ist kleiner, weil sie die Ante mitzählt.",
+    "check": { "kind": "m-ratio", "stack": 15000, "sb": 300, "bb": 600, "antePerRound": 600 },
+    "tags": ["m-ratio", "ante"]
+  },
+  {
+    "id": "08-012", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "number",
+    "question": "16 Spieler starten mit je 10.000 Chips. In der Rebuy-Phase wurden 4 Rebuys zu je 10.000 Chips gekauft. Jetzt sind noch 10 Spieler übrig. Wie groß ist der Durchschnittsstack?",
+    "answer": 20000, "tolerance": 0, "unit": "Chips",
+    "explanation": "Chips verschwinden im Turnier nicht, sie wechseln nur den Besitzer. Im Spiel sind (16 + 4) × 10.000 = 200.000 Chips, verteilt auf 10 Spieler: 200.000 ÷ 10 = 20.000. Häufiger Fehler: die Rebuy-Chips vergessen.",
+    "tip": "Den Durchschnittsstack kannst du jederzeit selbst ausrechnen – er zeigt, ob du gut oder knapp im Rennen liegst.",
+    "tags": ["durchschnittsstack", "rebuy"]
+  },
+  {
+    "id": "08-013", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "number",
+    "question": "Color-up: Die 25er-Chips werden aus dem Spiel genommen und in 100er-Chips getauscht. Du hast 11 Chips à 25. Wie viele 100er-Chips bekommst du sicher, bevor der Rest ins Chip Race geht?",
+    "answer": 2, "tolerance": 0, "unit": "Chips",
+    "explanation": "11 × 25 = 275. Davon werden 200 direkt in zwei 100er getauscht; um die restlichen 75 wird im Chip Race gelost. Beim klassischen Chip Race nach TDA bekommt jeder höchstens einen großen Chip dazu, und niemand kann dadurch ausscheiden.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen (manche runden einfach auf oder ab).",
+    "tags": ["color-up", "chip-race"]
+  },
+  {
+    "id": "08-014", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "table",
+    "question": "Bubble: Noch ein Spieler muss ausscheiden, dann sind alle im Geld. Blinds 400/800. Alle folden zu dir am Button (markiert). Du hast den größten Stack am Tisch, die Blinds haben 15 und 18 BB. Was ist meist richtig?",
+    "table": {
+      "seats": 6, "button": 4, "hero": 4,
+      "stacks": { "1": 9000, "2": 22000, "3": 17000, "4": 40000, "5": 12000, "6": 14400 },
+      "actions": [{ "seat": 1, "text": "Fold" }, { "seat": 2, "text": "Fold" }, { "seat": 3, "text": "Fold" }],
+      "pot": 1200
+    },
+    "answers": [
+      { "text": "Mit vielen Händen raisen – die mittleren Stacks in den Blinds spielen an der Bubble meist nur mit starken Händen weiter", "correct": true },
+      { "text": "Nur mit Premiumhänden raisen, weil die Bubble für alle gefährlich ist", "correct": false },
+      { "text": "Limpen, damit es billig bleibt", "correct": false },
+      { "text": "Folden und warten, bis die Bubble platzt", "correct": false }
+    ],
+    "explanation": "An der Bubble wollen mittlere Stacks nicht kurz vor dem Geld ausscheiden und callen deshalb seltener. Als größter Stack kannst du das ausnutzen und die Blinds häufiger stehlen. Das ist eine Faustregel – gegen einen Spieler, der sowieso fast alles spielt, funktioniert sie schlechter.",
+    "tags": ["bubble", "icm", "steal"]
+  },
+  {
+    "id": "08-015", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "table",
+    "question": "Blinds 300/600 mit Big-Blind-Ante 600. Du sitzt im Cutoff (markiert) und hast 4.800 Chips, also 8 BB. Alle folden zu dir, du hast eine Hand, die du spielen willst. Wie spielst du sie meist?",
+    "table": {
+      "seats": 9, "button": 9, "hero": 8,
+      "stacks": { "8": 4800 },
+      "actions": [{ "seat": 3, "text": "Fold" }, { "seat": 4, "text": "Fold" }, { "seat": 5, "text": "Fold" }, { "seat": 6, "text": "Fold" }, { "seat": 7, "text": "Fold" }],
+      "pot": 1500
+    },
+    "answers": [
+      { "text": "All-in – die Chance, dass alle folden, ist ein wichtiger Teil deines Gewinns", "correct": true },
+      { "text": "Minraise auf 1.200 und nach dem Flop entscheiden", "correct": false },
+      { "text": "Limpen für 600", "correct": false },
+      { "text": "Raise auf 3.000 und bei einem Re-Raise folden", "correct": false }
+    ],
+    "explanation": "Mit rund 8 BB bleibt nach einem normalen Raise kaum Spielraum, und ein Raise auf 3.000 bindet schon über die Hälfte deines Stacks. Das All-in zwingt die anderen zu einer Entscheidung um ihren ganzen Einsatz und holt oft die 1.500 im Pot kampflos. Faustregel: Unter etwa 10–15 BB spielt man meist Push or Fold.",
+    "tags": ["push-fold", "faustregel"]
+  },
+  {
+    "id": "08-016", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "table",
+    "question": "Tischausgleich: An deinem Tisch sitzen 8 Spieler, am anderen nur 6 – ein Spieler muss umziehen. Nach TDA zieht der Spieler um, der als Nächstes den Big Blind zahlen müsste. Der Button liegt auf Sitz 3. Welche Position hat dieser Spieler (markiert) in der laufenden Hand?",
+    "table": { "seats": 8, "button": 3, "hero": 6, "ask": "position" },
+    "answers": [
+      { "text": "Under the Gun", "correct": true },
+      { "text": "Small Blind", "correct": false },
+      { "text": "Big Blind", "correct": false },
+      { "text": "Cutoff", "correct": false }
+    ],
+    "explanation": "Sitz 4 ist Small Blind, Sitz 5 Big Blind, Sitz 6 also Under the Gun – in der nächsten Hand wäre er Big Blind. Nach TDA wird dieser Spieler auf den schlechtesten freien Platz am anderen Tisch gesetzt, so muss niemand Blinds doppelt oder gar nicht zahlen. Die Chips nimmt er mit.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen, wer umzieht.",
+    "tags": ["tischausgleich", "position"]
+  },
+  {
+    "id": "08-017", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "multi",
+    "question": "Welche Aussagen zu den Turnierphasen treffen in der Regel zu?",
+    "answers": [
+      { "text": "Frühe Phase: Die Stacks sind tief (oft 100 BB und mehr) – spekulative Hände wie kleine Paare lassen sich gut spielen", "correct": true },
+      { "text": "Mittlere Phase: Mit Antes lohnt es sich mehr, die Blinds zu stehlen", "correct": true },
+      { "text": "Späte Phase: Viele Stacks haben nur noch 10–25 BB, All-in-Entscheidungen werden häufiger", "correct": true },
+      { "text": "Frühe Phase: Möglichst viele Hände All-in spielen, um schnell Chips zu sammeln", "correct": false },
+      { "text": "Die Phasen richten sich nach der Uhrzeit, nicht nach Blinds und Stacks", "correct": false }
+    ],
+    "explanation": "Die Phase ergibt sich aus dem Verhältnis von Stacks zu Blinds: Früh ist viel Spielraum, später wird jeder Pot im Verhältnis teurer. Ein All-in in der frühen Phase riskiert das ganze Turnier, um meist nur die kleinen Blinds zu gewinnen.",
+    "tags": ["turnierphasen", "faustregel"]
+  },
+  {
+    "id": "08-018", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "multi",
+    "question": "Euer Turnier hat Rebuys und ein Add-on. Was ist üblich?",
+    "answers": [
+      { "text": "Rebuys sind nur in der Rebuy-Phase erlaubt (z. B. bis Level 4), oft nur nach dem Ausscheiden oder mit höchstens dem Startstack", "correct": true },
+      { "text": "Das Add-on wird meist einmalig am Ende der Rebuy-Phase angeboten – jeder Spieler darf dann einmal Chips dazukaufen", "correct": true },
+      { "text": "Das Geld aus Rebuys und Add-ons fließt in der Regel in den Preispool", "correct": true },
+      { "text": "Rebuy-Chips zählen nur halb so viel wie Startchips", "correct": false },
+      { "text": "Nach der Rebuy-Phase darf man jederzeit nachkaufen, wenn man ausgeschieden ist", "correct": false }
+    ],
+    "explanation": "Rebuys halten frühe Verlierer im Spiel, sind aber zeitlich begrenzt, damit das Turnier irgendwann ein Ende findet. Gekaufte Chips sind vollwertig, und das Geld erhöht den Preispool.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen: ob, wie oft und bis wann Rebuys erlaubt sind und ob es ein Add-on gibt.",
+    "tags": ["rebuy", "add-on"]
+  },
+  {
+    "id": "08-019", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "multi",
+    "question": "Noch drei Spieler, Stacks 10.000 / 5.000 / 5.000. Ausgezahlt werden 50 € / 30 € / 20 €. Was ergibt das ICM (Malmuth-Harville)?",
+    "answers": [
+      { "text": "Der Chipleader hat 50 % der Chips, aber nur rund 38 € Preisgeld-Erwartung", "correct": true },
+      { "text": "Jeder kleinere Stack hat 25 % der Chips, aber rund 31 € Erwartung – mehr als 25 % des Preispools", "correct": true },
+      { "text": "Der Chipleader ist genau 50 € wert, weil er die Hälfte der Chips hat", "correct": false },
+      { "text": "Die ICM-Werte aller Spieler ergeben zusammen weniger als den Preispool", "correct": false }
+    ],
+    "explanation": "Im ICM gewinnt jeder mit Wahrscheinlichkeit seines Chipanteils; die weiteren Plätze werden genauso unter den Übrigen verteilt. Der Chipleader kommt so auf etwa 38,33 €, jeder kleine Stack auf etwa 30,83 € – zusammen genau 100 €. Der Chipleader kann nie mehr als 50 € gewinnen, die kleinen Stacks sind durch Platz 2 und 3 abgesichert.",
+    "tags": ["icm"]
+  },
+  {
+    "id": "08-020", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "multi",
+    "question": "Blinds 300/600 mit Big-Blind-Ante 600. Welche Aussagen stimmen?",
+    "answers": [
+      { "text": "Der Spieler im Big Blind zahlt 600 Blind und 600 Ante, zusammen 1.200", "correct": true },
+      { "text": "Vor der ersten Aktion liegen 1.500 im Pot", "correct": true },
+      { "text": "Wer den Big Blind nur mitgeht, zahlt 600 – die Ante zählt nicht zum Einsatz", "correct": true },
+      { "text": "Jeder Spieler zahlt in jeder Hand 600 Ante", "correct": false },
+      { "text": "Der Small Blind zahlt die halbe Ante", "correct": false }
+    ],
+    "explanation": "Die Big-Blind-Ante zahlt nur der Big Blind, für den ganzen Tisch: 300 + 600 + 600 = 1.500 liegen im Pot. Die Ante ist „tot“ – sie gehört zum Pot, zählt aber nicht als Einsatz des Big Blinds.",
+    "houseRuleNote": "Ob und ab welchem Level es eine Ante gibt, legt eure Blindstruktur fest.",
+    "tags": ["ante", "blinds"]
+  },
+  {
+    "id": "08-021", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "single",
+    "question": "Du hast 10 BB im Big Blind. Ein Spieler mit 30 BB geht aus dem Cutoff All-in, alle anderen folden. Deine Hand siehst du unten. Als Erster würdest du damit oft selbst All-in gehen. Was ist hier meist richtig?",
+    "cards": { "hero": ["Kh", "9c"] },
+    "answers": [
+      { "text": "Meist folden – zum Callen eines All-ins braucht man eine stärkere Hand als zum eigenen All-in", "correct": true },
+      { "text": "Callen – was man selbst pushen würde, kann man auch callen", "correct": false },
+      { "text": "Callen, weil man schon den Big Blind bezahlt hat", "correct": false }
+    ],
+    "explanation": "Wer selbst All-in geht, gewinnt oft schon, weil alle folden; wer callt, muss die Hand am Showdown gewinnen. Deshalb ist die Range zum Callen in der Regel deutlich enger als die zum Pushen. Der bezahlte Big Blind gehört schon dem Pot – er ist kein Grund, weiteres Geld hinterherzuwerfen.",
+    "tags": ["push-fold", "faustregel"]
+  },
+  {
+    "id": "08-022", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "single",
+    "question": "Blinds 300/600 mit Big-Blind-Ante 600. Du hast nur noch 900 Chips (1,5 BB) und bist Under the Gun; in der nächsten Hand wärst du Big Blind. Deine Hand siehst du unten. Was ist meist richtig?",
+    "cards": { "hero": ["Qs", "8h"] },
+    "answers": [
+      { "text": "All-in – warten kostet gleich den nächsten Big Blind, und Q8 liegt gegen eine zufällige Hand vorne", "correct": true },
+      { "text": "Folden und auf ein Paar oder ein Ass warten", "correct": false },
+      { "text": "Für 600 limpen und den Flop abwarten", "correct": false }
+    ],
+    "explanation": "Im nächsten Big Blind müsstest du 600 Blind plus 600 Ante zahlen – mehr, als du hast, du wärst also ohnehin All-in, aber mit einer zufälligen Hand. Mit so wenig Chips ist fast jede ordentliche Hand ein All-in wert. Ein Limp lässt nur 300 übrig und verschenkt die Chance, dass alle folden.",
+    "tags": ["push-fold", "shortstack", "faustregel"]
   }
 ]

@@ -115,5 +115,273 @@
     ],
     "explanation": "Spieler 1 hat einen Vierling (8-8-8-8). Spieler 2 hat ein Full House (8-8-8-A-A). Vierling schlägt Full House.",
     "tags": ["vierling", "full-house", "showdown"]
+  },
+  {
+    "id": "02-011", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["As", "Kd", "Qh", "Jc", "Tc"], "villain": [["9c", "9d"], ["2s", "3h"]] },
+    "answers": [
+      { "text": "Spieler 1 (Neunen-Paar)", "correct": false, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": true, "result": "split" }
+    ],
+    "explanation": "Auf dem Board liegt bereits die höchste Straße A-K-Q-J-T. Keiner kann sie verbessern, also spielen beide das Board und teilen den Pot. Das Neunen-Paar von Spieler 1 zählt nicht, weil es nicht in die beste Fünferhand passt.",
+    "tip": "„Das Board spielt“: Wenn keine eigene Karte die fünf Gemeinschaftskarten verbessert, wird geteilt.",
+    "tags": ["board-plays", "split", "showdown"]
+  },
+  {
+    "id": "02-012", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["2c", "3d", "4h", "Ks", "9c"], "villain": [["Ah", "5d"], ["5s", "6h"]] },
+    "answers": [
+      { "text": "Spieler 1 (Ass und Fünf)", "correct": false, "result": 1 },
+      { "text": "Spieler 2 (Fünf und Sechs)", "correct": true, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Spieler 1 hat das Wheel A-2-3-4-5, Spieler 2 die Straße 2-3-4-5-6. Im Wheel zählt das Ass als niedrigste Karte, die Straße endet also bei der Fünf. Die Sechs-hohe Straße ist deshalb besser.",
+    "tip": "Das Ass macht das Wheel nicht stark – es ist die niedrigste Straße überhaupt.",
+    "tags": ["wheel", "strasse", "showdown"]
+  },
+  {
+    "id": "02-013", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["Jh", "Jd", "6c", "6s", "Ac"], "villain": [["Kh", "2c"], ["Qh", "3c"]] },
+    "answers": [
+      { "text": "Spieler 1 (König)", "correct": false, "result": 1 },
+      { "text": "Spieler 2 (Dame)", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": true, "result": "split" }
+    ],
+    "explanation": "Beide haben Buben und Sechsen. Die beste fünfte Karte ist für beide das Ass vom Board, also lautet die Hand jeweils J-J-6-6-A. König und Dame auf der Hand spielen keine Rolle – Split-Pot.",
+    "tip": "Ist die Board-Karte höher als dein Kicker, nützt dir dein Kicker nichts.",
+    "tags": ["kicker", "zwei-paare", "split", "showdown"]
+  },
+  {
+    "id": "02-014", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["Th", "Tc", "4d", "4s", "8c"], "villain": [["9d", "9s"], ["Ac", "2h"]] },
+    "answers": [
+      { "text": "Spieler 1 (Neunen)", "correct": true, "result": 1 },
+      { "text": "Spieler 2 (Ass)", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Spieler 1 hat drei Paare und wertet die zwei höchsten: Zehnen und Neunen mit Kicker Acht (T-T-9-9-8). Spieler 2 hat nur Zehnen und Vieren mit Ass-Kicker (T-T-4-4-A). Das zweite Paar entscheidet vor dem Kicker – Neunen schlagen Vieren.",
+    "tags": ["zwei-paare", "kicker", "showdown"]
+  },
+  {
+    "id": "02-015", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["Qh", "Qd", "7c", "7s", "2h"], "villain": [["Qs", "3c"], ["7h", "Kd"], ["Ac", "Ad"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": true, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Spieler 3", "correct": false, "result": 3 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Spieler 1 hat Damen voller Siebenen (Q-Q-Q-7-7), Spieler 2 Siebenen voller Damen (7-7-7-Q-Q). Bei Full House gegen Full House entscheidet zuerst der Drilling – Damen schlagen Siebenen. Spieler 3 hat mit Assen und Damen nur Zwei Paare.",
+    "tip": "Beim Full House zählt zuerst der Drilling, erst dann das Paar.",
+    "tags": ["full-house", "showdown"]
+  },
+  {
+    "id": "02-016", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["9h", "8h", "7h", "2c", "Kd"], "villain": [["Ah", "3h"], ["Th", "6h"], ["Ks", "Kc"]] },
+    "answers": [
+      { "text": "Spieler 1 (Ass-hoher Flush)", "correct": false, "result": 1 },
+      { "text": "Spieler 2", "correct": true, "result": 2 },
+      { "text": "Spieler 3 (Drilling Könige)", "correct": false, "result": 3 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Spieler 2 hat mit 6-7-8-9-T in Herz einen Straight Flush. Der schlägt den Flush von Spieler 1, obwohl dessen Flush mit dem Ass höher beginnt. Der Drilling von Spieler 3 liegt noch unter beiden Flushes.",
+    "tags": ["straight-flush", "flush", "showdown"]
+  },
+  {
+    "id": "02-017", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "difficulty": 3,
+    "question": "Auf dem Board liegen fünf Herz. Wer gewinnt?",
+    "cards": { "board": ["Kh", "Th", "7h", "5h", "3h"], "villain": [["Ac", "9d"], ["4h", "2s"]] },
+    "answers": [
+      { "text": "Spieler 1 (Ass)", "correct": false, "result": 1 },
+      { "text": "Spieler 2 (Herz-Vier)", "correct": true, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Beide haben einen Flush. Spieler 1 hat kein Herz und spielt den Board-Flush K-T-7-5-3. Spieler 2 ersetzt mit der Herz-Vier die Drei: K-T-7-5-4 ist besser. Das Kreuz-Ass hilft Spieler 1 nicht, weil es keine Herz-Karte ist.",
+    "tags": ["flush", "showdown"]
+  },
+  {
+    "id": "02-018", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "multi",
+    "question": "Mit welchen Starthänden hast du auf diesem Board ein Full House?",
+    "cards": { "board": ["Js", "Jd", "9c", "4h", "2s"] },
+    "answers": [
+      { "text": "Bube und Neun", "correct": true, "cards": ["Jc", "9s"] },
+      { "text": "Neunen-Paar", "correct": true, "cards": ["9d", "9h"] },
+      { "text": "Bube und Ass", "correct": false, "cards": ["Jh", "Ac"] },
+      { "text": "Vier und Zwei", "correct": false, "cards": ["4c", "2c"] },
+      { "text": "Vierer-Paar", "correct": true, "cards": ["4d", "4s"] }
+    ],
+    "explanation": "Ein Full House braucht einen Drilling und ein Paar. J-9 ergibt J-J-J-9-9, das Neunen-Paar 9-9-9-J-J und das Vierer-Paar 4-4-4-J-J. Bube und Ass ist nur ein Drilling, Vier und Zwei nur Zwei Paare (Buben und Vieren).",
+    "tags": ["full-house"]
+  },
+  {
+    "id": "02-019", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "multi",
+    "question": "Wer gewinnt? Kreuze alle Spieler an, die (mit-)gewinnen.",
+    "cards": { "board": ["Ts", "9d", "8c", "2h", "2s"], "villain": [["Jh", "7d"], ["Jd", "7h"], ["Ad", "Ac"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": true, "result": 1 },
+      { "text": "Spieler 2", "correct": true, "result": 2 },
+      { "text": "Spieler 3", "correct": false, "result": 3 }
+    ],
+    "explanation": "Spieler 1 und 2 haben beide die Straße 7-8-9-T-J und teilen den Pot. Spieler 3 hat mit Assen und Zweien nur Zwei Paare. Farben spielen bei der Straße keine Rolle.",
+    "tags": ["strasse", "split", "showdown"]
+  },
+  {
+    "id": "02-020", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Auf dem Board liegt ein Vierling. Wer gewinnt?",
+    "cards": { "board": ["6c", "6d", "6h", "6s", "Kd"], "villain": [["Ah", "2c"], ["Qc", "Qd"]] },
+    "answers": [
+      { "text": "Spieler 1 (Ass)", "correct": true, "result": 1 },
+      { "text": "Spieler 2 (Damen-Paar)", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Beide spielen den Vierling Sechsen vom Board, die fünfte Karte entscheidet. Spieler 1 hat das Ass, Spieler 2 nur den König vom Board (die Damen sind niedriger). Das Damen-Paar zählt nicht, weil ein Vierling nur eine Beikarte hat.",
+    "tags": ["vierling", "kicker", "showdown"]
+  },
+  {
+    "id": "02-021", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "pick-cards",
+    "question": "Du hast drei Paare. Klicke die fünf Karten deiner besten Hand an.",
+    "cards": { "hero": ["Kh", "9c"], "board": ["Kd", "9s", "5c", "5h", "2d"] },
+    "solutions": [["Kh", "Kd", "9c", "9s", "5c"], ["Kh", "Kd", "9c", "9s", "5h"]],
+    "explanation": "Mit drei Paaren werden nur die zwei höchsten gewertet: Könige und Neunen. Die fünfte Karte ist eine der beiden Fünfen als Kicker – welche, ist egal. Ein drittes Paar gibt es in einer Fünferhand nicht.",
+    "tags": ["zwei-paare", "beste-fuenf"]
+  },
+  {
+    "id": "02-022", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "pick-cards",
+    "question": "Du hast zwei Drillinge. Klicke die fünf Karten deiner besten Hand an.",
+    "cards": { "hero": ["8h", "8d"], "board": ["8c", "4s", "4d", "4h", "Jc"] },
+    "solutions": [["8h", "8d", "8c", "4s", "4d"], ["8h", "8d", "8c", "4s", "4h"], ["8h", "8d", "8c", "4d", "4h"]],
+    "explanation": "Zwei Drillinge ergeben ein Full House: der höhere Drilling (Achten) plus zwei Karten des niedrigeren (Vieren). Welche zwei Vieren du nimmst, ist egal. Der Bube passt nicht hinein – ein Full House hat keinen Kicker.",
+    "tags": ["full-house", "beste-fuenf"]
+  },
+  {
+    "id": "02-023", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "pick-cards",
+    "question": "Sechs Karten einer Farbe: Klicke die fünf Karten deiner besten Hand an.",
+    "cards": { "hero": ["Ah", "3h"], "board": ["Kh", "9h", "6h", "4h", "2c"] },
+    "solutions": [["Ah", "Kh", "9h", "6h", "4h"]],
+    "explanation": "Ein Flush besteht aus genau fünf Karten. Bei sechs Herz nimmt man die fünf höchsten: A-K-9-6-4. Die Herz-Drei fällt weg, obwohl sie deine eigene Karte ist.",
+    "tags": ["flush", "beste-fuenf"]
+  },
+  {
+    "id": "02-024", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "order",
+    "question": "Alle Hände sind Zwei Paare. Sortiere von stark nach schwach.",
+    "items": ["Könige und Vieren, Kicker Zwei", "Könige und Dreien, Kicker Ass", "Damen und Buben, Kicker Drei", "Damen und Buben, Kicker Zwei"],
+    "itemCards": [
+      ["Kh", "Kd", "4c", "4s", "2h"],
+      ["Kc", "Ks", "3c", "3s", "Ac"],
+      ["Qh", "Qd", "Jc", "Js", "3h"],
+      ["Qc", "Qs", "Jh", "Jd", "2d"]
+    ],
+    "explanation": "Verglichen wird in fester Reihenfolge: zuerst das obere Paar, dann das untere Paar, zuletzt der Kicker. Deshalb schlagen Könige und Vieren auch Könige und Dreien mit Ass-Kicker. Erst bei völlig gleichen Paaren entscheidet der Kicker.",
+    "tags": ["zwei-paare", "kicker", "rangfolge"]
+  },
+  {
+    "id": "02-025", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "order",
+    "difficulty": 3,
+    "question": "Sortiere von stark nach schwach.",
+    "items": ["Straight Flush bis zur Fünf", "Vierling Siebenen", "Full House Neunen voller Könige", "Flush, Dame hoch", "Straße A-2-3-4-5 (Wheel)", "Drilling Buben"],
+    "itemCards": [
+      ["As", "2s", "3s", "4s", "5s"],
+      ["7h", "7d", "7c", "7s", "Kd"],
+      ["9s", "9d", "9c", "Ks", "Kh"],
+      ["Qh", "Jh", "Th", "8h", "6h"],
+      ["Ad", "2h", "3h", "4d", "5c"],
+      ["Jc", "Jd", "Js", "8c", "2c"]
+    ],
+    "explanation": "Auch der niedrigste Straight Flush schlägt einen Vierling, und auch das Wheel ist eine vollwertige Straße und schlägt jeden Drilling. Entscheidend ist immer zuerst die Handklasse, erst innerhalb einer Klasse die Höhe der Karten.",
+    "tags": ["rangfolge", "wheel", "straight-flush"]
+  },
+  {
+    "id": "02-026", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Welche Handklasse hast du?",
+    "cards": { "hero": ["5h", "5d"], "board": ["5c", "5s", "Kh", "Kd", "2c"] },
+    "check": { "kind": "hand-class" },
+    "answers": [
+      { "text": "Full House", "correct": false },
+      { "text": "Vierling", "correct": true },
+      { "text": "Zwei Paare", "correct": false },
+      { "text": "Drilling", "correct": false }
+    ],
+    "explanation": "Mit deinem Fünfer-Paar und den zwei Fünfen auf dem Board hast du alle vier Fünfen – einen Vierling. Ein Full House (5-5-5-K-K) wäre auch möglich, ist aber schwächer. Gewertet wird immer die beste Fünferhand.",
+    "tags": ["vierling", "handklasse"]
+  },
+  {
+    "id": "02-027", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Welche Handklasse hast du?",
+    "cards": { "hero": ["Ac", "2d"], "board": ["3h", "4s", "5c", "Kd", "Kc"] },
+    "check": { "kind": "hand-class" },
+    "answers": [
+      { "text": "Ein Paar", "correct": false },
+      { "text": "Zwei Paare", "correct": false },
+      { "text": "Straße", "correct": true },
+      { "text": "Höchste Karte", "correct": false }
+    ],
+    "explanation": "Ass und Zwei ergeben mit 3-4-5 vom Board das Wheel A-2-3-4-5, also eine Straße. Das Königs-Paar auf dem Board ist schwächer und wird nicht gewertet.",
+    "tags": ["wheel", "strasse", "handklasse"]
+  },
+  {
+    "id": "02-028", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Welche Handklasse hast du?",
+    "cards": { "hero": ["9s", "8s"], "board": ["7s", "6s", "5d", "Kd", "Ks"] },
+    "check": { "kind": "hand-class" },
+    "answers": [
+      { "text": "Straße", "correct": false },
+      { "text": "Flush", "correct": true },
+      { "text": "Straight Flush", "correct": false },
+      { "text": "Ein Paar", "correct": false }
+    ],
+    "explanation": "Du hast fünf Pik (K-9-8-7-6) und damit einen Flush, außerdem die Straße 5-6-7-8-9. Ein Straight Flush ist es nicht, weil die Fünf ein Karo ist. Der Flush ist die stärkere der beiden Hände.",
+    "tags": ["flush", "strasse", "handklasse"]
+  },
+  {
+    "id": "02-029", "chapter": 2, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Aussagen zum Kicker stimmen?",
+    "answers": [
+      { "text": "Ein Kicker kann auch vom Board stammen", "correct": true },
+      { "text": "Bei Zwei Paaren gibt es genau eine Beikarte, die notfalls entscheidet", "correct": true },
+      { "text": "Bei gleichem Paar werden alle sieben Karten verglichen", "correct": false },
+      { "text": "Ein Full House hat einen Kicker", "correct": false }
+    ],
+    "explanation": "Gewertet werden nur die besten fünf Karten – egal ob von der Hand oder vom Board. Bei einem Paar bleiben drei Beikarten, bei Zwei Paaren eine. Ein Full House besteht bereits aus fünf Karten, daher gibt es keinen Kicker.",
+    "tags": ["kicker"]
+  },
+  {
+    "id": "02-030", "chapter": 2, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Aussagen zur Straße stimmen?",
+    "answers": [
+      { "text": "Das Ass kann ganz oben (T-J-Q-K-A) oder ganz unten (A-2-3-4-5) stehen", "correct": true },
+      { "text": "Q-K-A-2-3 ist eine Straße", "correct": false },
+      { "text": "2-3-4-5-6 schlägt A-2-3-4-5", "correct": true },
+      { "text": "Fünf aufeinanderfolgende Karten derselben Farbe zählen nur als Flush", "correct": false }
+    ],
+    "explanation": "Das Ass schließt eine Straße oben oder unten ab, aber es gibt kein „Herumlaufen“ um die Ecke. Im Wheel zählt das Ass als Eins, deshalb ist es die niedrigste Straße. Fünf aufeinanderfolgende Karten in einer Farbe sind ein Straight Flush.",
+    "tags": ["strasse", "wheel"]
+  },
+  {
+    "id": "02-031", "chapter": 2, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Aussagen zu den Farben stimmen?",
+    "answers": [
+      { "text": "Im Hold'em haben die Farben keinen Rang – Pik ist nicht mehr wert als Herz", "correct": true },
+      { "text": "Bei Flush gegen Flush gewinnt die höhere Farbe", "correct": false },
+      { "text": "Sind zwei Hände gleich stark, wird der Pot geteilt", "correct": true },
+      { "text": "Vier Karten einer Farbe reichen nicht für einen Flush", "correct": true }
+    ],
+    "explanation": "Farben dienen nur dazu, Flushes zu bilden – eine Rangfolge der Farben gibt es im Hold'em nicht. Bei Flush gegen Flush entscheidet die höchste Karte, bei völlig gleichen Händen wird geteilt. Ein Flush braucht immer fünf Karten.",
+    "tip": "Manche kennen eine Farbreihenfolge aus anderen Kartenspielen – beim Poker-Showdown gilt sie nicht.",
+    "tags": ["farben", "split"]
+  },
+  {
+    "id": "02-032", "chapter": 2, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Wie viele verschiedene Fünferhände aus einem 52er-Deck sind ein Vierling?",
+    "answer": 624,
+    "explanation": "Es gibt 13 mögliche Ränge für den Vierling und dazu jeweils 48 mögliche fünfte Karten: 13 × 48 = 624. Bei insgesamt 2.598.960 Fünferhänden ist ein Vierling also sehr selten.",
+    "tags": ["kombinatorik", "vierling"]
   }
 ]

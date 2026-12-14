@@ -96,5 +96,176 @@
     "explanation": "Wer in der letzten Setzrunde zuletzt gesetzt oder erhöht hat, zeigt zuerst. Ohne Einsatz in der letzten Runde zeigt der erste Spieler links vom Button zuerst.",
     "houseRuleNote": "Am Heimtisch wird das oft lockerer gehandhabt – vorher klären.",
     "tags": ["showdown", "tda"]
+  },
+  {
+    "id": "01-009", "chapter": 1, "stoff": "grund", "points": 3, "type": "table",
+    "question": "Tisch mit 6 Spielern. Der markierte Spieler muss vor dem Flop als Erster handeln. Wie heißt seine Position?",
+    "table": { "seats": 6, "button": 2, "hero": 5, "ask": "position" },
+    "answers": [
+      { "text": "Small Blind", "correct": false },
+      { "text": "Big Blind", "correct": false },
+      { "text": "Under the Gun", "correct": true },
+      { "text": "Cutoff", "correct": false }
+    ],
+    "explanation": "Links vom Button sitzen Small Blind und Big Blind, die ihre Einsätze schon vor dem Austeilen gesetzt haben. Deshalb beginnt preflop der nächste Spieler links vom Big Blind – „Under the Gun“. Der Small Blind handelt erst ab dem Flop als Erster.",
+    "tags": ["ablauf", "blinds", "position"]
+  },
+  {
+    "id": "01-010", "chapter": 1, "stoff": "grund", "points": 3, "type": "table",
+    "question": "Vor dem Flop haben die Sitze 2, 4 und 6 gefoldet. Wer muss auf dem Flop als Erster handeln?",
+    "table": {
+      "seats": 6, "button": 3,
+      "actions": [
+        { "seat": 2, "text": "gefoldet" },
+        { "seat": 4, "text": "gefoldet" },
+        { "seat": 6, "text": "gefoldet" }
+      ]
+    },
+    "answers": [
+      { "text": "Sitz 4", "correct": false },
+      { "text": "Sitz 5", "correct": true },
+      { "text": "Sitz 1", "correct": false },
+      { "text": "Sitz 3", "correct": false }
+    ],
+    "explanation": "Ab dem Flop beginnt der erste noch aktive Spieler links vom Button. Links vom Button (Sitz 3) sitzt der Small Blind auf Sitz 4, der aber gefoldet hat – also beginnt der Big Blind auf Sitz 5. Die Preflop-Reihenfolge („links vom Big Blind beginnt“) gilt nach dem Flop nicht mehr.",
+    "tags": ["ablauf", "position"]
+  },
+  {
+    "id": "01-011", "chapter": 1, "stoff": "grund", "points": 4, "type": "table",
+    "question": "Heads-up am Ende des Turniers: Der markierte Spieler hat den Dealer-Button. Welche Position hat er?",
+    "table": { "seats": 2, "button": 1, "hero": 1, "ask": "position" },
+    "answers": [
+      { "text": "Button (zugleich Small Blind)", "correct": true },
+      { "text": "Big Blind", "correct": false },
+      { "text": "Button ohne Blind – der Gegner zahlt Small und Big Blind", "correct": false },
+      { "text": "Small Blind, der Button geht an den Gegner", "correct": false }
+    ],
+    "explanation": "Im Heads-up zahlt der Button den Small Blind, der Gegner den Big Blind. Deshalb handelt der Button vor dem Flop zuerst und ab dem Flop zuletzt. Dass der Gegner beide Blinds zahlt, gibt es nicht – jeder Spieler zahlt genau einen Blind.",
+    "tip": "Beim Übergang von drei auf zwei Spieler den Button kurz kontrollieren: Niemand darf zweimal hintereinander den Big Blind auslassen.",
+    "tags": ["ablauf", "heads-up", "blinds"]
+  },
+  {
+    "id": "01-012", "chapter": 1, "stoff": "grund", "points": 4, "type": "number",
+    "question": "A ist mit 200 All-in, B mit 500 All-in, C hat 3.000 und callt. Wie groß ist der Side-Pot, um den nur B und C spielen (ohne Blinds)?",
+    "answer": 600, "tolerance": 0,
+    "explanation": "Hauptpot: Jeder bringt 200 ein, also 3 × 200 = 600 – den kann A gewinnen. Von B und C kommen darüber hinaus je 300 (500 − 200) in den Side-Pot: 2 × 300 = 600. C muss insgesamt nur 500 einsetzen, weil niemand mehr gegen ihn setzen kann.",
+    "tags": ["side-pot", "all-in"]
+  },
+  {
+    "id": "01-013", "chapter": 1, "stoff": "grund", "points": 3, "type": "number",
+    "question": "Ein Pot von 1.025 wird zwischen zwei Gewinnern geteilt, der kleinste Chip am Tisch ist 25. Wie viel bekommt nach TDA-Regel der Gewinner, der dem Button links am nächsten sitzt?",
+    "answer": 525, "tolerance": 0,
+    "explanation": "1.025 sind 41 Chips à 25; jeder Gewinner bekommt 20 Chips = 500. Der übrige ungerade Chip (25) geht an den ersten Gewinner links vom Button, der also 525 erhält.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen.",
+    "tags": ["split", "ungerader-chip", "tda"]
+  },
+  {
+    "id": "01-014", "chapter": 1, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Blinds 50/100. UTG geht mit 600 All-in, der Button (5.000 Chips) callt, beide Blinds folden. Wie viele Chips liegen jetzt insgesamt im Pot?",
+    "answer": 1350, "tolerance": 0,
+    "explanation": "Im Pot liegen die beiden Einsätze (2 × 600 = 1.200) plus die Blinds, die beim Folden im Pot bleiben (50 + 100). Zusammen sind das 1.350. Ein Side-Pot entsteht nicht, weil nur zwei Spieler beteiligt sind und der Button nur 600 bringen muss.",
+    "tags": ["side-pot", "all-in", "blinds"]
+  },
+  {
+    "id": "01-015", "chapter": 1, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Showdown am River. Wer gewinnt?",
+    "cards": { "board": ["5c", "6d", "7h", "8s", "9c"], "villain": [["Ah", "Ad"], ["Kc", "Kh"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": false, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": true, "result": "split" }
+    ],
+    "explanation": "Das Board ist selbst eine Straße von der Fünf bis zur Neun – die beste Hand für beide Spieler. Die Paare auf der Hand spielen keine Rolle, weil eine Straße höher ist als ein Paar. „Das Board spielt“, also wird geteilt.",
+    "tip": "Bei Straße oder Flush auf dem Board zuerst prüfen, ob jemand sie mit einer eigenen Karte verbessert.",
+    "tags": ["showdown", "board-plays", "split"]
+  },
+  {
+    "id": "01-016", "chapter": 1, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Spieler 1 ist mit dem kleinsten Stack All-in, Spieler 2 und 3 haben zusätzlich einen Side-Pot gebildet. Wer gewinnt den Hauptpot?",
+    "cards": { "board": ["2c", "7d", "9h", "Jc", "4s"], "villain": [["As", "Ah"], ["Kd", "Kh"], ["Qs", "Qd"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": true, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Spieler 3", "correct": false, "result": 3 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Um den Hauptpot spielen alle drei, und die Asse von Spieler 1 sind die beste Hand. Den Side-Pot kann Spieler 1 nicht gewinnen – den bekommt Spieler 2 mit den Königen. Häufiger Fehler: dem All-in-Spieler auch den Side-Pot zuzuschieben.",
+    "tip": "Pots immer getrennt abrechnen: zuerst den Side-Pot, dann den Hauptpot.",
+    "tags": ["showdown", "side-pot", "all-in"]
+  },
+  {
+    "id": "01-017", "chapter": 1, "stoff": "grund", "points": 5, "showdownError": true, "type": "multi",
+    "question": "Showdown am River. Kreuze alle Spieler an, die (mit-)gewinnen.",
+    "cards": { "board": ["Ac", "Kd", "9h", "5s", "2c"], "villain": [["Ah", "3d"], ["As", "3h"], ["Kc", "Qh"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": true, "result": 1 },
+      { "text": "Spieler 2", "correct": true, "result": 2 },
+      { "text": "Spieler 3", "correct": false, "result": 3 }
+    ],
+    "explanation": "Spieler 1 und 2 haben beide ein Paar Asse mit den Beikarten K-9-5 vom Board – ihre Dreien spielen nicht mit, weil nur die besten fünf Karten zählen. Sie teilen sich den Pot. Spieler 3 hat nur ein Paar Könige.",
+    "tags": ["showdown", "split", "kicker"]
+  },
+  {
+    "id": "01-018", "chapter": 1, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Aussagen zu Blinds und Button sind richtig?",
+    "answers": [
+      { "text": "Der Button wandert nach jeder Hand im Uhrzeigersinn weiter", "correct": true },
+      { "text": "Der Small Blind sitzt direkt links vom Button", "correct": true },
+      { "text": "Die Blinds sind Pflichteinsätze, die vor dem Austeilen gesetzt werden", "correct": true },
+      { "text": "Der Spieler am Button zahlt (außer heads-up) den Big Blind", "correct": false }
+    ],
+    "explanation": "Die Blinds sorgen dafür, dass in jeder Hand schon etwas im Pot liegt. Small Blind und Big Blind sitzen links vom Button und rücken mit ihm jede Hand einen Platz weiter. Der Button selbst zahlt am vollen Tisch keinen Blind – nur heads-up ist er zugleich Small Blind.",
+    "tags": ["ablauf", "blinds"]
+  },
+  {
+    "id": "01-019", "chapter": 1, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "In welchen Fällen liegt nach TDA-Regel ein Misdeal vor (die Hand wird neu gegeben)? Noch hat niemand gehandelt.",
+    "answers": [
+      { "text": "Die erste oder zweite ausgeteilte Karte der Hand liegt durch einen Fehler des Gebers offen", "correct": true },
+      { "text": "Ein Platz, der Karten bekommen müsste, wurde beim Austeilen übergangen", "correct": true },
+      { "text": "Ein Spieler deckt seine eigene Karte versehentlich auf", "correct": false },
+      { "text": "Ein Spieler findet seine Starthand zu schlecht und verlangt neue Karten", "correct": false }
+    ],
+    "explanation": "Ein Misdeal liegt bei Fehlern des Gebers vor, etwa einer früh offen ausgeteilten Karte oder einem übergangenen Platz. Zeigt ein Spieler seine Karte selbst, ist das sein Problem – die Hand läuft weiter. Hat schon „wesentliche Aktion“ stattgefunden, wird nach TDA in der Regel nicht mehr neu gegeben.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen.",
+    "tags": ["misdeal", "tda"]
+  },
+  {
+    "id": "01-020", "chapter": 1, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Aussagen zum Showdown sind richtig?",
+    "answers": [
+      { "text": "„Karten sprechen“: Gewertet wird die gezeigte Hand, nicht die Ansage", "correct": true },
+      { "text": "Wer den Pot gewinnen will, muss beide Karten offen zeigen", "correct": true },
+      { "text": "Wer sieht, dass er verloren hat, darf seine Karten verdeckt abwerfen", "correct": true },
+      { "text": "Wer seine Hand falsch ansagt, verliert automatisch den Pot", "correct": false }
+    ],
+    "explanation": "Nach TDA gilt „Karten sprechen“: Der Dealer liest die offen liegenden Karten, eine falsche Ansage ändert das Ergebnis nicht (absichtlich falsches Ansagen kann aber bestraft werden). Um den Pot zu bekommen, müssen alle Karten offen auf dem Tisch liegen. Wer verloren hat, darf mucken.",
+    "tags": ["showdown", "tda"]
+  },
+  {
+    "id": "01-021", "chapter": 1, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Ein Spieler scheidet aus, sein Platz bleibt leer. Was gilt im Turnier nach der TDA-Regel „Dead Button“?",
+    "answers": [
+      { "text": "Der Big Blind rückt in jeder Hand genau einen Spieler weiter", "correct": true },
+      { "text": "Der Button kann für eine Hand vor einem leeren Platz liegen", "correct": true },
+      { "text": "Der Button springt immer zum nächsten Spieler, auch wenn dadurch jemand den Big Blind überspringt", "correct": false },
+      { "text": "Wer neben dem leeren Platz sitzt, zahlt in der nächsten Hand beide Blinds", "correct": false }
+    ],
+    "explanation": "Beim Dead Button ist der Big Blind maßgeblich: Er geht jede Hand genau einen Spieler weiter, damit niemand einen Big Blind auslässt oder doppelt zahlt. Button und Small Blind richten sich danach – deshalb kann der Button auch einmal vor einem leeren Platz liegen. Niemand zahlt zwei Blinds in einer Hand.",
+    "houseRuleNote": "Am Heimtisch wird der Button oft einfach zum nächsten Spieler weitergegeben – vorher absprechen.",
+    "tags": ["dead-button", "blinds", "tda"]
+  },
+  {
+    "id": "01-022", "chapter": 1, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Ein Spieler ist All-in und gecallt, weitere Einsätze sind nicht mehr möglich – es fehlen aber noch Turn und River. Was gilt nach TDA-Regel?",
+    "answers": [
+      { "text": "Alle beteiligten Hände werden sofort offen aufgedeckt, dann kommen Turn und River", "correct": true },
+      { "text": "Die Karten bleiben verdeckt, bis der River liegt", "correct": false },
+      { "text": "Nur der All-in-Spieler muss seine Karten zeigen", "correct": false },
+      { "text": "Die Spieler dürfen wählen, ob sie ihre Karten zeigen", "correct": false }
+    ],
+    "explanation": "Sobald ein Spieler All-in ist und keine Setzrunde mehr folgen kann, werden nach TDA alle beteiligten Hände offen aufgedeckt, bevor die restlichen Karten kommen. So kann niemand mehr unbemerkt aufgeben oder mit dem Gegner zusammenarbeiten. Dass nur der All-in-Spieler zeigt, ist ein häufiger Irrtum.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen.",
+    "tags": ["showdown", "all-in", "tda"]
   }
 ]
