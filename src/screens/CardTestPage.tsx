@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { type Card, cardIndex, cardsToString, createRng, fullDeck, shuffledDeck } from '../engine/cards';
 import { describeHand, determineWinners, handClassNameDe } from '../engine/evaluator';
 import { type IndexStyle, PlayingCard } from '../components/PlayingCard';
+import { navigate } from '../router';
 
 /**
  * Testseite Phase 1: zufälliges Board mit zwei Händen, Gewinner und gewertete fünf Karten.
@@ -48,6 +49,9 @@ export function CardTestPage() {
   return (
     <div className="page">
       <header className="page-header">
+        <button type="button" className="link-btn" onClick={() => navigate('/')}>
+          ← Start
+        </button>
         <h1>Der Pokerschein</h1>
         <p className="subtitle">Phase 1 · Kartentest: Wer gewinnt?</p>
       </header>

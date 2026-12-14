@@ -1,0 +1,272 @@
+[
+  {
+    "id": "03-001",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 3,
+    "type": "number",
+    "question": "Wie viele verschiedene Starthand-Kombinationen (zwei Karten) gibt es?",
+    "answer": 1326,
+    "tolerance": 0,
+    "explanation": "52 × 51 ÷ 2 = 1.326. Strategisch unterscheidet man nur 169 Starthände (13 Paare, 78 suited, 78 offsuit).",
+    "tags": [
+      "kombinatorik"
+    ]
+  },
+  {
+    "id": "03-002",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 3,
+    "type": "multi",
+    "question": "Wie viele Kombinationen gibt es für …?",
+    "answers": [
+      {
+        "text": "ein bestimmtes Pocket Pair (z. B. A-A): 6",
+        "correct": true
+      },
+      {
+        "text": "eine bestimmte suited Hand (z. B. A-K suited): 4",
+        "correct": true
+      },
+      {
+        "text": "eine bestimmte offsuit Hand (z. B. A-K offsuit): 16",
+        "correct": false
+      },
+      {
+        "text": "A-K insgesamt (suited + offsuit): 16",
+        "correct": true
+      }
+    ],
+    "explanation": "Ein Paar: 4 × 3 ÷ 2 = 6 Kombinationen. A-K: 4 × 4 = 16, davon 4 suited (eine je Farbe) und 12 offsuit. Der häufige Fehler ist, die 16 nur den offsuit-Händen zuzuschreiben.",
+    "tags": [
+      "kombinatorik"
+    ]
+  },
+  {
+    "id": "03-003",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 3,
+    "type": "single",
+    "question": "Wie oft bekommt man ungefähr Pocket Aces?",
+    "answers": [
+      {
+        "text": "Etwa jede 50. Hand",
+        "correct": false
+      },
+      {
+        "text": "Etwa jede 100. Hand",
+        "correct": false
+      },
+      {
+        "text": "Etwa jede 221. Hand",
+        "correct": true
+      },
+      {
+        "text": "Etwa jede 1.000. Hand",
+        "correct": false
+      }
+    ],
+    "explanation": "Es gibt 6 Kombinationen für A-A unter 1.326 möglichen Starthänden: 1.326 ÷ 6 = 221. Das gilt für jedes bestimmte Paar, nicht nur für Asse.",
+    "tags": [
+      "kombinatorik",
+      "wahrscheinlichkeit"
+    ]
+  },
+  {
+    "id": "03-004",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 3,
+    "type": "single",
+    "question": "Du hältst ein Pocket Pair. Wie wahrscheinlich triffst du auf dem Flop mindestens einen Drilling (Set)?",
+    "answers": [
+      {
+        "text": "Etwa 4 %",
+        "correct": false
+      },
+      {
+        "text": "Etwa 12 % (ca. 1 zu 7,5)",
+        "correct": true
+      },
+      {
+        "text": "Etwa 25 %",
+        "correct": false
+      },
+      {
+        "text": "Etwa 33 %",
+        "correct": false
+      }
+    ],
+    "explanation": "Der genaue Wert liegt bei rund 11,8 %: 1 − (48 über 3) ÷ (50 über 3). Das entspricht einer Gegenquote von etwa 7,5 : 1. Daraus folgt die Faustregel „Set Mining lohnt sich nur, wenn tief genug Chips dahinter stehen“.",
+    "tags": [
+      "wahrscheinlichkeit",
+      "set"
+    ]
+  },
+  {
+    "id": "03-005",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 4,
+    "type": "number",
+    "question": "Du hast nach dem Flop einen Flush-Draw (vier Karten einer Farbe). Wie viele Outs hast du, um den Flush zu vervollständigen?",
+    "answer": 9,
+    "tolerance": 0,
+    "explanation": "13 Karten pro Farbe, vier sind sichtbar → 9 Outs.",
+    "tags": [
+      "outs",
+      "flush-draw"
+    ]
+  },
+  {
+    "id": "03-006",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 4,
+    "type": "single",
+    "question": "Faustregel „Zweier-/Vierer-Regel“: Wie schätzt du am Flop die Wahrscheinlichkeit, bis zum River zu treffen, wenn du alle Karten bis zum River siehst?",
+    "answers": [
+      {
+        "text": "Outs × 2",
+        "correct": false
+      },
+      {
+        "text": "Outs × 4",
+        "correct": true
+      },
+      {
+        "text": "Outs × 10",
+        "correct": false
+      },
+      {
+        "text": "Outs ÷ 2",
+        "correct": false
+      }
+    ],
+    "explanation": "Flop → River: Outs × 4. Nur eine Karte (Flop → Turn oder Turn → River): Outs × 2. Für 9 Outs ergibt das etwa 36 % bzw. 18 % (genau: 35 % bzw. 19,6 %).",
+    "tags": [
+      "outs",
+      "faustregel"
+    ]
+  },
+  {
+    "id": "03-007",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 4,
+    "type": "multi",
+    "question": "Welche Draws haben am Flop 8 Outs?",
+    "answers": [
+      {
+        "text": "Open-Ended Straight Draw (z. B. 7-8 auf 6-9-K)",
+        "correct": true
+      },
+      {
+        "text": "Gutshot (z. B. 7-8 auf 5-9-K)",
+        "correct": false
+      },
+      {
+        "text": "Flush-Draw",
+        "correct": false
+      },
+      {
+        "text": "Double Gutshot (z. B. 9-7 auf J-8-5)",
+        "correct": true
+      }
+    ],
+    "explanation": "Gutshot = 4 Outs, Flush-Draw = 9. Der Double Gutshot hat zwei Lücken mit je vier Karten (hier jede 6 und jede T).",
+    "tags": [
+      "outs",
+      "strassen-draw"
+    ]
+  },
+  {
+    "id": "03-008",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 3,
+    "type": "single",
+    "question": "Preflop All-in: A-A gegen K-K. Wie oft gewinnen die Asse ungefähr?",
+    "answers": [
+      {
+        "text": "50 %",
+        "correct": false
+      },
+      {
+        "text": "65 %",
+        "correct": false
+      },
+      {
+        "text": "82 %",
+        "correct": true
+      },
+      {
+        "text": "95 %",
+        "correct": false
+      }
+    ],
+    "explanation": "Exakt über alle Boards gerechnet gewinnen die Asse je nach Farben 81,1 % bis 82,4 % der Fälle, dazu kommt rund ein halbes Prozent Split. Die Könige brauchen praktisch einen König auf dem Board – das passiert öfter, als man denkt.",
+    "tags": [
+      "equity",
+      "preflop"
+    ]
+  },
+  {
+    "id": "03-009",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 3,
+    "type": "single",
+    "question": "Preflop All-in: Q-Q gegen A-K offsuit. Was trifft zu?",
+    "answers": [
+      {
+        "text": "A-K ist leichter Favorit",
+        "correct": false
+      },
+      {
+        "text": "Q-Q ist leichter Favorit (ca. 57 : 43) – ein „Coinflip“",
+        "correct": true
+      },
+      {
+        "text": "Q-Q ist klarer Favorit (ca. 80 : 20)",
+        "correct": false
+      }
+    ],
+    "explanation": "Exakt gerechnet hat Q-Q je nach Farben 56,4 % bis 57,2 % Equity gegen A-K offsuit. Weil das nah an 50 : 50 liegt, nennt man ein Paar gegen zwei höhere Karten „Coinflip“. Klarer Favorit wäre das Paar nur gegen kleinere Karten.",
+    "tags": [
+      "equity",
+      "preflop",
+      "coinflip"
+    ]
+  },
+  {
+    "id": "03-010",
+    "chapter": 3,
+    "stoff": "grund",
+    "points": 3,
+    "type": "single",
+    "question": "Preflop All-in: A-K gegen A-Q offsuit. Was trifft zu?",
+    "answers": [
+      {
+        "text": "Ungefähr ausgeglichen",
+        "correct": false
+      },
+      {
+        "text": "A-K ist etwa 3 : 1 Favorit, weil A-Q „dominiert“ ist",
+        "correct": true
+      },
+      {
+        "text": "A-Q ist Favorit, weil es mehr Straßenmöglichkeiten hat",
+        "correct": false
+      }
+    ],
+    "explanation": "Beide teilen sich das Ass, also entscheidet meist der Kicker: König schlägt Dame. Exakt gerechnet hat A-K gegen A-Q offsuit je nach Farben 74 % bis 75,6 % Equity, also ungefähr 3 : 1. Ist A-Q suited, sinkt der Vorsprung auf bis zu knapp 70 : 30 – dominiert bleibt A-Q trotzdem.",
+    "tags": [
+      "equity",
+      "preflop",
+      "dominanz"
+    ]
+  }
+]

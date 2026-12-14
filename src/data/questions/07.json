@@ -1,0 +1,62 @@
+[
+  {
+    "id": "07-001", "chapter": 7, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Was ist eine „Continuation Bet“ (C-Bet)?",
+    "answers": [
+      { "text": "Der Preflop-Raiser setzt am Flop erneut", "correct": true },
+      { "text": "Ein Call, um im Spiel zu bleiben", "correct": false },
+      { "text": "Ein Einsatz am River nach drei Checks", "correct": false },
+      { "text": "Ein Einsatz außerhalb der Reihe", "correct": false }
+    ],
+    "explanation": "Wer vor dem Flop erhöht hat, „setzt fort“, indem er am Flop wieder setzt – egal ob er getroffen hat. Das funktioniert, weil der Gegner den Flop meist ebenfalls verfehlt.",
+    "tags": ["c-bet", "postflop"]
+  },
+  {
+    "id": "07-002", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Flops gelten als „nass“ (viele mögliche Draws)?",
+    "answers": [
+      { "text": "9h 8h 6c", "cards": ["9h", "8h", "6c"], "correct": true },
+      { "text": "Kd 7c 2s", "cards": ["Kd", "7c", "2s"], "correct": false },
+      { "text": "Js Ts 8d", "cards": ["Js", "Ts", "8d"], "correct": true },
+      { "text": "Ac As 4d", "cards": ["Ac", "As", "4d"], "correct": false }
+    ],
+    "explanation": "Verbundene und farbgleiche Boards geben vielen Händen Straßen- und Flush-Draws. K-7-2 in drei Farben ist das klassische trockene Board.",
+    "tags": ["board-textur"]
+  },
+  {
+    "id": "07-003", "chapter": 7, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Was ist ein Semi-Bluff?",
+    "answers": [
+      { "text": "Ein halb so großer Bluff", "correct": false },
+      { "text": "Ein Einsatz mit einer aktuell schwachen Hand, die sich noch stark verbessern kann (z. B. Flush-Draw)", "correct": true },
+      { "text": "Ein Bluff, den man aufdeckt", "correct": false },
+      { "text": "Ein Call mit der zweitbesten Hand", "correct": false }
+    ],
+    "explanation": "Ein Semi-Bluff gewinnt auf zwei Wegen: Entweder der Gegner foldet sofort, oder du triffst deinen Draw später doch noch. Mit der Einsatzgröße hat der Begriff nichts zu tun.",
+    "tags": ["bluff", "draw"]
+  },
+  {
+    "id": "07-004", "chapter": 7, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Warum setzt man mit einer starken Hand (Value Bet)?",
+    "answers": [
+      { "text": "Um von schlechteren Händen bezahlt zu werden", "correct": true },
+      { "text": "Damit alle Gegner folden", "correct": false },
+      { "text": "Um den Pot klein zu halten", "correct": false }
+    ],
+    "explanation": "Eine Value Bet soll Chips von schlechteren Händen einsammeln, die callen. Wenn alle folden, gewinnt man mit der starken Hand nur den kleinen Pot – genau das will man bei einer Value Bet nicht.",
+    "tags": ["value-bet"]
+  },
+  {
+    "id": "07-005", "chapter": 7, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Gegen viele Freizeitspieler, die zu oft callen („Calling Stations“), gilt:",
+    "answers": [
+      { "text": "Mehr und größer für Value setzen", "correct": true },
+      { "text": "Mehr bluffen", "correct": false },
+      { "text": "Weniger bluffen", "correct": true },
+      { "text": "Mit starken Händen slowplayen", "correct": false }
+    ],
+    "explanation": "Wer zu oft callt, bezahlt deine guten Hände, foldet aber selten auf Bluffs. Deshalb in der Regel mit starken Händen selbst setzen statt slowplayen – der Gegner setzt meist nicht für dich.",
+    "tip": "Am Heimabend die typische Strategie: wenig bluffen, gute Hände konsequent ausspielen.",
+    "tags": ["gegner-anpassung", "faustregel"]
+  }
+]

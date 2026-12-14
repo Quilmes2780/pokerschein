@@ -1,0 +1,26 @@
+[
+  {
+    "id": "11-001", "chapter": 11, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Was ist ein „Slow Roll“?",
+    "answers": [
+      { "text": "Langsames Austeilen", "correct": false },
+      { "text": "Mit der sicher besten Hand im Showdown absichtlich lange zögern, bevor man aufdeckt – gilt als grob unhöflich", "correct": true },
+      { "text": "Eine Strategie, den Pot klein zu halten", "correct": false }
+    ],
+    "explanation": "Beim Slow Roll lässt man den Gegner glauben, er habe gewonnen, obwohl man die bessere Hand sicher hat. Das gilt als eine der größten Unhöflichkeiten am Pokertisch.",
+    "tip": "Mit der besten Hand im Showdown einfach zügig aufdecken.",
+    "tags": ["etikette", "showdown"]
+  },
+  {
+    "id": "11-002", "chapter": 11, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Was gehört zu gutem Benehmen am Pokertisch?",
+    "answers": [
+      { "text": "Erst handeln, wenn man an der Reihe ist", "correct": true },
+      { "text": "Chips vor sich setzen, statt sie in den Pot zu werfen („Splashing“)", "correct": true },
+      { "text": "Mitspielern während einer Hand Tipps geben", "correct": false },
+      { "text": "Die eigenen Karten schützen (z. B. Chip darauflegen)", "correct": true }
+    ],
+    "explanation": "Handeln außerhalb der Reihe verrät Informationen, und in den Pot geworfene Chips lassen sich nicht mehr nachzählen. Tipps während einer Hand sind tabu, weil es „eine Person pro Hand“ heißt. Geschützte Karten können nicht versehentlich eingesammelt werden.",
+    "tags": ["etikette"]
+  }
+]

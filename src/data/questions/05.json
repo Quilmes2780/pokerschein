@@ -1,0 +1,51 @@
+[
+  {
+    "id": "05-001", "chapter": 5, "stoff": "grund", "points": 3, "type": "table",
+    "question": "Tisch mit 9 Spielern. Wie heißt der markierte Sitz direkt rechts vom Button?",
+    "table": { "seats": 9, "button": 6, "hero": 5, "ask": "position" },
+    "answers": [
+      { "text": "Under the Gun", "correct": false },
+      { "text": "Hijack", "correct": false },
+      { "text": "Cutoff", "correct": true },
+      { "text": "Lojack", "correct": false }
+    ],
+    "explanation": "Positionen bei 9 Spielern, im Uhrzeigersinn ab dem Small Blind: SB · BB · UTG · UTG+1 · UTG+2 · Lojack · Hijack · Cutoff · Button. Der Cutoff ist die zweitbeste Position, weil nach ihm nur noch der Button handelt.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-002", "chapter": 5, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Warum ist der Button die beste Position?",
+    "answers": [
+      { "text": "Er zahlt keine Blinds", "correct": false },
+      { "text": "Er handelt ab dem Flop in jeder Setzrunde zuletzt und hat dadurch die meisten Informationen", "correct": true },
+      { "text": "Er bekommt statistisch bessere Karten", "correct": false },
+      { "text": "Er darf zuerst ansagen", "correct": false }
+    ],
+    "explanation": "Wer zuletzt handelt, sieht vorher, was alle anderen getan haben, und kann darauf reagieren. Dass der Button in dieser Hand keinen Blind zahlt, ist ein Nebeneffekt – jeder Spieler zahlt die Blinds reihum gleich oft.",
+    "tags": ["position"]
+  },
+  {
+    "id": "05-003", "chapter": 5, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Faustregeln gelten preflop für Turniere?",
+    "answers": [
+      { "text": "In früher Position nur mit starken Händen eröffnen", "correct": true },
+      { "text": "Spät (Cutoff, Button) können deutlich mehr Hände eröffnet werden", "correct": true },
+      { "text": "Limpen (nur den Big Blind mitgehen) ist die beste Standarderöffnung", "correct": false },
+      { "text": "Wer als Erster ins Spiel kommt, sollte eher erhöhen als limpen", "correct": true }
+    ],
+    "explanation": "In früher Position sitzen noch viele Spieler hinter dir, die bessere Hände haben können – deshalb in der Regel nur starke Hände spielen. Spät sind weniger Gegner übrig, also lohnen sich mehr Hände. Eine Erhöhung kann den Pot sofort gewinnen, ein Limp nicht – daher gilt meist „raise or fold“ als erster Spieler.",
+    "tags": ["preflop", "faustregel"]
+  },
+  {
+    "id": "05-004", "chapter": 5, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Was ist eine „3-Bet“?",
+    "answers": [
+      { "text": "Drei Spieler setzen in derselben Runde", "correct": false },
+      { "text": "Die erste Re-Raise auf eine Eröffnungserhöhung (vor dem Flop zählt der Big Blind als erster „Bet“)", "correct": true },
+      { "text": "Ein Einsatz von dreimal dem Pot", "correct": false },
+      { "text": "Ein Bluff über drei Straßen", "correct": false }
+    ],
+    "explanation": "Gezählt werden die Einsätze einer Runde: Der Big Blind ist der erste, die Eröffnungserhöhung der zweite, die Re-Raise darauf der dritte – die 3-Bet. Mit der Größe des Einsatzes hat der Name nichts zu tun.",
+    "tags": ["preflop", "begriffe"]
+  }
+]

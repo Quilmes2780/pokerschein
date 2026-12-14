@@ -1,0 +1,24 @@
+[
+  {
+    "id": "09-001", "chapter": 9, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Final Table, 5 Spieler, große Preisgeldsprünge. Du hast einen mittleren Stack, zwei Spieler haben unter 5 BB. Was ist meist richtig?",
+    "answers": [
+      { "text": "Jedes All-in der Shortstacks mit mittelmäßigen Händen callen", "correct": false },
+      { "text": "Vorsichtig bleiben und die kurzen Stacks möglichst zuerst ausscheiden lassen – jeder Ausfall erhöht dein sicheres Preisgeld", "correct": true },
+      { "text": "Selbst All-in gehen, um die Shortstacks unter Druck zu setzen, egal mit welcher Hand", "correct": false }
+    ],
+    "explanation": "Solange die Shortstacks kurz vor dem Ausscheiden stehen, steigst du ohne Risiko in der Auszahlung. Ein riskantes Duell mit mittelmäßiger Hand kann dich selbst den Preissprung kosten. Das ist eine Faustregel (ICM) – mit sehr starken Händen callt man natürlich trotzdem.",
+    "tags": ["final-table", "icm"]
+  },
+  {
+    "id": "09-002", "chapter": 9, "stoff": "klasseT", "points": 3, "type": "single",
+    "question": "Was ändert sich im Heads-up gegenüber einem vollen Tisch?",
+    "answers": [
+      { "text": "Man spielt deutlich mehr Hände und aggressiver, weil man in jeder Runde einen Blind zahlt", "correct": true },
+      { "text": "Man spielt nur noch Premiumhände", "correct": false },
+      { "text": "Die Handwertigkeiten ändern sich", "correct": false }
+    ],
+    "explanation": "Im Heads-up zahlst du in jeder Hand einen Blind – wer nur auf Premiumhände wartet, wird ausgeblindet. Außerdem hat der Gegner meist auch nichts Besonderes, daher gewinnen schon mittlere Hände oft. Die Handwertigkeiten bleiben gleich, nur ihr relativer Wert steigt.",
+    "tags": ["heads-up"]
+  }
+]

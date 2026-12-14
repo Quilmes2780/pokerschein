@@ -1,0 +1,100 @@
+[
+  {
+    "id": "01-001", "chapter": 1, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Wer setzt vor dem Flop als Erster?",
+    "answers": [
+      { "text": "Der Spieler auf dem Button", "correct": false },
+      { "text": "Der Small Blind", "correct": false },
+      { "text": "Der Spieler links vom Big Blind („Under the Gun“)", "correct": true },
+      { "text": "Der Big Blind", "correct": false }
+    ],
+    "explanation": "Vor dem Flop haben die Blinds schon gesetzt, daher beginnt der Spieler links vom Big Blind. Ab dem Flop beginnt der erste noch aktive Spieler links vom Button.",
+    "tags": ["ablauf", "blinds"]
+  },
+  {
+    "id": "01-002", "chapter": 1, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Wer handelt ab dem Flop zuletzt?",
+    "answers": [
+      { "text": "Der Button bzw. der aktive Spieler, der dem Button am nächsten ist (rechts davon)", "correct": true },
+      { "text": "Der Big Blind", "correct": false },
+      { "text": "Der Spieler, der vor dem Flop zuletzt erhöht hat", "correct": false },
+      { "text": "Immer der Small Blind", "correct": false }
+    ],
+    "explanation": "Ab dem Flop wird links vom Button begonnen, der Button handelt also zuletzt. Hat der Button gefoldet, ist der nächste aktive Spieler rechts von ihm der Letzte. Der Big Blind handelt nur vor dem Flop zuletzt – ein häufiger Irrtum.",
+    "tags": ["ablauf", "position"]
+  },
+  {
+    "id": "01-003", "chapter": 1, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Heads-up (nur noch zwei Spieler): Wer zahlt den Small Blind?",
+    "answers": [
+      { "text": "Der Spieler auf dem Button", "correct": true },
+      { "text": "Der Spieler, der nicht am Button sitzt", "correct": false },
+      { "text": "Beide zahlen den Big Blind", "correct": false }
+    ],
+    "explanation": "Im Heads-up ist der Button zugleich Small Blind. Er handelt vor dem Flop zuerst, ab dem Flop zuletzt.",
+    "tip": "Diese Sonderregel wird beim Heads-up am Ende eures Turniers gern vergessen – einmal laut ansagen hilft.",
+    "tags": ["ablauf", "heads-up"]
+  },
+  {
+    "id": "01-004", "chapter": 1, "stoff": "grund", "points": 3, "type": "multi",
+    "question": "Welche Aussagen zu den Setzrunden sind richtig?",
+    "answers": [
+      { "text": "Es gibt bis zu vier Setzrunden: Preflop, Flop, Turn, River", "correct": true },
+      { "text": "Der Flop besteht aus drei Gemeinschaftskarten", "correct": true },
+      { "text": "Turn und River bestehen jeweils aus zwei Karten", "correct": false },
+      { "text": "Jeder Spieler bekommt genau zwei verdeckte Karten", "correct": true }
+    ],
+    "explanation": "Nach den zwei verdeckten Karten pro Spieler folgen Flop (drei Karten), Turn (eine Karte) und River (eine Karte), jeweils mit einer Setzrunde. Turn und River sind also je nur eine Karte – zusammen mit dem Flop ergibt das fünf Gemeinschaftskarten.",
+    "tags": ["ablauf"]
+  },
+  {
+    "id": "01-005", "chapter": 1, "stoff": "grund", "points": 4, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["Ks", "Kh", "Kd", "Qc", "Qs"], "villain": [["Ah", "2c"], ["7d", "7h"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": false, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": true, "result": "split" }
+    ],
+    "explanation": "Das Board selbst ist ein Full House (Könige voller Damen). Keine Hand verbessert das – die Siebenen ergeben nur K-K-K-7-7, das ist schlechter als K-K-K-Q-Q. Beide spielen das Board.",
+    "tags": ["showdown", "board-plays", "split"]
+  },
+  {
+    "id": "01-006", "chapter": 1, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Ein Pot kann nicht gleichmäßig geteilt werden. Wer erhält bei zwei Gewinnern den übrig bleibenden Chip (nach TDA-Regel)?",
+    "answers": [
+      { "text": "Der erste Gewinner links vom Button", "correct": true },
+      { "text": "Der Gewinner mit dem größeren Stack", "correct": false },
+      { "text": "Der Dealer behält ihn", "correct": false },
+      { "text": "Er bleibt im Pot für die nächste Hand", "correct": false }
+    ],
+    "explanation": "Nach TDA-Regel bekommt der erste Gewinner links vom Button den ungeraden Chip. Stackgröße spielt keine Rolle, und Chips bleiben nicht für die nächste Hand liegen.",
+    "houseRuleNote": "Am Heimtisch oft anders – vorher absprechen.",
+    "tags": ["split", "tda"]
+  },
+  {
+    "id": "01-007", "chapter": 1, "stoff": "grund", "points": 4, "type": "single",
+    "question": "A ist mit 500 All-in, B und C haben je 2.000 und gehen mit. Wie viel liegt im Hauptpot (ohne Blinds)?",
+    "answers": [
+      { "text": "500", "correct": false },
+      { "text": "1.000", "correct": false },
+      { "text": "1.500", "correct": true },
+      { "text": "4.500", "correct": false }
+    ],
+    "explanation": "A kann von jedem Gegner nur so viel gewinnen, wie er selbst eingesetzt hat: 3 × 500 = 1.500. Alles, was B und C darüber hinaus setzen, geht in einen Side-Pot, den nur B oder C gewinnen kann.",
+    "tags": ["side-pot", "all-in"]
+  },
+  {
+    "id": "01-008", "chapter": 1, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Am River wird gesetzt und gecallt. Wer muss seine Karten nach TDA-Regel zuerst zeigen?",
+    "answers": [
+      { "text": "Der Spieler, der in der letzten Setzrunde zuletzt aggressiv war (gesetzt/erhöht hat)", "correct": true },
+      { "text": "Immer der Spieler links vom Button", "correct": false },
+      { "text": "Der Spieler, der gecallt hat", "correct": false },
+      { "text": "Wer zuerst möchte", "correct": false }
+    ],
+    "explanation": "Wer in der letzten Setzrunde zuletzt gesetzt oder erhöht hat, zeigt zuerst. Ohne Einsatz in der letzten Runde zeigt der erste Spieler links vom Button zuerst.",
+    "houseRuleNote": "Am Heimtisch wird das oft lockerer gehandhabt – vorher klären.",
+    "tags": ["showdown", "tda"]
+  }
+]

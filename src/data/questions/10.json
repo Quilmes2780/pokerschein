@@ -1,0 +1,26 @@
+[
+  {
+    "id": "10-001", "chapter": 10, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Was bedeutet „Tilt“?",
+    "answers": [
+      { "text": "Durch Frust oder Ärger (z. B. nach einem Bad Beat) schlechtere, emotionale Entscheidungen treffen", "correct": true },
+      { "text": "Die Karten schräg halten", "correct": false },
+      { "text": "Ein absichtlich langsames Aufdecken", "correct": false }
+    ],
+    "explanation": "Tilt ist ein Zustand, in dem Gefühle die Entscheidungen bestimmen – meist nach einer unglücklichen Hand. Typisch sind zu viele, zu lockere Calls und Bluffs.",
+    "tip": "Nach einem Bad Beat lieber eine Runde bewusst ruhig spielen oder kurz aufstehen.",
+    "tags": ["tilt", "psychologie"]
+  },
+  {
+    "id": "10-002", "chapter": 10, "stoff": "grund", "points": 2, "type": "multi",
+    "question": "Welche Aussagen zu Tells sind sinnvoll?",
+    "answers": [
+      { "text": "Tells sind bei Freizeitspielern zuverlässiger als bei Profis", "correct": true },
+      { "text": "Wichtiger als ein einzelnes Signal ist eine Abweichung vom gewohnten Verhalten eines Spielers", "correct": true },
+      { "text": "Wer zittert, blufft immer", "correct": false },
+      { "text": "Das eigene Verhalten sollte möglichst gleichförmig sein, egal welche Karten man hat", "correct": true }
+    ],
+    "explanation": "Freizeitspieler kontrollieren ihr Verhalten meist weniger als Profis. Einzelne Signale sind unsicher – zittern kann auch Aufregung über eine sehr starke Hand sein. Achte deshalb auf Veränderungen gegenüber dem gewohnten Verhalten und bleib selbst gleichförmig.",
+    "tags": ["tells", "psychologie"]
+  }
+]

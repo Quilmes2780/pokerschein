@@ -1,0 +1,57 @@
+[
+  {
+    "id": "04-001", "chapter": 4, "stoff": "grund", "points": 5, "showdownError": true, "type": "number",
+    "question": "Blinds 50/100. Spieler A erhöht auf 300. Auf welchen Betrag muss Spieler B mindestens erhöhen (Re-Raise)?",
+    "answer": 500, "tolerance": 0,
+    "explanation": "Eine Erhöhung muss mindestens so groß sein wie die vorherige Erhöhung in dieser Runde. A hat um 200 erhöht (von 100 auf 300), also muss B auf mindestens 300 + 200 = 500 gehen.",
+    "tip": "Häufiger Fehler: „Verdoppeln“ auf 600 ist zwar erlaubt, aber nicht das Minimum.",
+    "tags": ["mindest-raise"]
+  },
+  {
+    "id": "04-002", "chapter": 4, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Blinds 100/200. Du legst wortlos einen einzelnen 1.000er-Chip vor dich, ohne etwas zu sagen. Wie wird das nach TDA-Regel gewertet?",
+    "answers": [
+      { "text": "Als Erhöhung auf 1.000", "correct": false },
+      { "text": "Als Call (Mitgehen)", "correct": true },
+      { "text": "Als ungültige Aktion, die wiederholt werden muss", "correct": false }
+    ],
+    "explanation": "Ein einzelner übergroßer Chip ohne Ansage gilt als Call. Wer erhöhen will, sagt „Raise“ bzw. den Betrag an, bevor der Chip die Linie überquert.",
+    "tags": ["ein-chip-regel", "tda"]
+  },
+  {
+    "id": "04-003", "chapter": 4, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Was ist ein „String Bet“?",
+    "answers": [
+      { "text": "Ein Einsatz in mehreren Farben", "correct": false },
+      { "text": "Chips werden ohne vorherige Ansage in mehreren Bewegungen nachgeschoben – das ist nicht erlaubt", "correct": true },
+      { "text": "Eine Serie von Value Bets über drei Straßen", "correct": false },
+      { "text": "Ein erlaubter Trick, um Gegner zu verunsichern", "correct": false }
+    ],
+    "explanation": "Wer ohne Ansage erst einen Teil setzt und dann nachlegt, könnte dabei die Reaktion der Gegner abwarten – deshalb ist das verboten. Gewertet wird dann nur die erste Bewegung bzw. ein Call. Ansagen oder alle Chips in einer Bewegung setzen vermeidet das Problem.",
+    "tags": ["string-bet", "tda"]
+  },
+  {
+    "id": "04-004", "chapter": 4, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Aussagen sind richtig?",
+    "answers": [
+      { "text": "Eine klare verbale Ansage („Raise auf 600“) ist bindend", "correct": true },
+      { "text": "Wer außerhalb der Reihe handelt, kann an seine Ansage gebunden werden, wenn sich die Situation bis zu ihm nicht ändert", "correct": true },
+      { "text": "Wer „Check“ sagt, darf es sich anders überlegen, solange noch keine Chips bewegt wurden", "correct": false },
+      { "text": "Man sollte am Tisch nie über eine laufende Hand sprechen, an der man nicht beteiligt ist", "correct": true }
+    ],
+    "explanation": "Verbale Ansagen sind bindend – auch ein „Check“, das man nicht zurücknehmen kann. Eine Aktion außerhalb der Reihe bleibt nach TDA bindend, solange sich bis zum Spieler nichts ändert (kein Bet oder Raise davor). Kommentare zu einer laufenden Hand beeinflussen das Spiel und sind tabu.",
+    "tags": ["ansagen", "tda"]
+  },
+  {
+    "id": "04-005", "chapter": 4, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Blinds 100/200. A erhöht auf 600. B (Small Blind) geht mit seinen letzten 800 All-in. C (Big Blind) callt. Darf A jetzt noch einmal erhöhen?",
+    "answers": [
+      { "text": "Ja, eine Erhöhung ist immer möglich", "correct": false },
+      { "text": "Nein – Bs All-in war um nur 200 höher, das ist weniger als eine volle Erhöhung (400), daher wird die Setzrunde für A nicht wieder eröffnet. A kann nur callen oder folden.", "correct": true },
+      { "text": "Nur wenn C einverstanden ist", "correct": false }
+    ],
+    "explanation": "Ein All-in unter einer vollen Mindesterhöhung eröffnet das Setzen für Spieler, die bereits gehandelt haben, nicht neu (TDA). As Erhöhung betrug 400, Bs All-in liegt nur 200 darüber.",
+    "houseRuleNote": "Am Heimtisch ist diese Regel oft unbekannt – gut, sie zu kennen und vorher anzusprechen.",
+    "tags": ["all-in", "mindest-raise", "tda"]
+  }
+]

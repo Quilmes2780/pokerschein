@@ -1,0 +1,35 @@
+[
+  {
+    "id": "12-001", "chapter": 12, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Was sind die „Nuts“?",
+    "answers": [
+      { "text": "Die bestmögliche Hand bei einem bestimmten Board", "correct": true },
+      { "text": "Die schlechteste Starthand (7-2 offsuit)", "correct": false },
+      { "text": "Chips mit dem niedrigsten Wert", "correct": false }
+    ],
+    "explanation": "Wer die Nuts hält, kann bei diesem Board nicht geschlagen werden (höchstens splitten). Welche Hand die Nuts ist, ändert sich mit jeder neuen Boardkarte.",
+    "tags": ["begriffe"]
+  },
+  {
+    "id": "12-002", "chapter": 12, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Unterschied zwischen „Set“ und „Trips“?",
+    "answers": [
+      { "text": "Set = Pocket Pair + eine passende Karte auf dem Board; Trips = eine Karte auf der Hand + ein Paar auf dem Board", "correct": true },
+      { "text": "Beide Begriffe bedeuten exakt dasselbe, auch strategisch", "correct": false },
+      { "text": "Set = drei gleiche auf dem Board", "correct": false }
+    ],
+    "explanation": "Beides ist ein Drilling, aber ein Set ist viel besser versteckt und daher meist wertvoller.",
+    "tags": ["begriffe", "set"]
+  },
+  {
+    "id": "12-003", "chapter": 12, "stoff": "grund", "points": 2, "type": "single",
+    "question": "Was bedeutet „muck“?",
+    "answers": [
+      { "text": "Karten verdeckt wegwerfen bzw. den Stapel abgeworfener Karten", "correct": true },
+      { "text": "Den Pot einsammeln", "correct": false },
+      { "text": "Den Small Blind zahlen", "correct": false }
+    ],
+    "explanation": "„Muck“ ist sowohl der Stapel der abgeworfenen Karten als auch das Abwerfen selbst. Karten, die den Muck berühren, sind in der Regel tot.",
+    "tags": ["begriffe"]
+  }
+]

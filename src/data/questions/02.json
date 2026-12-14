@@ -1,0 +1,119 @@
+[
+  {
+    "id": "02-001", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "order",
+    "question": "Sortiere von stark nach schwach.",
+    "items": ["Full House", "Flush", "Straße", "Drilling", "Zwei Paare"],
+    "explanation": "Die Rangfolge lautet: Full House > Flush > Straße > Drilling > Zwei Paare. Je seltener eine Handklasse ist, desto höher steht sie.",
+    "tip": "Merkhilfe: „Flush schlägt Straße“ – und das Full House steht über beiden.",
+    "tags": ["rangfolge"]
+  },
+  {
+    "id": "02-002", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Welche Hand ist stärker?",
+    "answers": [
+      { "text": "Flush", "correct": true },
+      { "text": "Straße", "correct": false },
+      { "text": "Beide gleich stark", "correct": false }
+    ],
+    "explanation": "Ein Flush schlägt eine Straße, weil er seltener ist: Unter allen Fünferhänden gibt es 5.108 Flushes, aber 10.200 Straßen.",
+    "tags": ["rangfolge"]
+  },
+  {
+    "id": "02-003", "chapter": 2, "stoff": "grund", "points": 4, "type": "multi",
+    "question": "Welche Fünferkombinationen sind Straßen?",
+    "answers": [
+      { "text": "A-2-3-4-5", "correct": true },
+      { "text": "T-J-Q-K-A", "correct": true },
+      { "text": "Q-K-A-2-3", "correct": false },
+      { "text": "5-6-7-8-9", "correct": true }
+    ],
+    "explanation": "Das Ass zählt hoch oder niedrig, aber eine Straße „um die Ecke“ gibt es nicht. A-2-3-4-5 („Wheel“) ist die niedrigste Straße.",
+    "tags": ["strasse", "wheel"]
+  },
+  {
+    "id": "02-004", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["Ah", "7c", "4d", "2s", "9h"], "villain": [["Ad", "Kc"], ["As", "Qh"]] },
+    "answers": [
+      { "text": "Spieler 1 (A-K)", "correct": true, "result": 1 },
+      { "text": "Spieler 2 (A-Q)", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Beide haben ein Ass-Paar. Die beste Fünferhand von Spieler 1 ist A-A-K-9-7, die von Spieler 2 A-A-Q-9-7. Der König als Kicker entscheidet.",
+    "tip": "Bei gleichem Paar immer die nächsthöhere Karte vergleichen – bis zu fünf Karten insgesamt.",
+    "tags": ["kicker", "showdown"]
+  },
+  {
+    "id": "02-005", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["Ah", "Kh", "Qc", "Jd", "3s"], "villain": [["Tc", "2c"], ["Th", "9h"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": false, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": true, "result": "split" }
+    ],
+    "explanation": "Beide haben die Straße A-K-Q-J-T. Farben haben im Hold'em keinen Rang, die Herz-Karten von Spieler 2 ergeben keinen Flush (nur vier Herz insgesamt).",
+    "tags": ["strasse", "split", "showdown"]
+  },
+  {
+    "id": "02-006", "chapter": 2, "stoff": "grund", "points": 4, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["9h", "9c", "5d", "5s", "Kh"], "villain": [["Ac", "2d"], ["Qh", "Qd"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": false, "result": 1 },
+      { "text": "Spieler 2", "correct": true, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Spieler 2 hat Damen und Neunen (Q-Q-9-9-K). Spieler 1 hat nur Neunen und Fünfen mit Ass-Kicker (9-9-5-5-A). Das höhere obere Paar entscheidet. Achtung: Mit drei Paaren zählen nur die zwei höchsten.",
+    "tags": ["zwei-paare", "showdown"]
+  },
+  {
+    "id": "02-007", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["Ks", "9s", "6s", "3s", "2h"], "villain": [["As", "4d"], ["Qs", "Js"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": true, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Beide haben einen Pik-Flush. Verglichen wird die höchste Karte: A-K-9-6-3 schlägt K-Q-J-9-6.",
+    "tip": "Bei Flush gegen Flush zählt nicht, wer mehr Pik hält, sondern die höchste Karte – notfalls bis zur fünften.",
+    "tags": ["flush", "showdown"]
+  },
+  {
+    "id": "02-008", "chapter": 2, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Was ist ein „Kicker“?",
+    "answers": [
+      { "text": "Die höchste Karte auf dem Board", "correct": false },
+      { "text": "Eine Beikarte, die bei gleicher Handklasse den Gewinner bestimmt", "correct": true },
+      { "text": "Ein Spieler, der nach dem Flop aggressiv setzt", "correct": false },
+      { "text": "Die Karte, die der Dealer vor dem Flop verbrennt", "correct": false }
+    ],
+    "explanation": "Haben zwei Spieler dieselbe Handklasse (z. B. beide ein Ass-Paar), entscheiden die übrigen Karten der Fünferhand – die Kicker. Der Kicker kann auch vom Board stammen.",
+    "tags": ["kicker", "begriffe"]
+  },
+  {
+    "id": "02-009", "chapter": 2, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Wie viele Karten bilden die gewertete Hand im Showdown?",
+    "answers": [
+      { "text": "Alle sieben", "correct": false },
+      { "text": "Sechs", "correct": false },
+      { "text": "Fünf – die beste Kombination aus zwei eigenen und fünf Gemeinschaftskarten, beliebig gemischt", "correct": true },
+      { "text": "Genau zwei eigene und drei vom Board", "correct": false }
+    ],
+    "explanation": "Im Hold'em darf man null, eine oder beide eigenen Karten verwenden. Die Regel „genau zwei eigene“ gilt für Omaha.",
+    "tags": ["showdown"]
+  },
+  {
+    "id": "02-010", "chapter": 2, "stoff": "grund", "points": 5, "showdownError": true, "type": "single",
+    "question": "Wer gewinnt?",
+    "cards": { "board": ["8c", "8d", "8h", "4s", "4c"], "villain": [["8s", "2d"], ["Ah", "Ad"]] },
+    "answers": [
+      { "text": "Spieler 1", "correct": true, "result": 1 },
+      { "text": "Spieler 2", "correct": false, "result": 2 },
+      { "text": "Split-Pot", "correct": false, "result": "split" }
+    ],
+    "explanation": "Spieler 1 hat einen Vierling (8-8-8-8). Spieler 2 hat ein Full House (8-8-8-A-A). Vierling schlägt Full House.",
+    "tags": ["vierling", "full-house", "showdown"]
+  }
+]

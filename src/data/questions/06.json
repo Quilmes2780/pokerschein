@@ -1,0 +1,38 @@
+[
+  {
+    "id": "06-001", "chapter": 6, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Im Pot liegen 100. Dein Gegner setzt 100 (Pot-Bet). Wie viel Gewinnwahrscheinlichkeit (Equity) brauchst du mindestens, damit sich ein Call auf lange Sicht lohnt?",
+    "answer": 33, "tolerance": 1, "unit": "%",
+    "explanation": "Du zahlst 100, um einen Pot von 300 zu gewinnen (100 + 100 + dein Call). 100 ÷ 300 = 33 %.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-002", "chapter": 6, "stoff": "grund", "points": 4, "type": "number",
+    "question": "Pot 100, Gegner setzt 50 (halber Pot). Benötigte Equity?",
+    "answer": 25, "tolerance": 0, "unit": "%",
+    "explanation": "Du zahlst 50, der Pot nach deinem Call beträgt 100 + 50 + 50 = 200. 50 ÷ 200 = 25 %. Häufiger Fehler: 50 ÷ 150 rechnen und den eigenen Call vergessen.",
+    "tags": ["pot-odds"]
+  },
+  {
+    "id": "06-003", "chapter": 6, "stoff": "grund", "points": 4, "type": "single",
+    "question": "Turn, Pot 200, Gegner setzt 100. Du hast einen Flush-Draw (9 Outs) und siehst nur noch den River. Lohnt sich der Call allein nach Pot Odds?",
+    "answers": [
+      { "text": "Ja, klar", "correct": false },
+      { "text": "Knapp nein: Du brauchst 25 % Equity, hast aber nur rund 19,6 % (9 ÷ 46)", "correct": true },
+      { "text": "Das lässt sich nicht berechnen", "correct": false }
+    ],
+    "explanation": "Benötigt: 100 ÷ (200 + 100 + 100) = 25 %. Du triffst mit 9 von 46 unbekannten Karten, also rund 19,6 %. Der Call kann trotzdem richtig sein, wenn du bei getroffenem Flush noch viel gewinnst („implizite Odds“) – gegen einen kurzen Stack fallen diese weg.",
+    "tags": ["pot-odds", "outs"]
+  },
+  {
+    "id": "06-004", "chapter": 6, "stoff": "grund", "points": 3, "type": "single",
+    "question": "Was bedeutet „implizite Odds“?",
+    "answers": [
+      { "text": "Chips, die du zusätzlich gewinnen kannst, wenn du triffst – sie verbessern den Wert eines Calls über die direkten Pot Odds hinaus", "correct": true },
+      { "text": "Die Gewinnchance vor dem Flop", "correct": false },
+      { "text": "Der Anteil des Pots, der als Rake abgezogen wird", "correct": false }
+    ],
+    "explanation": "Pot Odds betrachten nur den aktuellen Pot. Implizite Odds rechnen die Chips dazu, die du auf späteren Straßen noch gewinnen kannst, wenn du deine Hand triffst – sie hängen davon ab, wie viel der Gegner noch hat und ob er zahlt.",
+    "tags": ["pot-odds", "begriffe"]
+  }
+]

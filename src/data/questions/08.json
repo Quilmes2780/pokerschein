@@ -1,0 +1,92 @@
+[
+  {
+    "id": "08-001", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "number",
+    "question": "Dein Stack: 4.500. Blinds 150/300. Wie viele Big Blinds hast du?",
+    "answer": 15, "tolerance": 0, "unit": "BB",
+    "explanation": "4.500 ÷ 300 = 15 Big Blinds. Im Turnier denkt man in Big Blinds statt in Chips, weil die Blinds steigen und derselbe Chipstack immer weniger wert ist.",
+    "tags": ["stack-in-bb"]
+  },
+  {
+    "id": "08-002", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Was beschreibt die „M-Ratio“ (Harrington)?",
+    "answers": [
+      { "text": "Stack geteilt durch die Summe aus Small Blind, Big Blind und allen Antes einer Runde – also wie viele Umläufe du ohne Spielen überlebst", "correct": true },
+      { "text": "Stack geteilt durch den Durchschnittsstack", "correct": false },
+      { "text": "Anzahl der noch verbliebenen Spieler", "correct": false }
+    ],
+    "explanation": "M = Stack ÷ (SB + BB + alle Antes einer Runde). Ein M von 5 heißt: Ohne zu spielen, bist du nach rund fünf Umläufen blind. Das Verhältnis zum Durchschnittsstack ist eine andere Kennzahl.",
+    "tags": ["m-ratio"]
+  },
+  {
+    "id": "08-003", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Faustregel: Ab welcher Stackgröße spielt man im Turnier meist nur noch „Push or Fold“ (All-in oder aufgeben)?",
+    "answers": [
+      { "text": "Unter 50 BB", "correct": false },
+      { "text": "Unter 30 BB", "correct": false },
+      { "text": "Unter etwa 10–15 BB", "correct": true },
+      { "text": "Erst unter 2 BB", "correct": false }
+    ],
+    "explanation": "Mit so wenig Chips lässt ein normaler Raise kaum Raum für Postflop-Spiel. Ein All-in nutzt die Fold Equity – die Chance, dass alle aufgeben. Das ist eine Faustregel; die genaue Grenze hängt von Position und Gegnern ab.",
+    "tags": ["push-fold", "faustregel"]
+  },
+  {
+    "id": "08-004", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "multi",
+    "question": "Was gilt an der „Bubble“ (kurz bevor die Geldränge erreicht sind)?",
+    "answers": [
+      { "text": "Mittlere Stacks sollten vorsichtiger callen, denn ein Ausscheiden kostet sicheres Preisgeld", "correct": true },
+      { "text": "Große Stacks können mehr Druck machen, weil die anderen ungern callen", "correct": true },
+      { "text": "Jeder sollte möglichst viele All-ins callen", "correct": false },
+      { "text": "Ein All-in zu callen erfordert eine stärkere Hand als ein All-in selbst zu spielen", "correct": true }
+    ],
+    "explanation": "An der Bubble ist das Ausscheiden besonders teuer, deshalb callen die meisten vorsichtiger – das nutzen große Stacks mit mehr Druck aus. Wer selbst All-in geht, kann zusätzlich durch Folds gewinnen; wer callt, muss die Hand am Showdown gewinnen und braucht deshalb in der Regel mehr.",
+    "tags": ["bubble", "icm"]
+  },
+  {
+    "id": "08-005", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "single",
+    "question": "Was besagt das „Independent Chip Model“ (ICM) im Kern?",
+    "answers": [
+      { "text": "Jeder Chip ist gleich viel Geld wert", "correct": false },
+      { "text": "Chips sind nicht linear in Preisgeld umzurechnen: Zusätzliche Chips sind weniger wert als die Chips, die man verlieren kann", "correct": true },
+      { "text": "Der Chipleader gewinnt immer den größten Anteil", "correct": false },
+      { "text": "Chips werden am Ende gleichmäßig verteilt", "correct": false }
+    ],
+    "explanation": "Im Turnier gewinnt man nie mehr als den ersten Preis, auch wenn man alle Chips hat. Deshalb bringt eine Verdopplung des Stacks weniger als doppelt so viel Preisgeld-Erwartung – verlorene Chips wiegen schwerer als gewonnene.",
+    "tags": ["icm"]
+  },
+  {
+    "id": "08-006", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "single",
+    "question": "Was ist eine „Big-Blind-Ante“?",
+    "answers": [
+      { "text": "Der Big Blind zahlt die Ante für den ganzen Tisch (meist in Höhe des Big Blinds)", "correct": true },
+      { "text": "Jeder Spieler zahlt eine Ante in Höhe des Big Blinds", "correct": false },
+      { "text": "Der Big Blind wird verdoppelt", "correct": false }
+    ],
+    "explanation": "Statt dass jeder Spieler eine kleine Ante zahlt, zahlt der Big Blind sie für alle – das beschleunigt das Spiel. Weil jeder reihum Big Blind ist, zahlen alle gleich viel.",
+    "houseRuleNote": "Ob und ab welchem Level es eine Ante gibt, legt eure Blindstruktur fest.",
+    "tags": ["ante", "blinds"]
+  },
+  {
+    "id": "08-007", "chapter": 8, "stoff": "klasseT", "points": 3, "type": "multi",
+    "question": "Euer Turnier läuft an zwei Tischen. Welche Aussagen sind üblich?",
+    "answers": [
+      { "text": "Tische werden ausgeglichen, wenn die Spielerzahl zu ungleich wird", "correct": true },
+      { "text": "Sobald alle verbliebenen Spieler an einen Tisch passen, wird der Final Table gebildet und die Plätze werden meist neu ausgelost", "correct": true },
+      { "text": "Wer an einen anderen Tisch wechselt, bekommt einen neuen Startstack", "correct": false },
+      { "text": "Chips werden beim Tischwechsel mitgenommen", "correct": true }
+    ],
+    "explanation": "Damit kein Tisch deutlich kleiner spielt, werden Spieler umgesetzt; sie nehmen ihre Chips mit. Passen alle an einen Tisch, wird zusammengelegt und meist neu ausgelost.",
+    "houseRuleNote": "Wie genau ausgeglichen wird, regelt ihr am Heimabend am besten vorab.",
+    "tags": ["tischausgleich", "final-table"]
+  },
+  {
+    "id": "08-008", "chapter": 8, "stoff": "klasseT", "points": 2, "type": "single",
+    "question": "Was bedeutet „Color-up“ bzw. „Chip Race“?",
+    "answers": [
+      { "text": "Kleine Chip-Werte werden aus dem Spiel genommen und in größere umgetauscht; Restchips werden per Kartenverlosung verteilt", "correct": true },
+      { "text": "Spieler tauschen ihre Chips gegen Geld", "correct": false },
+      { "text": "Eine Sonderrunde mit doppelten Blinds", "correct": false }
+    ],
+    "explanation": "Wenn die Blinds steigen, braucht man die kleinsten Chips nicht mehr. Sie werden in größere getauscht; was nicht aufgeht, wird beim Chip Race per Karten verlost.",
+    "tags": ["color-up", "begriffe"]
+  }
+]
