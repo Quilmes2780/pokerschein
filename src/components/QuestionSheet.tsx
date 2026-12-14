@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useMemo } from 'react';
-import type { ChoiceQuestion, NumberQuestion, OrderQuestion, Question } from '../data/types';
+import type { ChoiceQuestion, NumberQuestion, OrderQuestion, PickCardsQuestion, Question } from '../data/types';
 import { type Response, hasResponse, isCorrect } from '../exam/grading';
 import { parseCards } from '../engine/cards';
 import { describeHand, determineWinners } from '../engine/evaluator';
@@ -8,6 +8,7 @@ import { QuestionCards } from './QuestionCards';
 import { PokerTable } from './PokerTable';
 import { NumberPad } from './NumberPad';
 import { OrderList, initialOrder } from './OrderList';
+import { PickCards, pickOrder, shownSolution, togglePick } from './PickCards';
 import { useSettings } from '../state/settings';
 
 /**
@@ -33,6 +34,7 @@ export interface QuestionSheetProps {
 export function defaultResponse(q: Question): Response {
   if (q.type === 'number') return { kind: 'number', value: null };
   if (q.type === 'order') return { kind: 'order', order: initialOrder(q) };
+  if (q.type === 'pick-cards') return { kind: 'pick', picked: [] };
   return { kind: 'choice', selected: [] };
 }
 
@@ -68,6 +70,12 @@ export function QuestionSheet({
         return;
       }
       if (inInput || submitted) return;
+      if (q.type === 'pick-cards' && /^[1-7]$/.test(e.key)) {
+        e.preventDefault();
+        const card = pickOrder(q)[Number(e.key) - 1];
+        onResponse({ kind: 'pick', picked: togglePick(r.kind === 'pick' ? r.picked : [], card) });
+        return;
+      }
       if ((q.type === 'single' || q.type === 'multi' || q.type === 'table') && /^[1-9]$/.test(e.key)) {
         const i = Number(e.key) - 1;
         if (i < q.answers.length) {
@@ -98,9 +106,9 @@ export function QuestionSheet({
         {q.question}
       </h2>
       {q.type === 'multi' && <p className="exam-hint">Mehrere Antworten können richtig sein.</p>}
-      {q.type === 'order' && <p className="exam-hint">Mit den Pfeilen sortieren – das Stärkste nach oben.</p>}
+      {q.type === 'order' && <p className="exam-hint">Am Griff ⠿ ziehen oder mit den Pfeilen sortieren – das Stärkste nach oben.</p>}
 
-      {q.cards && <QuestionCards cards={q.cards} animateKey={q.id} />}
+      {q.cards && q.type !== 'pick-cards' && <QuestionCards cards={q.cards} animateKey={q.id} />}
       {q.type === 'table' && q.table && <PokerTable table={q.table} />}
 
       <div className="exam-answers">
@@ -111,12 +119,20 @@ export function QuestionSheet({
         {q.type === 'order' && r.kind === 'order' && (
           <OrderList q={q} order={r.order} disabled={submitted} onChange={(order) => onResponse({ kind: 'order', order })} />
         )}
+        {q.type === 'pick-cards' && (
+          <PickCards
+            q={q}
+            picked={r.kind === 'pick' ? r.picked : []}
+            submitted={submitted}
+            onChange={(picked) => onResponse({ kind: 'pick', picked })}
+          />
+        )}
       </div>
 
       {examMode ? (
         <div className="exam-actions">
           {examActions}
-          <span className="key-hint">{q.type === 'number' || q.type === 'order' ? 'Enter = nächste Frage' : 'Tasten 1–9 = ankreuzen · Enter = nächste Frage'}</span>
+          <span className="key-hint">{keyHint(q)} · Enter = nächste Frage</span>
         </div>
       ) : (
       <div className="exam-actions">
@@ -132,7 +148,7 @@ export function QuestionSheet({
           )
         )}
         <span className="key-hint">
-          {submitted && !onNext ? '' : q.type === 'number' || q.type === 'order' ? 'Enter = Abgeben/Weiter' : 'Tasten 1–9 = ankreuzen · Enter = Abgeben/Weiter'}
+          {submitted && !onNext ? '' : `${keyHint(q)} · Enter = Abgeben/Weiter`}
         </span>
       </div>
       )}
@@ -140,6 +156,13 @@ export function QuestionSheet({
       {submitted && <Feedback q={q} r={r} correct={!!correct} />}
     </article>
   );
+}
+
+function keyHint(q: Question): string {
+  if (q.type === 'pick-cards') return 'Karten anklicken oder Tasten 1–7';
+  if (q.type === 'number') return 'Zahl eintippen';
+  if (q.type === 'order') return 'Ziehen oder Pfeile';
+  return 'Tasten 1–9 = ankreuzen';
 }
 
 function toggle(q: ChoiceQuestion, r: Response, i: number): Response {
@@ -250,6 +273,7 @@ function Feedback({ q, r, correct }: { q: Question; r: Response; correct: boolea
         </p>
       )}
       {q.type === 'order' && !correct && <OrderSolution q={q} />}
+      {q.type === 'pick-cards' && !correct && <PickSolution q={q} r={r} />}
       <ShowdownBreakdown q={q} />
       <p className="explanation">{q.explanation}</p>
       {q.tip && (
@@ -263,6 +287,32 @@ function Feedback({ q, r, correct }: { q: Question; r: Response; correct: boolea
         </p>
       )}
     </section>
+  );
+}
+
+function PickSolution({ q, r }: { q: PickCardsQuestion; r: Response }) {
+  const { fourColor, indexStyle } = useSettings();
+  const picked = r.kind === 'pick' ? r.picked : [];
+  const row = (cs: string[]) => (
+    <span className="card-row small">
+      {cs.map((c) => (
+        <PlayingCard key={c} card={c} width={40} fourColor={fourColor} indexStyle={indexStyle} />
+      ))}
+    </span>
+  );
+  return (
+    <div className="pick-solution">
+      <div>
+        <span>Richtig{q.solutions.length > 1 ? ' (eine von mehreren gleichwertigen Lösungen)' : ''}:</span>
+        {row(shownSolution(q, picked))}
+      </div>
+      {picked.length > 0 && (
+        <div>
+          <span>Deine Auswahl:</span>
+          {row(picked)}
+        </div>
+      )}
+    </div>
   );
 }
 

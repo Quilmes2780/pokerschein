@@ -51,7 +51,24 @@ interface BaseQuestion {
   tip?: string | null;
   houseRuleNote?: string | null;
   tags?: string[];
+  /** Rechenangaben, mit denen der Validator die Lösung unabhängig nachrechnet (v. a. für generierte Aufgaben). */
+  check?: Check;
 }
+
+/**
+ * Nachrechenbare Angaben:
+ * - outs: Anzahl der River-Karten, mit denen hero allein gewinnt (Split zählt nicht) = answer
+ * - pot-odds: benötigte Equity in % = Einsatz ÷ (Pot + 2 × Einsatz), auf ganze Prozent gerundet = answer
+ * - stack-bb: Stack ÷ Big Blind = answer
+ * - m-ratio: Stack ÷ (SB + BB + Antes einer Runde), auf eine Nachkommastelle = answer
+ * - hand-class: richtige Antwort = Handklasse aus cards.hero + cards.board
+ */
+export type Check =
+  | { kind: 'outs'; hero: string[]; villain: string[]; board: string[] }
+  | { kind: 'pot-odds'; pot: number; bet: number }
+  | { kind: 'stack-bb'; stack: number; bb: number }
+  | { kind: 'm-ratio'; stack: number; sb: number; bb: number; antePerRound: number }
+  | { kind: 'hand-class' };
 
 export interface ChoiceQuestion extends BaseQuestion {
   type: 'single' | 'multi' | 'table';
@@ -70,9 +87,22 @@ export interface OrderQuestion extends BaseQuestion {
   type: 'order';
   /** Elemente in der richtigen Reihenfolge (stärkste zuerst). Angezeigt wird gemischt. */
   items: string[];
+  /**
+   * Optional: je Element eine Fünferhand (gleiche Reihenfolge wie items). Dann werden Karten gezeigt,
+   * und der Validator prüft, dass die Reihenfolge streng absteigend nach Handstärke ist.
+   */
+  itemCards?: string[][];
 }
 
-export type Question = ChoiceQuestion | NumberQuestion | OrderQuestion;
+/** Aus Hand und Board die fünf Karten der besten Hand anklicken. */
+export interface PickCardsQuestion extends BaseQuestion {
+  type: 'pick-cards';
+  cards: QuestionCards & { hero: string[]; board: string[] };
+  /** Alle gleichwertig richtigen Fünferkombinationen (jede wird akzeptiert). */
+  solutions: string[][];
+}
+
+export type Question = ChoiceQuestion | NumberQuestion | OrderQuestion | PickCardsQuestion;
 
 export type QuestionType = Question['type'];
 

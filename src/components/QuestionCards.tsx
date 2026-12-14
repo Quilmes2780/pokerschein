@@ -34,7 +34,9 @@ export function QuestionCards({ cards, animateKey }: { cards: Cards; animateKey:
         )}
         {cards.villain?.map((hand, p) => (
           <div className="q-cards-group" key={p}>
-            <span className="q-cards-label">Spieler {p + 1}</span>
+            <span className="q-cards-label">
+              {cards.hero ? (cards.villain!.length === 1 ? 'Gegner' : `Gegner ${p + 1}`) : `Spieler ${p + 1}`}
+            </span>
             <div className="card-row">
               {hand.map((c, i) => (
                 <PlayingCard key={i} card={c} width={72} {...props} animateDelay={delay()} />

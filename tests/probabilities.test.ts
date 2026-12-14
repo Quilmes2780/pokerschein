@@ -148,3 +148,17 @@ describe('Equity-Werkzeuge', () => {
     expect(r.splits).toHaveLength(0);
   });
 });
+
+describe('Pot-Odds-Merkhilfen im Generator (Trainingsplatz)', () => {
+  it('jede Merkhilfe stimmt mit Einsatz ÷ (Pot + 2 × Einsatz) überein', async () => {
+    const { betSizeHint } = await import('../src/generators/numbers');
+    const cases: [number, number][] = [[1, 4], [1, 3], [1, 2], [2, 3], [3, 4], [1, 1], [2, 1]];
+    for (const [num, den] of cases) {
+      const pot = 300;
+      const bet = (pot * num) / den;
+      const hint = betSizeHint(pot, bet);
+      const pct = Number(/(\d+) %/.exec(hint)![1]);
+      expect(Math.round((100 * bet) / (pot + 2 * bet))).toBe(pct);
+    }
+  });
+});

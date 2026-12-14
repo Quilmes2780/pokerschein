@@ -4,7 +4,8 @@ import type { Question } from '../data/types';
 export type Response =
   | { kind: 'choice'; selected: number[] }
   | { kind: 'number'; value: number | null }
-  | { kind: 'order'; order: string[] };
+  | { kind: 'order'; order: string[] }
+  | { kind: 'pick'; picked: string[] };
 
 /** Zahl aus einer Eingabe wie „33", „19,6" oder „1.326" (Tausenderpunkt). */
 export function parseNumberInput(text: string): number | null {
@@ -40,6 +41,12 @@ export function isCorrect(q: Question, r: Response): boolean {
       if (r.kind !== 'order') return false;
       return r.order.length === q.items.length && r.order.every((item, i) => item === q.items[i]);
     }
+    case 'pick-cards': {
+      if (r.kind !== 'pick' || r.picked.length !== 5) return false;
+      const key = (cs: readonly string[]) => [...cs].sort().join(' ');
+      const picked = key(r.picked);
+      return q.solutions.some((s) => key(s) === picked);
+    }
   }
 }
 
@@ -53,5 +60,7 @@ export function hasResponse(r: Response | undefined): boolean {
       return r.value !== null;
     case 'order':
       return true;
+    case 'pick':
+      return r.picked.length === 5;
   }
 }

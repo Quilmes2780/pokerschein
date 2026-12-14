@@ -39,10 +39,10 @@ export function StartScreen() {
           <strong>Fehlertraining</strong>
           <span>{training === 0 ? 'Keine roten oder gelben Fragen' : `${training} rote und gelbe Fragen wiederholen`}</span>
         </button>
-        <div className="menu-item disabled" aria-disabled="true">
+        <button type="button" className="menu-item" onClick={() => navigate('/trainingsplatz')}>
           <strong>Trainingsplatz</strong>
-          <span>kommt in Phase 4</span>
-        </div>
+          <span>Unendlich viele Zufallsaufgaben: Wer gewinnt?, beste fünf Karten, Outs, Pot Odds …</span>
+        </button>
         <button type="button" className="menu-item" onClick={() => navigate('/kartentest')}>
           <strong>Kartentest</strong>
           <span>Zufällige Boards: Wer gewinnt? (Phase 1)</span>

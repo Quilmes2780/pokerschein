@@ -48,6 +48,7 @@ export function evaluateExam(questions: readonly Question[], responses: Record<s
 function hasAnswer(r: Response): boolean {
   if (r.kind === 'choice') return r.selected.length > 0;
   if (r.kind === 'number') return r.value !== null;
+  if (r.kind === 'pick') return r.picked.length > 0;
   return true; // Sortierung ist immer „beantwortet" (Startreihenfolge zählt als Antwort)
 }
 

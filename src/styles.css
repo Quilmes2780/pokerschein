@@ -916,3 +916,133 @@ body {
   border-radius: 3px;
   font-weight: 600;
 }
+
+/* ---------- Phase 4: Trainingsplatz, Karten anklicken, Drag & Drop ---------- */
+.card-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 8px;
+  line-height: 0;
+}
+.card-button:focus-visible {
+  outline: 3px solid #f2c94c;
+  outline-offset: 3px;
+}
+/* Gewählte Karte: deutlich gelb umrandet und leicht angehoben; Platz nach oben für das Anheben */
+.pick-cards .card-row {
+  padding-top: 10px;
+}
+.pick-cards .playing-card.is-selected {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 0 0 #f2c94c) drop-shadow(0 0 4px #f2c94c) drop-shadow(0 0 2px #f2c94c);
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing-card {
+    transition: none;
+  }
+}
+.pick-slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.pick-key {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+  font-size: 0.8rem;
+  color: #e6efe8;
+}
+.pick-slot.pick-wrong .playing-card {
+  outline: 3px solid #b3261e;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.pick-count {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+.pick-solution {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0;
+}
+.pick-solution > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.order-list.with-cards {
+  max-width: 560px;
+}
+.order-list.with-cards .order-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.order-grip {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-size: 1.3rem;
+  color: #777;
+  padding: 4px 6px;
+}
+.order-list li.is-dragging {
+  background: #fff8dc;
+  border-color: #c9a227;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.order-list li.is-dragging .order-grip {
+  cursor: grabbing;
+}
+
+.training-menu {
+  display: grid;
+  gap: 0;
+}
+.training-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ccc;
+}
+.training-item:last-child {
+  border-bottom: 0;
+}
+.training-item h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+.training-item p {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+.training-levels,
+.level-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+@media (max-width: 600px) {
+  /* Board mit fünf Karten soll auf dem Handy in eine Zeile passen */
+  .q-cards .card-row:not(.small) .playing-card {
+    width: min(56px, 15vw);
+    height: auto;
+  }
+  .q-cards .card-row:not(.small) {
+    gap: 4px;
+  }
+  .q-cards {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
