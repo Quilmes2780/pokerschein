@@ -221,6 +221,7 @@
   },
   {
     "id": "08-020", "chapter": 8, "stoff": "klasseT", "points": 4, "type": "multi",
+    "glossaryOff": ["bb-ante"],
     "question": "Blinds 300/600 mit Big-Blind-Ante 600. Welche Aussagen stimmen?",
     "answers": [
       { "text": "Der Spieler im Big Blind zahlt 600 Blind und 600 Ante, zusammen 1.200", "correct": true },

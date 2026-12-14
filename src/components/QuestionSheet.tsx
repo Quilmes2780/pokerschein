@@ -10,6 +10,8 @@ import { NumberPad } from './NumberPad';
 import { OrderList, initialOrder } from './OrderList';
 import { PickCards, pickOrder, shownSolution, togglePick } from './PickCards';
 import { useSettings } from '../state/settings';
+import { GlossaryText } from './GlossaryText';
+import { targetedTerms } from '../data/glossary';
 
 /**
  * Prüfungsbogen für eine Frage: Fragennummer, Punktwert-Kasten, Karten/Tisch, Antwortbereich,
@@ -51,6 +53,7 @@ export function QuestionSheet({
   const examMode = examActions !== undefined;
   const r = response ?? defaultResponse(q);
   const canSubmit = !submitted && hasResponse(r);
+  const targeted = useMemo(() => targetedTerms(q), [q]);
   const correct = submitted ? isCorrect(q, r) : null;
 
   // Tastatur: 1–9 kreuzt Antworten an, Enter gibt ab bzw. geht weiter (Konzept 7.6)
@@ -103,7 +106,8 @@ export function QuestionSheet({
       </header>
 
       <h2 className="exam-question" id={`q-${q.id}`}>
-        {q.question}
+        {/* Vor der Antwort keine Erläuterung zu Begriffen, nach denen gefragt wird */}
+        <GlossaryText text={q.question} exclude={submitted ? undefined : targeted} />
       </h2>
       {q.type === 'multi' && <p className="exam-hint">Mehrere Antworten können richtig sein.</p>}
       {q.type === 'order' && <p className="exam-hint">Am Griff ⠿ ziehen oder mit den Pfeilen sortieren – das Stärkste nach oben.</p>}
@@ -222,6 +226,8 @@ function ChoiceAnswers({
                       <PlayingCard key={k} card={c} width={42} fourColor={fourColor} indexStyle={indexStyle} />
                     ))}
                   </span>
+                ) : submitted ? (
+                  <GlossaryText text={a.text} />
                 ) : (
                   a.text
                 )}
@@ -275,15 +281,17 @@ function Feedback({ q, r, correct }: { q: Question; r: Response; correct: boolea
       {q.type === 'order' && !correct && <OrderSolution q={q} />}
       {q.type === 'pick-cards' && !correct && <PickSolution q={q} r={r} />}
       <ShowdownBreakdown q={q} />
-      <p className="explanation">{q.explanation}</p>
+      <p className="explanation">
+        <GlossaryText text={q.explanation} />
+      </p>
       {q.tip && (
         <p className="tip">
-          <strong>Praxistipp:</strong> {q.tip}
+          <strong>Praxistipp:</strong> <GlossaryText text={q.tip} />
         </p>
       )}
       {q.houseRuleNote && (
         <p className="house-rule">
-          <strong>Hausregel:</strong> {q.houseRuleNote}
+          <strong>Hausregel:</strong> <GlossaryText text={q.houseRuleNote} />
         </p>
       )}
     </section>

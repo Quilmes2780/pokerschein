@@ -25,6 +25,7 @@
   },
   {
     "id": "01-003", "chapter": 1, "stoff": "grund", "points": 4, "type": "single",
+    "glossaryOff": ["small-blind", "big-blind", "button"],
     "question": "Heads-up (nur noch zwei Spieler): Wer zahlt den Small Blind?",
     "answers": [
       { "text": "Der Spieler auf dem Button", "correct": true },

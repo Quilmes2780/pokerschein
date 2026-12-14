@@ -51,6 +51,8 @@ interface BaseQuestion {
   tip?: string | null;
   houseRuleNote?: string | null;
   tags?: string[];
+  /** Glossar-IDs, die in dieser Frage keine Hover-Erläuterung bekommen (weil sie die Antwort verraten würde). */
+  glossaryOff?: string[];
   /** Rechenangaben, mit denen der Validator die Lösung unabhängig nachrechnet (v. a. für generierte Aufgaben). */
   check?: Check;
 }
