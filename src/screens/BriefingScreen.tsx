@@ -16,6 +16,7 @@ import {
 import { navigate } from '../router';
 import { QuestionSheet, defaultResponse } from '../components/QuestionSheet';
 import { type Response, isCorrect } from '../exam/grading';
+import { shuffleSession } from '../exam/shuffle';
 import { Mascot } from '../components/Mascot';
 
 /**
@@ -403,7 +404,8 @@ function CheatSheet({ rules, onQuiz }: { rules: HouseRules; onQuiz: () => void }
 // ---------- Fragen ----------
 
 function BriefingQuiz({ rules, onBack }: { rules: HouseRules; onBack: () => void }) {
-  const questions = useMemo(() => briefingQuestions(rules), [rules]);
+  const [round, setRound] = useState(0);
+  const questions = useMemo(() => shuffleSession(briefingQuestions(rules), Math.random), [rules, round]);
   const [index, setIndex] = useState(0);
   const [response, setResponse] = useState<Response | undefined>(undefined);
   const [submitted, setSubmitted] = useState(false);
@@ -442,6 +444,7 @@ function BriefingQuiz({ rules, onBack }: { rules: HouseRules; onBack: () => void
             onClick={() => {
               setIndex(0);
               setRight(0);
+              setRound((n) => n + 1);
             }}
           >
             Noch einmal

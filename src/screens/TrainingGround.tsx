@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { Question } from '../data/types';
 import { createRng } from '../engine/cards';
+import { shuffleAnswers } from '../exam/shuffle';
 import { type Response, isCorrect } from '../exam/grading';
 import { GENERATORS, findGenerator } from '../generators';
 import { QuestionSheet, defaultResponse } from '../components/QuestionSheet';
@@ -58,7 +59,7 @@ function TrainingSession({ generatorId, level }: { generatorId: string; level: n
   const gen = findGenerator(generatorId)!;
   // Ein Zufallsgenerator pro Sitzung, damit Aufgaben sich nicht wiederholen
   const rng = useMemo(() => createRng(Date.now() >>> 0), []);
-  const make = useCallback((): Question => gen.generate(rng, level), [gen, rng, level]);
+  const make = useCallback((): Question => shuffleAnswers(gen.generate(rng, level), rng), [gen, rng, level]);
   const [q, setQ] = useState<Question>(make);
   const [response, setResponse] = useState<Response | undefined>(undefined);
   const [submitted, setSubmitted] = useState(false);

@@ -5,7 +5,7 @@ import { type Response, isCorrect } from '../exam/grading';
 import { QuestionSheet, defaultResponse } from '../components/QuestionSheet';
 import { AmpelDot, AmpelBar } from '../components/Ampel';
 import { Mascot } from '../components/Mascot';
-import { createRng, shuffle } from '../engine/cards';
+import { shuffleAllAnswers, shuffleSession } from '../exam/shuffle';
 import { navigate } from '../router';
 import { useProgress } from '../state/ProgressContext';
 import { ampelOf, countAmpel, trainingQueue } from '../state/progress';
@@ -79,7 +79,9 @@ interface SessionProps {
 
 function QuestionSession({ title, modeLabel, questions: base, back, allowShuffle, footer }: SessionProps) {
   const { progress, answer } = useProgress();
-  const [order, setOrder] = useState<Question[]>(base);
+  // Bei jeder Abfrage neu mischen: Antworten immer, die Fragen im Lernmodus auch
+  const prepare = (mix: boolean) => (mix ? shuffleSession(base, Math.random) : shuffleAllAnswers(base, Math.random));
+  const [order, setOrder] = useState<Question[]>(() => prepare(!!allowShuffle));
   const [index, setIndex] = useState(0);
   const [responses, setResponses] = useState<Record<string, Response>>({});
   const [submitted, setSubmitted] = useState<Record<string, boolean>>({});
@@ -109,7 +111,7 @@ function QuestionSession({ title, modeLabel, questions: base, back, allowShuffle
   }, [order, index, submitted]);
 
   const restart = (mix: boolean) => {
-    setOrder(mix ? shuffle(base, createRng(Date.now())) : base);
+    setOrder(prepare(mix));
     setIndex(0);
     setResponses({});
     setSubmitted({});
@@ -170,11 +172,8 @@ function QuestionSession({ title, modeLabel, questions: base, back, allowShuffle
                 : 'Kein Problem – lies die Erklärungen noch einmal und probier es gemischt.'}
           </Mascot>
           <div className="exam-actions">
-            <button type="button" className="btn primary" onClick={() => restart(false)}>
-              Nochmal von vorn
-            </button>
-            <button type="button" className="btn" onClick={() => restart(true)}>
-              Gemischt wiederholen
+            <button type="button" className="btn primary" onClick={() => restart(!!allowShuffle)}>
+              {allowShuffle ? 'Neu gemischt wiederholen' : 'Nochmal von vorn'}
             </button>
             <button type="button" className="btn" onClick={() => navigate(back.path)}>
               Zurück

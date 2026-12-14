@@ -25,6 +25,7 @@ Browser-Lernspiel im Stil der Führerschein-Theorieprüfung für No-Limit Texas 
 - Eine Frage zählt nur als richtig, wenn genau die richtigen Kästchen angekreuzt sind.
 - Prüfungssimulation: 30 Fragen (20 Grundstoff, 10 Klasse T), Kapitel 2 und 4 mit je mindestens 4 Fragen.
 - Lernmodus: Erklärung erscheint nie vor der eigenen Antwort.
+- Bei jeder Abfrage neu mischen (`src/exam/shuffle.ts`): Antworten von Ankreuzfragen immer (Bewertung über die gemischte Fassung); Fragen im Lernmodus, Briefing und innerhalb Grundstoff/Klasse T der Prüfung. Fehlertraining (Leitner-Reihenfolge) und Final Table (Turnierablauf) behalten die Fragenreihenfolge.
 - Logik in `src/exam/exam.ts` (`evaluateExam`, `selectExamQuestions`); unbeantwortet = falsch. Testfälle in `tests/exam.test.ts` müssen grün bleiben.
 - Ampel/Leitner in `src/state/progress.ts`: falsch → rot (Fach 1), richtig → ein Fach weiter; neu + richtig → gelb; grün = 2× in Folge richtig. Fehlertraining = Fach 1 + 2.
 

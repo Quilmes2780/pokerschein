@@ -5,6 +5,7 @@ import type { Response } from '../exam/grading';
 import { type ExamResult, type ExamRules, MAX_ERROR_POINTS, SIMULATION_RULES, evaluateExam, selectExamQuestions } from '../exam/exam';
 import { QuestionSheet } from '../components/QuestionSheet';
 import { createRng } from '../engine/cards';
+import { shuffleSession } from '../exam/shuffle';
 import { navigate } from '../router';
 import { useProgress } from '../state/ProgressContext';
 import { recordAnswer, recordExam } from '../state/progress';
@@ -29,7 +30,13 @@ export function ExamScreen() {
   const { progress, answerMany, addExam } = useProgress();
 
   const start = (strict: boolean) => {
-    const questions = selectExamQuestions(ALL_QUESTIONS, progress, createRng(Date.now()));
+    const rng = createRng(Date.now());
+    const selected = selectExamQuestions(ALL_QUESTIONS, progress, rng);
+    // Grundstoff vor Klasse T, innerhalb gemischt; Antworten gemischt
+    const questions = [
+      ...shuffleSession(selected.filter((q) => q.stoff === 'grund'), rng),
+      ...shuffleSession(selected.filter((q) => q.stoff !== 'grund'), rng),
+    ];
     setPhase({ kind: 'running', questions, deadline: strict ? Date.now() + STRICT_MINUTES * 60_000 : null });
     window.scrollTo(0, 0);
   };

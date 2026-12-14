@@ -3,6 +3,7 @@ import type { Question } from '../data/types';
 import { ALL_QUESTIONS } from '../data/questions';
 import { FINAL_TABLE_QUESTIONS } from '../data/finaltable';
 import type { Response } from '../exam/grading';
+import { shuffleAllAnswers } from '../exam/shuffle';
 import { type ExamResult, FINAL_TABLE_RULES, evaluateExam } from '../exam/exam';
 import { navigate } from '../router';
 import { useProgress } from '../state/ProgressContext';
@@ -36,7 +37,8 @@ export function FinalTableScreen() {
   const [phase, setPhase] = useState<Phase>({ kind: 'intro' });
   const { progress, addFinalTable } = useProgress();
   const unlocked = hasPassedExam(progress);
-  const questions = FINAL_TABLE_QUESTIONS;
+  // Feste Turnier-Reihenfolge, aber Antworten bei jedem Durchgang neu gemischt
+  const [questions, setQuestions] = useState<Question[]>(() => shuffleAllAnswers(FINAL_TABLE_QUESTIONS, Math.random));
 
   const finish = useCallback(
     (qs: Question[], responses: Record<string, Response>) => {
@@ -117,6 +119,7 @@ export function FinalTableScreen() {
               className="btn primary"
               autoFocus
               onClick={() => {
+                setQuestions(shuffleAllAnswers(FINAL_TABLE_QUESTIONS, Math.random));
                 setPhase({ kind: 'running' });
                 window.scrollTo(0, 0);
               }}
